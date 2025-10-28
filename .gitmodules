@@ -1,0 +1,6 @@
+[submodule "templates/Plantilla-planificacion"]
+	path = templates/Plantilla-planificacion
+	url = https://github.com/patriciobos/Plantilla-planificacion
+[submodule "templates/Planificacion-AGILE"]
+	path = templates/Planificacion-AGILE
+	url = https://github.com/patriciobos/Planificacion-AGILE
