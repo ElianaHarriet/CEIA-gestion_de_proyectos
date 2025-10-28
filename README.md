@@ -4,6 +4,13 @@
 
 Repositorio inicial para el curso/actividad de Gestión de Proyectos (CEIA).
 
+## Templates
+
+Este repositorio incluye plantillas como submódulos dentro de la carpeta `templates/`:
+
+- [`templates/Plantilla-planificacion`](templates/Plantilla-planificacion) — origen: https://github.com/patriciobos/Plantilla-planificacion
+- [`templates/Planificacion-AGILE`](templates/Planificacion-AGILE) — origen: https://github.com/patriciobos/Planificacion-AGILE
+
 ## Licencia
 
 Este proyecto está licenciado bajo Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License.
