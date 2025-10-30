@@ -1,0 +1,91 @@
+Aplicaciones de IA a la segmentación y clasificación de datos LIDAR para
+determinar especies en bosque nativo
+
+Nombre de la institución
+INTA, Instituto Nacional de Tecnología Agropecuaria, Estación Experimental de
+Cultivos Tropicales Yuto, Jujuy
+
+Datos de contacto
+Martín Galarza, galarza.martin@inta.gob.ar, 3873-520832
+Flavio Speranza, speranza.flavio@inta.gob.ar, 388-4571490
+
+Objetivos
+Desarrollar un modelo basadas en inteligencia artificial (IA) para automatizar
+la segmentación de árboles individuales en la nube de puntos LIDAR y predecir
+categorías de especies de árboles individuales
+
+Introducción general al tema
+La conservación y el manejo sostenible de los bosques se han consolidado
+como estrategias fundamentales en la lucha contra el cambio climático y en la
+provisión de servicios ecosistémicos esenciales para la humanidad. Para que
+las inversiones en el mercado de carbono sean efectivas, es crucial contar con
+estimaciones precisas y accesibles de la dinámica de carbono en los
+ecosistemas forestales. En este contexto, la fotogrametría aérea con drones y
+la tecnología LiDAR (Light Detection and Ranging) han emergido como
+herramientas innovadoras para la caracterización detallada de los bosques.
+Estas técnicas permiten la obtención de modelos tridimensionales con alta
+resolución espacial, facilitando la estimación de variables a nivel de árbol
+individual. Su aplicación en inventarios forestales ha ampliado
+significativamente las capacidades de monitoreo de la estructura, composición
+
+y dinámica de los bosques, especialmente en lo que respecta a la biomasa y el
+ciclo del carbono.
+Las evaluaciones directas de biomasa forestal requieren la recolección de
+muestras de árboles, su secado para determinar el peso seco y la aplicación de
+factores de expansión para estimar la biomasa total de un árbol o un rodal.
+Estos métodos, aunque precisos, son laboriosos y costosos, especialmente en
+áreas extensas. Tradicionalmente, los cálculos de biomasa forestal se han
+realizado a partir de ecuaciones que relacionan esta variable con datos
+tomados en terreno del tamaño y especie de los árboles. Actualmente, los
+avances en teledetección han permitido el uso de sensores remotos montados
+en drones para estimar la biomasa forestal. Estas tecnologías ofrecen una
+mayor precisión y eficiencia en la estimación de la biomasa aérea, superando
+las limitaciones de los métodos tradicionales. Así, algunos estudios han
+demostrado que el uso de LiDAR portátil y fotogrametría aérea puede estimar
+la biomasa aérea con alta precisión, presentando coeficientes de
+determinación (R²) superiores al 94% en comparación con los métodos
+tradicionales. Además, el uso de estas tecnologías permite aumentar
+considerablemente la extensión espacial de las evaluaciones, posibilitando
+evaluar decenas de hectáreas por jornada diaria de un equipo de trabajo.
+
+Descripción detallada
+Desde 2021, un equipo técnico de INTA Yuto desarrolla estudios de monitoreo
+de bosques nativos en las provincias de Salta y Jujuy, utilizando imágenes RGB
+capturadas mediante drones. La incorporación reciente de un sensor LiDAR ha
+ampliado significativamente las capacidades de análisis. Los modelos
+generados a partir de estas técnicas representan la información mediante
+nubes de puntos, usualmente en archivos con extensión “.las”, cuyo tamaño
+puede alcanzar o superar el orden de los gigabytes, debido a la alta densidad
+de datos.
+A través de la aplicación de diversos algoritmos del paquete LiDR y
+Cloudstation de Yellowscan, se ha logrado clasificar suelo, tipos de coberturas,
+generar modelos de elevación y segmentar árboles individuales de forma
+automatizada. Estos algoritmos permiten extraer variables relacionadas con el
+
+tamaño y la estructura de los árboles, como altura, volumen y cobertura de
+copa. Sin embargo, persisten limitaciones en la automatización de una
+clasificación precisa de especies arbóreas. En este sentido, Wang y
+colaboradores (2024) proponen técnicas alternativas que podrían superar
+estas limitaciones.
+Esperamos explorar algoritmos de machine learning, redes neuronales y visión
+por computadora que nos permitan mejorar la segmentación y clasificación de
+la nube de puntos de sensores LiDAR y fotogrametría con drones a nivel de
+árboles individuales. La metodología involucraría la exploración de
+clasificaciones con aprendizaje supervisado y no supervisado utilizando
+técnicas de reentrenamiento, aprendizaje contrastivo y redes neuronales
+gráficas.
+Los resultados esperados incluyen la exploración de aplicaciones de
+inteligencia artificial que nos permitan mejorar la segmentación y clasificación
+de la nube de puntos de sensores LiDAR a nivel de árboles individuales que
+permitan generar: nubes de puntos clasificada según árboles individuales con
+alta precisión, nubes de puntos clasificada según categoría de especie de
+árboles individuales y bases de datos de árboles individuales con variables de
+tamaño y especie
+
+Disponibilidad de datos
+Para el desarrollo del proyecto se cuenta con datos de alta precisión y
+consistencia, obtenidos mediante tecnología LiDAR en más de 1.000 hectáreas
+de bosque. Además, en una parte de esta superficie se dispone también de
+datos provenientes de relevamientos de campo.
+
+
