@@ -1,0 +1,46 @@
+digraph pipeline {
+    // Graph styling
+    rankdir=LR;
+    node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11];
+    edge [fontname="Arial", fontsize=10];
+    
+    // Color scheme (pastel)
+    bgcolor="white";
+    
+    // Main nodes
+    datos [label="Datos LiDAR/RGB\n(>1000 ha)", fillcolor="#E8F4F8"];
+    campo [label="Etiquetas\nde campo", fillcolor="#E8F4F8"];
+    preproceso [label="Preprocesamiento\n(filtrado, normalización,\nclasificación ground)", fillcolor="#FFF4E6"];
+    segmentacion [label="Segmentación\nárboles individuales", fillcolor="#FFF4E6"];
+    features [label="Extracción\nde features\n(altura, copa, forma)", fillcolor="#F0E6FF"];
+    clasificacion [label="Clasificación\nfamilia/especie\n(ML/DL)", fillcolor="#E6F3E6"];
+    qa [label="QA/Validación\n(métricas, cross-site)", fillcolor="#FFE6E6"];
+    
+    // Output nodes
+    salida1 [label="Nubes clasificadas\npor árbol", fillcolor="#E6F7FF", shape=note];
+    salida2 [label="Base de datos\ncon especie + vars", fillcolor="#E6F7FF", shape=note];
+    salida3 [label="Análisis de biomasa\n(opcional)", fillcolor="#F5F5F5", shape=note, style="rounded,dashed"];
+    salida4 [label="Monitoreo temporal\n(opcional)", fillcolor="#F5F5F5", shape=note, style="dashed"];
+    
+    // Main pipeline flow
+    datos -> preproceso [label="  nubes .las"];
+    preproceso -> segmentacion [label="  nube normalizada"];
+    segmentacion -> features [label="  árboles segmentados"];
+    features -> clasificacion [label="  vector features"];
+    clasificacion -> qa [label="  predicciones"];
+    
+    // Etiquetas de campo feed into both segmentation (validation/refinement) and classification (training)
+    campo -> segmentacion [label="  validación/ajuste", style=dashed, color="#666666"];
+    campo -> clasificacion [label="  training"];
+    
+    // Outputs
+    qa -> salida1 [label="  validado"];
+    qa -> salida2 [label="  validado"];
+    
+    // Optional branches
+    features -> salida3 [style=dashed, label="  vars estructurales", color="#999999"];
+    features -> salida4 [style=dashed, label="  series temporales", color="#999999"];
+    
+    // Feedback loop
+    qa -> preproceso [label="  ajustes", style=dashed, color="#999999"];
+}
