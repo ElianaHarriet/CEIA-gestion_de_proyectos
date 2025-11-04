@@ -303,90 +303,114 @@ Para el desarrollo del presente proyecto se supone que:
 \section{6. Product Backlog}
 \label{sec:backlog}
 
-El Product Backlog debe organizarse en cuatro \textbf{\textit{\'{e}picas}} fundamentales del proyecto. Cada \'{e}pica debe contener al menos dos historias de usuario que describan funcionalidades clave.
+Este Product Backlog se organiza en cuatro \textbf{\'{e}picas} alineadas al flujo del pipeline. Cada \'{e}pica contiene al menos dos historias de usuario (HU), redactadas en el formato: ``\textit{Como [rol], quiero [tal cosa] para [tal otra cosa]}''. Cada HU indica \textbf{prioridad} y \textbf{Story Points (SP)}.
 
-El Product Backlog debe permitir interpretar cómo será el proyecto y su funcionalidad. Se deben indicar claramente las prioridades entre las historias de usuario y si hay alguna opcional.
+\textbf{Criterio para Story Points (SP).} Se punt\'ua cada historia seg\'un tres dimensiones y se redondea la suma al n\'umero Fibonacci superior m\'as cercano (1, 2, 3, 5, 8, 13, 21, 34):
+\begin{itemize}
+  \item Dificultad (cantidad de trabajo): 1 / 3 / 5
+  \item Complejidad t\'ecnica: 1 / 5 / 13
+  \item Incertidumbre (riesgo/novedad): 2 / 3 / 5
+\end{itemize}
+\vspace{-0.5em}
+\noindent SP $=$ FibonacciRedondeado(Dificultad + Complejidad + Incertidumbre).
 
-Las historias de usuario deben ser breves, claras y medibles, expresando el rol, la necesidad y el propósito de cada funcionalidad. También deben tener una prioridad definida para facilitar la planificación de los sprints.
-
-Cada historia de usuario debe incluir una ponderación en \textit{Story Points}, un número entero que representa el tama\~no relativo de la historia. El criterio para calcular los Story Points debe indicarse explícitamente.
-
-Las historias deben seguir el formato: ``\textit{Como [rol], quiero [tal cosa] para [tal otra cosa]}''.
-
-Las \'{e}picas deben estructurarse de la siguiente forma:
+	extbf{Roles considerados:} T\'ecnico INTA Yuto, Investigador INTA, Colaborador externo.
 
 \begin{itemize}
-  \item \textbf{\'{E}pica 1}
+  \item \textbf{\'{E}pica 1 — Ingesta y preprocesamiento de datos}
     \begin{itemize}
-      \item HU1
-      \item HU2
+      \item \textbf{HU1.} Como T\'ecnico INTA Yuto, quiero cargar y validar un lote de nubes LiDAR y etiquetas asociadas para iniciar el procesamiento de un sitio. [Prioridad: Alta, SP: 13 (D3+C5+I3)] \textit{(Opcional: No)}
+      \item \textbf{HU2.} Como Investigador INTA, quiero normalizar alturas y clasificar puntos (suelo/vegetaci\'on) para asegurar datos consistentes para la segmentaci\'on. [Prioridad: Alta, SP: 13 (D3+C5+I3)] \textit{(Opcional: No)}
     \end{itemize}
-  \item \textbf{\'{E}pica 2}
+  \item \textbf{\'{E}pica 2 — Segmentaci\'on de \'{a}rboles individuales}
     \begin{itemize}
-      \item HU3
-      \item HU4
+      \item \textbf{HU3.} Como T\'ecnico INTA Yuto, quiero segmentar \'{a}rboles individuales en un sitio para contar con instancias por \'{a}rbol. [Prioridad: Alta, SP: 21 (D5+C13+I3)] \textit{(Opcional: No)}
+      \item \textbf{HU4.} Como Investigador INTA, quiero obtener un resumen de individuos segmentados y cobertura por sitio para monitorear calidad y completitud. [Prioridad: Media, SP: 8 (D3+C3+I2)] \textit{(Opcional: No)}
     \end{itemize}
-  \item \textbf{\'{E}pica 3}
+  \item \textbf{\'{E}pica 3 — Extracci\'on de features e integraci\'on RGB}
     \begin{itemize}
-      \item HU5
-      \item HU6
+      \item \textbf{HU5.} Como Investigador INTA, quiero extraer variables estructurales por \'{a}rbol (altura, \'{a}rea/volumen de copa, densidad, descriptores geom\'etricos) para alimentar modelos de clasificaci\'on. [Prioridad: Alta, SP: 13 (D5+C5+I3)] \textit{(Opcional: No)}
+      \item \textbf{HU6.} Como T\'ecnico INTA Yuto, quiero evaluar e integrar informaci\'on RGB como feature complementario para mejorar la discriminaci\'on de especies cuando aporte valor. [Prioridad: Media-Alta, SP: 13 (D3+C5+I3)] \textit{(Opcional: No; se considerar\'a su uso seg\'un resultados)}
     \end{itemize}
-  \item \textbf{\'{E}pica 4}
+  \item \textbf{\'{E}pica 4 — Clasificaci\'on taxon\'omica y resultados}
     \begin{itemize}
-      \item HU7
-      \item HU8
+      \item \textbf{HU7.} Como Investigador INTA, quiero clasificar cada \'{a}rbol a nivel de \textbf{familia} para contar con mapas y estad\'isticas de composici\'on taxon\'omica por sitio. [Prioridad: Muy Alta, SP: 21 (D5+C13+I3)] \textit{(Opcional: No)}
+      \item \textbf{HU8.} Como Investigador INTA, quiero clasificar a nivel de \textbf{especie} cuando sea viable para an\'alisis m\'as finos. [Prioridad: Media, SP: 34 (D5+C13+I5)] \textit{(Opcional: S\'i; aspiracional seg\'un datos)}
     \end{itemize}
 \end{itemize}
 
-\textbf{Reglas para definir historias de usuario:}
+    extbf{Notas:}
 \begin{itemize}
-  \item Ser concisas y claras.
-  \item Expresarlas en términos cuantificables y medibles.
-  \item No dejar margen para interpretaciones ambiguas.
-  \item Indicar claramente su prioridad y si son opcionales.
-  \item Considerar regulaciones y normas vigentes.
+  \item La \textit{validaci\'on cross-site} se tratar\'a como \textbf{criterio de aceptaci\'on} de las HU de clasificaci\'on (Secci\'on~\ref{sec:criteriosAceptacion}), no como HU independiente.
+  \item La carga segura de datos y aspectos de bit\'acora/\'etica se abordan en Secciones~\ref{sec:gobernanza} y \ref{sec:riesgos}.
+  \item \textbf{Reproducibilidad:} el pipeline completo y sus m\'odulos deber\'an ejecutarse por script y dejar logs/configuraciones reproducibles; esto se exigir\'a como \textbf{criterio de aceptaci\'on} en las HU de m\'odulo (Secci\'on~\ref{sec:criteriosAceptacion}).
+  \item \textbf{Exportaci\'on de resultados (HU7/HU8):} se incluir\'a como criterios de aceptaci\'on la generaci\'on de salidas en formatos acordados, con candidatos: CSV/Parquet (tabular por \'{a}rbol), GeoPackage/GeoJSON (geoespacial) y/o LAS con etiquetas por punto. La selecci\'on final podr\'a ajustarse para maximizar utilidad y calidad de uso.
+  \item \textbf{RGB:} se considerar\'a su integraci\'on cuando aporte valor; no se requerir\'a presentar comparativas de performance como entregable espec\'ifico.
 \end{itemize}
 
 \section{7. Criterios de aceptación de historias de usuario}
 \label{sec:criteriosAceptacion}
 
-Los criterios de aceptación deben establecerse para cada historia de usuario, asegurando que se cumplan las condiciones necesarias para que la funcionalidad sea validada correctamente.
-
-Cada historia debe tener criterios medibles, específicos y verificables. Deben permitir validar que se cumple con las necesidades del usuario.
-
-Se estructuran de forma análoga a las \'{e}picas del backlog:
+Los siguientes criterios son medibles, verificables y permiten declarar cada historia como Done. Se incluyen reproducibilidad por script y, cuando aplique, validación entre sitios y formatos de exportación acordados.
 
 \begin{itemize}
-  \item \textbf{\'{E}pica 1}
+  \item \textbf{HU1 — Carga y validación de datos (LiDAR + etiquetas)}
     \begin{itemize}
-      \item Criterios de aceptación HU1
-      \item Criterios de aceptación HU2
+      \item Se ingiere al menos un sitio completo (nubes \texttt{.las} y etiquetas asociadas) indicando rutas de entrada y salida por archivo de configuración versionado.
+      \item Se valida automáticamente: CRS, bounding box, densidad de puntos, presencia de atributos clave, consistencia de IDs entre LiDAR y etiquetas. Se genera un reporte (CSV/HTML) con resultados y advertencias.
+      \item Fallas de validación detienen el proceso con mensaje claro y código de salida distinto de cero; se registran logs con timestamp reproducibles.
+      \item Ejecución reproducible via único script/comando documentado (incluye parámetros y semillas, deja artefactos y logs en carpeta de salida).
     \end{itemize}
-  \item \textbf{\'{E}pica 2}
+  \item \textbf{HU2 — Normalización de alturas y clasificación suelo/vegetación}
     \begin{itemize}
-      \item Criterios de aceptación HU3
-      \item Criterios de aceptación HU4
+      \item Se genera DTM/DSM y alturas normalizadas tal que la mediana de altura del suelo por tile quede en 0\,m \(\pm\) tolerancia definida, documentada en el reporte.
+      \item Clasificación de puntos en suelo/vegetación disponible como atributo y resumen de calidad (porcentaje de puntos por clase, densidad post-filtrado) por tile/sitio.
+      \item QA mínimo: histogramas/figuras antes/después y métricas de control guardadas; parámetros utilizados quedan registrados en logs/config.
+      \item Pipeline reproducible por script con entrada/salida configurables y sin pasos manuales.
     \end{itemize}
-  \item \textbf{\'{E}pica 3}
+  \item \textbf{HU3 — Segmentación de árboles individuales}
     \begin{itemize}
-      \item Criterios de aceptación HU5
-      \item Criterios de aceptación HU6
+      \item Se produce una asignación de ID de árbol por punto o por cluster con cobertura \(>\) 90\% del área procesada y sin IDs duplicados dentro del sitio.
+      \item Validación en un subconjunto anotado: se reporta al menos una métrica de localización/segmentación (p. ej., IoU, precisión/recobrado de detección de copas) con umbral objetivo acordado con INTA.
+      \item Entregables: listado de individuos (ID, centroides, bounding geometry) y resumen de conteo por tile/sitio exportados (CSV/GeoPackage).
+      \item Ejecución por script, parámetros y semillas registrados; errores/omisiones quedan trazados en logs.
     \end{itemize}
-  \item \textbf{\'{E}pica 4}
+  \item \textbf{HU4 — Resumen de individuos y cobertura por sitio}
     \begin{itemize}
-      \item Criterios de aceptación HU7
-      \item Criterios de aceptación HU8
+      \item Se genera una tabla por sitio con: número de individuos, densidad (ind/ha), y cobertura de copa estimada (\%).
+      \item Consistencias: el total de individuos coincide con el producido por HU3 (\(\pm\) 1\%); se documentan supuestos del cálculo de cobertura.
+      \item Exportes: CSV/Parquet y, cuando corresponda, capa geoespacial (GeoPackage/GeoJSON) con polígonos/superficies de copa.
+      \item Reproducibilidad: script único genera todas las salidas en una carpeta con sello temporal y logs.
     \end{itemize}
-\end{itemize}
-
-\textbf{Reglas para definir criterios de aceptación:}
-\begin{itemize}
-  \item Medibles y verificables.
-  \item Especificar cuándo una historia se considera completada.
-  \item Incluir condiciones específicas.
-  \item No ambiguos.
-  \item Probables de testear funcional o técnicamente.
-  \item Mínimo 3 criterios por HU.
+  \item \textbf{HU5 — Extracción de features estructurales por árbol}
+    \begin{itemize}
+      \item Se calculan y documentan al menos: altura, área de copa, volumen/forma de copa, densidad de puntos y 2–3 descriptores geométricos adicionales por individuo.
+      \item Esquema de datos publicado (diccionario de variables, unidades, rangos esperados) y control de calidad (tasas de faltantes \(<\) 2\% salvo justificación en reporte).
+      \item Tests mínimos: verificación en un subconjunto sintético o reducido con valores esperados y tiempo de ejecución \(\le\) objetivo acordado.
+      \item Exportes tabulares (CSV/Parquet) listos para modelado; reproducible por script con logs.
+    \end{itemize}
+  \item \textbf{HU6 — Evaluación/integración de RGB como feature}
+    \begin{itemize}
+      \item Se documenta decisión: no integrar si no aporta valor medible; integrar si aporta mejora. Criterio de aporte: aumento \(\ge\) 2–3 pp en macro-F1 (o métrica acordada) en validación interna.
+      \item Si se integra: features RGB quedan en el dataset de entrenamiento con trazabilidad y ablation simple (con/\,sin RGB) registrada en un breve informe.
+      \item Si no se integra: se guarda el experimento y la justificación (dataset insuficiente, costo/beneficio, ruido), quedando la puerta abierta a futuro.
+      \item Reproducibilidad por script; parámetros de fusión y preprocesamiento RGB registrados en config/logs.
+    \end{itemize}
+  \item \textbf{HU7 — Clasificación a nivel de familia}
+    \begin{itemize}
+      \item Métrica objetivo en hold-out: macro-F1 y balanced accuracy alcanzan o superan el umbral acordado con INTA para familia (p. ej., macro-F1 \(\ge\) 0.70), con reporte de varianza por semillas.
+      \item Validación \emph{cross-site} cuando los datos lo permiten: entrenar en sitio A y evaluar en sitio B; se reportan métricas por sitio y matriz de confusión.
+      \item Exportes obligatorios: predicciones por árbol en CSV/Parquet (ID, familia, probabilidad/confianza), y capa geoespacial (GeoPackage/GeoJSON) o LAS etiquetado por punto, según aplique.
+      \item Reproducibilidad: entrenamiento e inferencia se ejecutan por script único con configuración versionada; se guardan pesos, semillas, y logs.
+    \end{itemize}
+  \item \textbf{HU8 — Clasificación a nivel de especie (aspiracional)}
+    \begin{itemize}
+      \item Condición de datos: al menos \(n\) muestras por especie prioritaria; en su ausencia, se entrega análisis de factibilidad y plan de muestreo/curación.
+      \item Métrica objetivo en hold-out por especie prioritaria con umbral inicial acordado con INTA (p. ej., macro-F1 \(\ge\) 0.50); se reportan clases minoritarias y errores comunes.
+      \item Validación \emph{cross-site} sujeta a disponibilidad; si no es posible, se explicita y se compensa con validación temporal o \emph{k}-fold estratificado.
+      \item Exportes análogos a HU7 y notebook/Reporte breve con hallazgos y limitaciones.
+      \item Reproducibilidad por script con registros de configuración, pesos y logs.
+    \end{itemize}
 \end{itemize}
 
 \section{8. Fases de CRISP-DM}
