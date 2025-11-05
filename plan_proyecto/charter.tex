@@ -353,7 +353,7 @@ Este Product Backlog se organiza en cuatro \textbf{\'{e}picas} alineadas al fluj
 
 \textbf{Notas:}
 \begin{itemize}
-  \item La \textit{validaci\'on cross-site} se tratar\'a como \textbf{criterio de aceptaci\'on} de las HU de clasificaci\'on (Secci\'on~\ref{sec:criteriosAceptacion}), no como HU independiente.
+  \item \textbf{Alcance ajustado:} el proyecto trabaja con \textbf{1 sitio único} de 200--300 ha, por lo que la validación será \textbf{espacial intra-sitio} (hold-out por bloques, k-fold espacial), no cross-site entre diferentes bosques.
   \item La carga segura de datos y aspectos de bit\'acora/\'etica se abordan en Secciones~\ref{sec:gobernanza} y \ref{sec:riesgos}.
   \item \textbf{Reproducibilidad:} el pipeline completo y sus m\'odulos deber\'an ejecutarse por script y dejar logs/configuraciones reproducibles; esto se exigir\'a como \textbf{criterio de aceptaci\'on} en las HU de m\'odulo (Secci\'on~\ref{sec:criteriosAceptacion}).
   \item \textbf{Exportaci\'on de resultados (HU7/HU8):} se incluir\'a como criterios de aceptaci\'on la generaci\'on de salidas en formatos acordados, con candidatos: CSV/Parquet (tabular por \'{a}rbol), GeoPackage/GeoJSON (geoespacial) y/o LAS con etiquetas por punto. La selecci\'on final podr\'a ajustarse para maximizar utilidad y calidad de uso.
@@ -411,15 +411,15 @@ Los siguientes criterios son medibles, verificables y permiten declarar cada his
   \item \textbf{HU7 — Clasificación a nivel de familia}
     \begin{itemize}
       \item Métrica objetivo en hold-out: macro-F1 y balanced accuracy alcanzan o superan el umbral acordado con INTA para familia (p. ej., macro-F1 \(\ge\) 0.70), con reporte de varianza por semillas.
-      \item Validación \emph{cross-site} cuando los datos lo permiten: entrenar en sitio A y evaluar en sitio B; se reportan métricas por sitio y matriz de confusión.
+      \item \textbf{Validación espacial intra-sitio}: hold-out por bloques espaciales o k-fold espacial; se reportan métricas por fold y matriz de confusión agregada.
       \item Exportes obligatorios: predicciones por árbol en CSV/Parquet (ID, familia, probabilidad/confianza), y capa geoespacial (GeoPackage/GeoJSON) o LAS etiquetado por punto, según aplique.
       \item Reproducibilidad: entrenamiento e inferencia se ejecutan por script único con configuración versionada; se guardan pesos, semillas, y logs.
     \end{itemize}
   \item \textbf{HU8 — Clasificación a nivel de especie (aspiracional)}
     \begin{itemize}
-      \item Condición de datos: al menos \(n\) muestras por especie prioritaria; en su ausencia, se entrega análisis de factibilidad y plan de muestreo/curación.
+      \item Condición de datos: al menos \(n\) muestras por especie prioritaria dentro de las \textbf{hasta 6 categorías de árboles de gran porte}; en su ausencia, se entrega análisis de factibilidad y plan de muestreo/curación.
       \item Métrica objetivo en hold-out por especie prioritaria con umbral inicial acordado con INTA (p. ej., macro-F1 \(\ge\) 0.50); se reportan clases minoritarias y errores comunes.
-      \item Validación \emph{cross-site} sujeta a disponibilidad; si no es posible, se explicita y se compensa con validación temporal o \emph{k}-fold estratificado.
+      \item \textbf{Validación espacial intra-sitio}: k-fold estratificado espacial o hold-out por bloques; se reporta estabilidad de métricas entre folds.
       \item Exportes análogos a HU7 y notebook/Reporte breve con hallazgos y limitaciones.
       \item Reproducibilidad por script con registros de configuración, pesos y logs.
     \end{itemize}
