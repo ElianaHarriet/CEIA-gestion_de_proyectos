@@ -211,6 +211,14 @@ Dotar a INTA de una herramienta automatizada basada en inteligencia artificial q
 \section{4. Alcance del proyecto}
 \label{sec:alcance}
 
+\begin{center}
+\colorbox{cyan!10}{\parbox{0.95\textwidth}{%
+\textbf{Alcance ajustado (INTA – Nov 2025):} El proyecto se concentra en un caso de estudio específico: un sitio forestal de 200--300 ha, con \~{}120 árboles georreferenciados, enfocándose en hasta 6 categorías de árboles de gran porte. Este ajuste, frente a la propuesta original de múltiples sitios y \(>\)1.000 ha, reduce la variabilidad y permite un desarrollo más profundo del pipeline. Datos de una única campaña LiDAR, sin análisis multitemporal.
+}}
+\end{center}
+
+\vspace{0.5em}
+
 El presente proyecto incluye:
 
 \begin{itemize}
@@ -232,16 +240,16 @@ El presente proyecto incluye:
 	
 	\item \textbf{Desarrollo y evaluación de modelos de clasificación:} Experimentación con múltiples técnicas de machine learning y deep learning para clasificación de especies. Se explorarán diferentes arquitecturas y enfoques (supervisados y no supervisados), seleccionando los que ofrezcan mejores resultados según métricas de performance definidas.
 	
-	\item \textbf{Clasificación taxonómica a nivel familia y especie:} 
+	\item \textbf{Clasificación taxonómica a nivel familia y especie (acotada al alcance):} 
 	\begin{itemize}
-		\item Clasificación a nivel de familia taxonómica (objetivo principal y prioritario).
-		\item Clasificación a nivel de especie (objetivo aspiracional, sujeto a disponibilidad de datos etiquetados suficientes y resultados experimentales).
+		\item Clasificación a nivel de familia taxonómica (objetivo principal y prioritario) sobre \textbf{árboles de gran porte} incluidos en las \textbf{$\le$ 6 categorías} definidas con INTA.
+		\item Clasificación a nivel de especie (objetivo aspiracional), \textbf{sujeta a disponibilidad de etiquetas suficientes} dentro de las categorías seleccionadas y a resultados experimentales.
 	\end{itemize}
 	
-	\item \textbf{Validación y análisis de performance:} 
+	\item \textbf{Validación y análisis de performance (alineada al alcance):} 
 	\begin{itemize}
 		\item Evaluación exhaustiva con métricas estándar (accuracy, precision, recall, F1-score).
-		\item Validación cruzada entre diferentes sitios/bosques para medir capacidad de generalización (en la medida que los datos disponibles lo permitan).
+		\item \textbf{Validación espacial intra-sitio} (\textit{e.g.}, hold-out por bloques, k-fold espacial) para medir generalización dentro del sitio disponible.
 		\item Análisis detallado de errores, identificando qué especies se confunden más frecuentemente y las causas de fallos en las predicciones.
 	\end{itemize}
 	
@@ -264,9 +272,9 @@ El presente proyecto incluye:
 	\item \textbf{Memoria del trabajo final:} Redacción completa del documento académico incluyendo marco teórico, metodología, resultados, discusión y conclusiones.
 \end{itemize}
 
-\textbf{Funcionalidades opcionales} (se implementarán según disponibilidad de tiempo y viabilidad técnica):
+\textbf{Funcionalidades opcionales} (se implementarán según disponibilidad de tiempo y viabilidad técnica; varias requieren datos adicionales no contemplados en este alcance):
 \begin{itemize}
-	\item Análisis de series temporales para detección de cambios en la estructura y composición del bosque entre diferentes épocas de adquisición.
+	\item Análisis de series temporales para detección de cambios (\textit{requeriría datos multitemporales no disponibles en este alcance}).
 	\item Estimación cuantitativa de biomasa y stock de carbono a partir de las variables estructurales extraídas.
 	\item Módulos adicionales de monitoreo temporal que permitan evaluar dinámica forestal.
 \end{itemize}
@@ -274,12 +282,14 @@ El presente proyecto incluye:
 El presente proyecto \textbf{no incluye}:
 \begin{itemize}
 	\item Adquisición de nuevos datos LiDAR con drones. La captura de datos es responsabilidad de INTA y se utilizarán los datasets existentes.
-	\item Recolección de nuevas etiquetas de campo. Se trabajará con las etiquetas de especies provistas por INTA.
+	\item Recolección de nuevas etiquetas de campo por parte del proyecto. La generación y validación de etiquetas sobre imágenes será coordinada por INTA/UNJu en paralelo y \textbf{fuera del alcance} de este trabajo.
 	\item Desarrollo de interfaz gráfica de usuario (GUI) o aplicación web/móvil para visualización interactiva de resultados.
 	\item Despliegue del sistema en infraestructura de producción de INTA. Se proveerá toda la documentación necesaria para el despliegue, pero la implementación en sus sistemas es externa al alcance.
 	\item Capacitación formal o talleres para el equipo técnico de INTA. El conocimiento se transferirá mediante la documentación técnica completa.
 	\item Aplicación del modelo a otros ecosistemas fuera de los bosques nativos del noroeste argentino o a bosques no nativos. El alcance se limita a los datos disponibles de la región NOA.
 	\item Notebooks de análisis exploratorio de datos (EDA) como entregable formal, aunque se desarrollarán como parte del proceso de trabajo y podrán compartirse como material complementario.
+	\item \textbf{Validación cross-site} (entre distintos sitios) y \textbf{análisis multitemporal}; requieren datos que no forman parte del alcance confirmado.
+	\item \textbf{Clasificación de arbustos/arbustales u otras formas de vida} fuera de \textit{árboles de gran porte} definidos con INTA.
 \end{itemize}
 
 
@@ -289,13 +299,15 @@ El presente proyecto \textbf{no incluye}:
 Para el desarrollo del presente proyecto se supone que:
 
 \begin{itemize}
-	\item \textbf{Disponibilidad de datos LiDAR:} INTA garantizará acceso continuo a los datos LiDAR durante todo el proyecto. Se reconoce que INTA trabaja en paralelo en el procesamiento y mejora de la calidad de estos datos, por lo que pueden aplicarse modificaciones o mejoras en la medida de lo posible. Cualquier retraso en la entrega de datos se atribuirá a tareas legítimas de procesamiento y no afectará significativamente el cronograma.
+	\item \textbf{Disponibilidad de datos LiDAR (confirmado con INTA – Nov 2025):} INTA garantizará acceso continuo a los datos LiDAR del sitio de trabajo (200--300 ha) durante todo el proyecto. Los datos están disponibles en formatos LAS 1.2/1.4 o LAZ, con atributos de intensidad, RGB y retornos múltiples. INTA puede colgar los datos en la nube para facilitar el acceso. Se reconoce que INTA trabaja en paralelo en el procesamiento y mejora de la calidad de estos datos, por lo que pueden aplicarse modificaciones o mejoras en la medida de lo posible. Cualquier retraso en la entrega de datos se atribuirá a tareas legítimas de procesamiento y no afectará significativamente el cronograma.
 	
-	\item \textbf{Estado de las etiquetas de campo:} Las etiquetas de especies a nivel de árbol individual (datos de campo) están en proceso de validación por parte de INTA. Se asume que estarán disponibles en tiempo razonable para las etapas de entrenamiento y validación de los modelos. Este supuesto requiere validación temprana mediante reuniones con el director.
+	\item \textbf{Estado de las etiquetas de campo (confirmado con INTA – Nov 2025):} INTA dispone de aproximadamente 120 árboles con datos georreferenciados de campo. Las etiquetas sobre imágenes están en desarrollo conjunto con la Universidad Nacional de Jujuy (UNJu) en paralelo a este proyecto. Se asume que los datos de campo disponibles y las etiquetas en desarrollo estarán accesibles en tiempo razonable para las etapas de entrenamiento y validación de los modelos. Este supuesto requiere validación temprana mediante reuniones con el director. El alcance del proyecto se limita a \textbf{hasta 6 categorías de árboles de gran porte}, excluyendo arbustos.
 	
 	\item \textbf{Acceso a recursos computacionales GPU:} Se contará con acceso a recursos de cómputo GPU, ya sea a través del Laboratorio de Sistemas Embebidos (LSE) de FIUBA, plataformas cloud para estudiantes, u otros medios disponibles. Se reconoce que pueden existir limitaciones operativas como restricciones de tiempo de uso diario o colas de espera para acceder al recurso. La computadora personal del estudiante no es suficiente para el procesamiento intensivo requerido.
 	
-	\item \textbf{Viabilidad de clasificación taxonómica:} Es técnicamente viable lograr clasificación automatizada de especies al menos a nivel de familia taxonómica. La clasificación a nivel de especie también se considera factible, aunque dependerá de la cantidad de especímenes etiquetados disponibles por categoría y de los resultados experimentales. Los umbrales de calidad aceptables (métricas como accuracy, precision, recall) se definirán en conjunto con INTA durante las primeras etapas del proyecto.
+	\item \textbf{Viabilidad de clasificación taxonómica (ajustado al alcance):} Es técnicamente viable lograr clasificación automatizada de especies al menos a nivel de familia taxonómica sobre las \textbf{hasta 6 categorías de árboles de gran porte} acordadas con INTA. La clasificación a nivel de especie también se considera factible, aunque dependerá de la cantidad de especímenes etiquetados disponibles por categoría dentro del conjunto de \~{}120 árboles y de los resultados experimentales. Los umbrales de calidad aceptables acordados son: macro-F1 \(\ge\) 0,70 para familia y \(\ge\) 0,60 para especie.
+	
+	\item \textbf{Alcance limitado a un sitio (confirmado con INTA – Nov 2025):} El proyecto trabajará con datos de un solo sitio de 200--300 ha. Esto implica que la validación será espacial intra-sitio (hold-out por bloques, k-fold espacial) y no habrá validación cross-site entre diferentes bosques. La propuesta original consideraba múltiples sitios con alta variabilidad; el alcance ajustado reduce esta variabilidad y simplifica el problema.
 	
 	\item \textbf{Propiedad y uso legal de los datos:} INTA es el propietario exclusivo de los datos LiDAR y de campo. No existen restricciones legales, acuerdos de confidencialidad ni permisos especiales requeridos para el uso de estos datos en el contexto del trabajo final del posgrado. Los resultados del proyecto podrán ser publicados y compartidos de forma abierta bajo su previo permiso.
 \end{itemize}
