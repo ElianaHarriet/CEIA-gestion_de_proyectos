@@ -314,7 +314,7 @@ Este Product Backlog se organiza en cuatro \textbf{\'{e}picas} alineadas al fluj
 \vspace{-0.5em}
 \noindent SP $=$ FibonacciRedondeado(Dificultad + Complejidad + Incertidumbre).
 
-	extbf{Roles considerados:} T\'ecnico INTA Yuto, Investigador INTA, Colaborador externo.
+  		extbf{Roles considerados:} T\'ecnico INTA Yuto, Investigador INTA, Colaborador externo.
 
 \begin{itemize}
   \item \textbf{\'{E}pica 1 — Ingesta y preprocesamiento de datos}
@@ -339,7 +339,7 @@ Este Product Backlog se organiza en cuatro \textbf{\'{e}picas} alineadas al fluj
     \end{itemize}
 \end{itemize}
 
-    extbf{Notas:}
+  	extbf{Notas:}
 \begin{itemize}
   \item La \textit{validaci\'on cross-site} se tratar\'a como \textbf{criterio de aceptaci\'on} de las HU de clasificaci\'on (Secci\'on~\ref{sec:criteriosAceptacion}), no como HU independiente.
   \item La carga segura de datos y aspectos de bit\'acora/\'etica se abordan en Secciones~\ref{sec:gobernanza} y \ref{sec:riesgos}.
@@ -363,7 +363,7 @@ Los siguientes criterios son medibles, verificables y permiten declarar cada his
     \end{itemize}
   \item \textbf{HU2 — Normalización de alturas y clasificación suelo/vegetación}
     \begin{itemize}
-      \item Se genera DTM/DSM y alturas normalizadas tal que la mediana de altura del suelo por tile quede en 0\,m \(\pm\) tolerancia definida, documentada en el reporte.
+      \item Se generan el DTM y el DSM y se normalizan las alturas restando el DTM (nDSM). Como control de offset, se valida que, por tile, la mediana de las alturas de los puntos clasificados como suelo esté dentro de una tolerancia T respecto de 0\,m (nivel de referencia); T queda definida y documentada en el reporte. Si el offset excede T, se ajustan parámetros o se reestima el DTM.
       \item Clasificación de puntos en suelo/vegetación disponible como atributo y resumen de calidad (porcentaje de puntos por clase, densidad post-filtrado) por tile/sitio.
       \item QA mínimo: histogramas/figuras antes/después y métricas de control guardadas; parámetros utilizados quedan registrados en logs/config.
       \item Pipeline reproducible por script con entrada/salida configurables y sin pasos manuales.
