@@ -415,14 +415,308 @@ Los siguientes criterios son medibles, verificables y permiten declarar cada his
 
 \section{8. Fases de CRISP-DM}
 
-\begin{enumerate}
-  \item \textbf{Comprensión del negocio:} objetivo, valor agregado de IA, métricas de éxito.
-  \item \textbf{Comprensión de los datos:} tipo, origen, cantidad, calidad.
-  \item \textbf{Preparación de los datos:} características clave, transformaciones necesarias.
-  \item \textbf{Modelado:} tipo de problema, algoritmos posibles.
-  \item \textbf{Evaluación del modelo:} métricas de rendimiento.
-  \item \textbf{Despliegue del modelo (opcional):} tipo de despliegue y herramientas.
-\end{enumerate}
+El proyecto se organiza según la metodología CRISP-DM (\textit{Cross-Industry Standard Process for Data Mining}), adaptada al contexto de clasificación de especies arbóreas con datos LiDAR. Se presentan las cinco primeras fases; la fase de Despliegue queda fuera del alcance del trabajo final.
+
+\subsection{8.1. Comprensión del negocio}
+
+\textbf{Objetivo:} Entender el problema de clasificación de especies en bosques nativos del NOA y el valor de la solución automatizada basada en IA para INTA Yuto.
+
+\textbf{Preguntas clave:}
+\begin{itemize}
+  \item ¿Por qué INTA necesita clasificar especies de forma automatizada?
+  \item ¿Qué limitaciones tiene el proceso manual actual?
+  \item ¿Qué beneficios concretos aportará la solución (tiempo, costo, escalabilidad)?
+  \item ¿Cuáles son las métricas de éxito acordadas con el cliente?
+\end{itemize}
+
+\textbf{Valor agregado de la IA:}
+\begin{itemize}
+  \item Automatización del procesamiento de grandes extensiones (200--300 ha) de nubes de puntos LiDAR.
+  \item Clasificación taxonómica escalable a nivel familia y especie sin intervención manual exhaustiva.
+  \item Reducción de tiempo y costos en inventarios forestales.
+  \item Base para monitoreo continuo de biodiversidad y dinámica forestal.
+\end{itemize}
+
+\textbf{Métricas de éxito acordadas:}
+\begin{itemize}
+  \item Clasificación de familia: macro-F1 \(\ge\) 0,70.
+  \item Clasificación de especie: macro-F1 \(\ge\) 0,60 (aspiracional).
+  \item Balanced accuracy en umbral a definir con INTA.
+  \item Tolerancia en nivel de referencia (offset 0 m): \(\pm\) 0,10 m (ajustable a \(\pm\) 0,20 m según calidad de datos).
+\end{itemize}
+
+\textbf{Artefactos y entregables:}
+\begin{itemize}
+  \item Documento de objetivos y métricas acordadas.
+  \item Listado de beneficios cuantificables (tiempo, área procesada, precisión esperada).
+  \item Definición de criterios de éxito y umbrales de aceptación.
+\end{itemize}
+
+\textbf{Riesgos identificados:}
+\begin{itemize}
+  \item Cambios en los objetivos o prioridades de INTA durante el proyecto.
+  \item Desalineación entre expectativas de precisión y capacidad técnica real.
+  \item \textit{Mitigación:} reuniones periódicas con el director, validación temprana de métricas, y documentación clara de supuestos.
+\end{itemize}
+
+\subsection{8.2. Comprensión de los datos}
+
+\textbf{Objetivo:} Caracterizar los datos LiDAR, RGB (si aplica) y etiquetas de campo disponibles, evaluando su calidad, completitud y adecuación para el problema.
+
+\textbf{Preguntas clave:}
+\begin{itemize}
+  \item ¿Qué datos están disponibles (LiDAR, RGB, etiquetas de campo)?
+  \item ¿Cuál es la estructura, formato y tamaño de los datos?
+  \item ¿Qué calidad tienen los datos (ruido, puntos faltantes, inconsistencias)?
+  \item ¿Cuántas categorías taxonómicas hay y cómo se distribuyen?
+  \item ¿Qué cobertura tienen las etiquetas de campo respecto al total de datos LiDAR?
+\end{itemize}
+
+\textbf{Descripción de los datos (según alcance confirmado con INTA):}
+\begin{itemize}
+  \item \textbf{Nubes de puntos LiDAR:} 1 sitio, 200--300 ha, formato LAS 1.2/1.4 o LAZ.
+  \item \textbf{Atributos LiDAR:} intensidad, RGB, retornos múltiples, clasificación ground/vegetation (disponible o a generar con LidR).
+  \item \textbf{Etiquetas de campo:} \~{}120 árboles con datos georreferenciados. Etiquetas sobre imágenes en desarrollo (INTA/UNJu).
+  \item \textbf{Categorías taxonómicas:} hasta 6 categorías de \textit{árboles de gran porte} (arbustos fuera de alcance).
+  \item \textbf{Tamaño de datos:} cada nube cubre \~{}30 ha con tamaño 2--9 GB.
+\end{itemize}
+
+\textbf{Análisis exploratorio de datos (EDA):}
+\begin{itemize}
+  \item Visualización de nubes de puntos en 3D (subconjuntos representativos).
+  \item Distribución de densidad de puntos (pts/m\(^2\)) por zona.
+  \item Distribución de clases (familias/especies) en etiquetas de campo.
+  \item Detección de desbalance de clases y evaluación de estrategias de compensación.
+  \item Identificación de ruido, puntos atípicos, o zonas con baja cobertura.
+\end{itemize}
+
+\textbf{Artefactos y entregables:}
+\begin{itemize}
+  \item Reporte de EDA con estadísticas descriptivas y visualizaciones.
+  \item Documentación de estructura de archivos y esquema de datos.
+  \item Análisis de calidad: completitud, consistencia, y limitaciones conocidas.
+\end{itemize}
+
+\textbf{Riesgos identificados:}
+\begin{itemize}
+  \item Datos de campo insuficientes para todas las categorías objetivo.
+  \item Desbalance severo de clases que afecte el entrenamiento.
+  \item Calidad inconsistente entre diferentes zonas del sitio.
+  \item \textit{Mitigación:} análisis temprano de cobertura por clase, estrategias de augmentación de datos si es viable, y comunicación con INTA para priorizar categorías con más datos.
+\end{itemize}
+
+\subsection{8.3. Preparación de los datos}
+
+\textbf{Objetivo:} Limpiar, transformar y organizar los datos LiDAR, RGB (opcional) y etiquetas de campo para que sean aptos para la segmentación y modelado posterior.
+
+\textbf{Preguntas clave:}
+\begin{itemize}
+  \item ¿Qué pasos de preprocesamiento son necesarios (filtrado, clasificación ground/vegetation)?
+  \item ¿Cómo se generan los modelos derivados (DTM, DSM, nDSM)?
+  \item ¿Cómo se integran las imágenes RGB con los datos LiDAR (si aplica)?
+  \item ¿Cómo se vinculan las etiquetas de campo con los árboles en la nube de puntos?
+  \item ¿Qué formato y estructura tendrán los datos procesados?
+\end{itemize}
+
+\textbf{Actividades de preparación:}
+\begin{itemize}
+  \item \textbf{Filtrado y limpieza de nubes de puntos:}
+  \begin{itemize}
+    \item Eliminación de puntos atípicos (ruido, aves, etc.).
+    \item Filtrado de puntos según intensidad o retornos múltiples si es necesario.
+  \end{itemize}
+  
+  \item \textbf{Clasificación ground/vegetation:}
+  \begin{itemize}
+    \item Aplicación de algoritmos de clasificación de suelo (ej. LidR en R, PDAL, o similar).
+    \item Validación visual en subconjuntos representativos.
+  \end{itemize}
+  
+  \item \textbf{Generación de modelos digitales:}
+  \begin{itemize}
+    \item DTM (Digital Terrain Model): modelo del terreno desnudo.
+    \item DSM (Digital Surface Model): modelo de superficie incluyendo vegetación.
+    \item nDSM (normalized DSM): resta DSM - DTM para obtener alturas relativas de vegetación respecto al suelo local. Propósito: convertir alturas absolutas en alturas relativas al suelo, facilitando el análisis estructural de árboles.
+  \end{itemize}
+  
+  \item \textbf{Procesamiento de imágenes RGB (opcional):}
+  \begin{itemize}
+    \item Co-registro espacial entre ortomosaicos RGB y nubes de puntos LiDAR.
+    \item Extracción de información espectral (valores RGB por punto LiDAR).
+    \item Integración condicionada: solo si mejora macro-F1 en \(\ge\) 2--3 puntos porcentuales.
+  \end{itemize}
+  
+  \item \textbf{Integración de etiquetas de campo:}
+  \begin{itemize}
+    \item Vinculación de coordenadas de campo con árboles en nube de puntos.
+    \item Asignación de etiquetas taxonómicas a subconjuntos de puntos LiDAR.
+    \item Validación de matching geoespacial (tolerancia \(\pm\) 0,10--0,20 m).
+  \end{itemize}
+  
+  \item \textbf{Organización y formato de datos:}
+  \begin{itemize}
+    \item Estructura de carpetas: \texttt{data/raw}, \texttt{data/processed}, \texttt{data/labels}.
+    \item Exportación en formatos estándar: LAS/LAZ (nubes), GeoTIFF (rasters), CSV/Parquet (tablas).
+  \end{itemize}
+\end{itemize}
+
+\textbf{Artefactos y entregables:}
+\begin{itemize}
+  \item Nubes de puntos limpias y clasificadas (ground/vegetation).
+  \item Modelos DTM, DSM, nDSM en formato GeoTIFF.
+  \item Datos RGB co-registrados (si aplica).
+  \item Archivo de etiquetas vinculado a puntos LiDAR (CSV, GeoJSON o similar).
+  \item Scripts de preprocesamiento documentados y reproducibles.
+  \item Consistencia espacial verificada entre LiDAR, RGB (si aplica) y etiquetas de campo.
+  \item Reproducibilidad: ejecución completa por script sin pasos manuales.
+\end{itemize}
+
+\textbf{Riesgos identificados:}
+\begin{itemize}
+  \item Calidad desconocida de la clasificación suelo/vegetación: no se sabe si se logrará con exactitud determinar la altura neta de los árboles, lo que afectaría las etapas posteriores de segmentación y extracción de variables.
+  \item Calidad desconocida del co-registro entre RGB y LiDAR: no se sabe si las imágenes RGB estarán suficientemente alineadas con los datos LiDAR para permitir una integración efectiva posterior.
+  \item \textit{Mitigación:} validación visual en subconjuntos, ajuste iterativo de parámetros hasta alcanzar calidad aceptable, y exploración de métodos alternativos si los resultados iniciales no son satisfactorios.
+\end{itemize}
+
+\subsection{8.4. Modelado}
+
+\textbf{Objetivo:} Segmentar árboles individuales, extraer variables estructurales, y desarrollar modelos de clasificación de especies/familias.
+
+\textbf{Preguntas clave:}
+\begin{itemize}
+  \item ¿Qué algoritmo de segmentación es más efectivo para los bosques nativos disponibles?
+  \item ¿Qué variables estructurales son más discriminativas para clasificación taxonómica?
+  \item ¿Qué arquitecturas/algoritmos de clasificación son candidatos?
+  \item ¿Cómo manejar el desbalance de clases y garantizar reproducibilidad?
+\end{itemize}
+
+\textbf{Actividades de modelado:}
+\begin{itemize}
+  \item \textbf{Segmentación de árboles individuales:}
+  \begin{itemize}
+    \item Algoritmos candidatos: watershed 3D, clustering basado en densidad, region growing.
+    \item Validación visual y cuantitativa (métricas de segmentación: IoU, precisión/recall por instancia).
+  \end{itemize}
+  
+  \item \textbf{Extracción de variables estructurales por árbol:}
+  \begin{itemize}
+    \item Altura total, área de copa, volumen de copa, forma (ratio altura/ancho).
+    \item Densidad de puntos, descriptores geométricos (momentos, convex hull).
+    \item Percentiles de altura, distribución vertical de puntos.
+    \item Documentación de variables en un diccionario de features (nombre, unidad, descripción).
+  \end{itemize}
+  
+  \item \textbf{Splitting train/val/test:}
+  \begin{itemize}
+    \item Validación espacial intra-sitio (hold-out por bloques o k-fold espacial) para medir generalización dentro del sitio disponible.
+    \item Estratificación por clase para mantener distribución balanceada.
+    \item Fijación de seeds para reproducibilidad.
+  \end{itemize}
+  
+  \item \textbf{Desarrollo de modelos de clasificación:}
+  \begin{itemize}
+    \item \textbf{Baseline (modelos clásicos):} Random Forest, XGBoost, LightGBM sobre features tabulares.
+    \item \textbf{Deep learning (opcional):} PointNet, PointNet++, DGCNN sobre nubes de puntos crudas.
+    \item Manejo de desbalance: class weights, focal loss, oversampling/undersampling.
+    \item Integración RGB: solo si aporta mejora \(\ge\) 2--3 puntos porcentuales en macro-F1.
+  \end{itemize}
+  
+  \item \textbf{Hiperparámetros y reproducibilidad:}
+  \begin{itemize}
+    \item Configuración en archivos YAML/JSON.
+    \item Grid search o random search para optimización.
+    \item Logs estructurados de entrenamiento (métricas, tiempos, configuraciones).
+    \item Control de versiones de modelos y datos.
+  \end{itemize}
+\end{itemize}
+
+\textbf{Artefactos y entregables:}
+\begin{itemize}
+  \item Árboles segmentados con IDs únicos.
+  \item Tabla de features estructurales por árbol (CSV/Parquet).
+  \item Modelos entrenados (archivos .pkl, .pt, .h5 según framework).
+  \item Configuraciones de hiperparámetros (YAML/JSON).
+  \item Logs de entrenamiento y validación.
+  \item Reproducibilidad verificada: mismos seeds \(\rightarrow\) mismos resultados (dentro de tolerancia numérica).
+\end{itemize}
+
+\textbf{Riesgos identificados:}
+\begin{itemize}
+  \item Posibles errores de segmentación (over/under-segmentation) que podrían propagar ruido a la clasificación.
+  \item Las variables estructurales disponibles podrían no ser suficientemente discriminativas para separar familias/especies similares.
+  \item Riesgo de overfitting en clases mayoritarias y underfitting en minoritarias.
+  \item Limitaciones de recursos GPU (tiempo/memoria).
+  \item Incertidumbre sobre la generalización a sitios no vistos (a evaluar en fase siguiente).
+  \item \textit{Mitigación:} validación iterativa de segmentación en subconjuntos, análisis de correlación de features, regularización, early stopping, y \textbf{validación espacial intra-sitio} obligatoria. Si en el futuro hubiera múltiples sitios, se complementará con validación cross-site.
+\end{itemize}
+
+\subsection{8.5. Evaluación del modelo}
+
+\textbf{Objetivo:} Validar el desempeño de los modelos en función de métricas acordadas, incluyendo \textbf{validación espacial intra-sitio} y análisis de errores.
+
+\textbf{Preguntas clave:}
+\begin{itemize}
+  \item ¿Los modelos alcanzan las métricas objetivo (macro-F1 \(\ge\) 0,70 familia, \(\ge\) 0,60 especie)?
+  \item ¿Qué clases se confunden más frecuentemente y por qué?
+  \item ¿El modelo generaliza dentro del sitio o hay zonas donde falla?
+  \item ¿Qué nivel de interpretabilidad tiene el modelo?
+\end{itemize}
+
+\textbf{Actividades de evaluación:}
+\begin{itemize}
+  \item \textbf{Métricas de clasificación:}
+  \begin{itemize}
+    \item Macro-F1, micro-F1, accuracy, balanced accuracy.
+    \item Precisión, recall, F1-score por clase.
+    \item Matrices de confusión (familia y especie).
+  \end{itemize}
+  
+  \item \textbf{Validación espacial intra-sitio:}
+  \begin{itemize}
+    \item Hold-out por bloques espaciales o k-fold espacial.
+    \item Métricas en conjunto de validación y test independientes.
+    \item Análisis de variabilidad de métricas entre folds (si k-fold).
+  \end{itemize}
+  
+  \item \textbf{Análisis de errores:}
+  \begin{itemize}
+    \item Identificación de clases más confundidas (matriz de confusión).
+    \item Análisis de casos de falsos positivos y falsos negativos.
+    \item Evaluación de patrones: ¿errores concentrados en zonas específicas, alturas, densidades?
+  \end{itemize}
+  
+  \item \textbf{Interpretabilidad (según tipo de modelo):}
+  \begin{itemize}
+    \item Feature importances (Random Forest, XGBoost).
+    \item SHAP values para explicabilidad detallada (opcional).
+    \item Visualización de features más discriminativas por clase.
+  \end{itemize}
+\end{itemize}
+
+\textbf{Artefactos y entregables:}
+\begin{itemize}
+  \item Reporte de métricas en train/val/test (tablas, gráficos).
+  \item Matrices de confusión por nivel taxonómico.
+  \item Análisis de errores: clases confundidas, patrones espaciales.
+  \item Feature importances o SHAP plots (según modelo).
+  \item Comparación entre modelos baseline y avanzados.
+  \item Documentación de umbrales de decisión y ajustes post-hoc si aplican.
+\end{itemize}
+
+\textbf{Criterios de éxito:}
+\begin{itemize}
+  \item \textbf{HU7 (familia):} macro-F1 \(\ge\) 0,70 y balanced accuracy en umbral acordado en hold-out. Validación espacial intra-sitio exitosa.
+  \item \textbf{HU8 (especie):} macro-F1 \(\ge\) 0,60 en hold-out. Validación espacial intra-sitio con métricas estables.
+  \item Análisis de errores completo con recomendaciones de mejora.
+\end{itemize}
+
+\textbf{Riesgos identificados:}
+\begin{itemize}
+  \item Incertidumbre sobre si se alcanzarán los umbrales mínimos de macro-F1 en todas las categorías objetivo.
+  \item Posible alta varianza de métricas entre folds espaciales, lo que indicaría baja robustez del modelo.
+  \item Las clases minoritarias podrían obtener F1 muy bajo debido a datos insuficientes.
+  \item \textit{Mitigación:} experimentación con múltiples modelos, técnicas de balanceo de clases, ajuste de umbrales de decisión, y validación iterativa con INTA para ajustar expectativas si es necesario.
+\end{itemize}
 
 \section{9. Desglose del trabajo en tareas}
 \label{sec:wbs}
