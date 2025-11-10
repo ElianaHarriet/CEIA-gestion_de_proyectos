@@ -1,8 +1,8 @@
 digraph pipeline {
     // Graph styling
-    rankdir=LR;
-    node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11];
-    edge [fontname="Arial", fontsize=10];
+    rankdir=TB;
+    node [shape=box, style="rounded,filled", fontname="Arial", fontsize=20];
+    edge [fontname="Arial", fontsize=18];
     
     // Color scheme (pastel)
     bgcolor="white";
@@ -44,3 +44,4 @@ digraph pipeline {
     // Feedback loop
     qa -> preproceso [label="  ajustes", style=dashed, color="#999999"];
 }
+
