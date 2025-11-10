@@ -733,50 +733,71 @@ El proyecto se organiza según la metodología CRISP-DM (\textit{Cross-Industry 
 \section{9. Desglose del trabajo en tareas}
 \label{sec:wbs}
 
-A partir de cada Historia de Usuario (HU) definida en la sección 6, descomponer el trabajo en tareas técnicas concretas, medibles y acotadas en el tiempo.
-
+\begin{center}
+\colorbox{cyan!10}{\parbox{0.95\textwidth}{%
+\textbf{Notas de alcance para esta WBS:}
 \begin{itemize}
-\item Seleccionar entre 2 y 3 tareas por cada historia de usuario.
-\item Cada tarea debe estar claramente formulada, ser técnica, accionable y con una estimación horaria entre 2 y 8 horas.
-\item Evitar tareas genéricas (como ''desarrollar funcionalidad´´) o demasiado amplias.
-\item Si una tarea supera las 8 horas, debe dividirse en subtareas.
-\item Indicar la prioridad relativa de cada tarea (Alta, Media o Baja).
+  \item \textbf{Ámbito de datos:} 1 sitio (200--300 ha), \textbf{hasta 6 categorías} de árboles de gran porte; sin multitemporalidad.
+  \item \textbf{Validación:} \textit{intra-sitio} (hold-out por bloques o k-fold espacial). No se incluye validación \textit{cross-site}.
+  \item \textbf{RGB:} integración \textit{opcional y condicionada} a mejora \(\ge\) 2--3 pp en macro-F1.
+  \item \textbf{Especie (HU8):} aspiracional y sujeta a disponibilidad de datos por clase.
 \end{itemize}
+}}
+\end{center}
+
+\vspace{1em}
 
 \begin{table}[htpb]
 \centering
-\begin{tabularx}{\linewidth}{@{}|X|X|c|c|@{}}
+\caption{WBS — HU1 a HU4}
+\begin{tabularx}{\linewidth}{@{}|l|X|c|c|@{}}
 \hline
 \rowcolor[HTML]{C0C0C0}
 Historia de usuario & Tarea técnica & Estimación & Prioridad \\ \hline
-HU1 & Tarea 1 HU1 & 6 h & Alta \\ \hline
-HU1 & Tarea 2 HU1 & 8 h & Alta \\ \hline
-HU2 & Tarea 1 HU2 & 5 h & Media \\ \hline
-HU2 & Tarea 2 HU2 & 6 h & Alta \\ \hline
-... & ... & ... & ... \\ \hline
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\small\textit{HU1: Cargar y validar nubes LiDAR y etiquetas asociadas}} \\ \hline
+HU1 & Configurar estructura de carpetas y archivo de configuración (rutas, seeds) & 2 h & Alta \\ \hline
+HU1 & Implementar script de ingesta y validación (CRS, densidad, atributos) con reporte & 6 h & Alta \\ \hline
+HU1 & Implementar controles de consistencia etiquetas--LiDAR (matching espacial, duplicados, fuera de bbox) con resumen de métricas & 4 h & Alta \\ \hline
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\small\textit{HU2: Normalizar alturas y clasificar puntos (suelo/vegetación)}} \\ \hline
+HU2 & Generar DTM/DSM y normalizar alturas (nDSM) & 6 h & Alta \\ \hline
+HU2 & Control de offset (\(\pm\) 0,10--0,20 m) y reporte automático & 4 h & Alta \\ \hline
+HU2 & Clasificación suelo/vegetación (lidR/PDAL) & 6 h & Alta \\ \hline
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\small\textit{HU3: Segmentar árboles individuales en el sitio}} \\ \hline
+HU3 & Implementar segmentación de árboles individuales en el sitio (baseline) & 8 h & Alta \\ \hline
+HU3 & Ajuste de parámetros a nivel sitio y consolidación de IDs únicos & 6 h & Alta \\ \hline
+HU3 & Generar salidas por árbol (ID y geometrías base) para etapas posteriores & 6 h & Alta \\ \hline
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\small\textit{HU4: Obtener resumen de individuos segmentados y cobertura por sitio}} \\ \hline
+HU4 & Generar tabla por sitio: conteo, densidad (ind/ha) & 3 h & Media \\ \hline
+HU4 & Estimar cobertura de copa y exportar capa geoespacial (GeoPackage/GeoJSON) & 4 h & Media \\ \hline
+HU4 & Chequeos de consistencia HU3 vs HU4 (\(\pm\) 1\%) & 2 h & Alta \\ \hline
 \end{tabularx}
 \end{table}
 
-\textbf{Criterios para estimar tiempos:}
-\begin{itemize}
-  \item Considerar la complejidad técnica, el nivel de incertidumbre y la experiencia previa.
-  \item Evitar subestimar el esfuerzo: estimar el tiempo realista que llevaría implementar, testear y documentar cada tarea.
-  \item Basar la estimación en la experiencia propia o en referencias de tareas similares.
-\end{itemize}
-
-\textbf{Sobre la prioridad:}
-\begin{itemize}
-  \item Asignar una prioridad relativa (Alta, Media o Baja) según la relevancia funcional de la tarea y su impacto en los entregables.
-  \item Priorizar tareas que estén vinculadas a criterios de aceptación de las HU o que sean necesarias para desbloquear otras.
-  \item Incluir tareas opcionales solo si están bien justificadas.
-\end{itemize}
-
-\textbf{Recomendaciones generales:}
-\begin{itemize}
-  \item -Enfocarse en tareas que surgen directamente de las HU planteadas.
-  \item No es necesario cubrir las 600 horas del proyecto en esta sección: el foco está en el desglose de funcionalidades clave.
-  \item Este trabajo será la base para organizar algunos de los sprints y elaborar el cronograma del proyecto, por lo que debe ser claro y realista.
-\end{itemize}
+\begin{table}[htpb]
+\centering
+\caption{WBS — HU5 a HU8}
+\begin{tabularx}{\linewidth}{@{}|l|X|c|c|@{}}
+\hline
+\rowcolor[HTML]{C0C0C0}
+Historia de usuario & Tarea técnica & Estimación & Prioridad \\ \hline
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\small\textit{HU5: Extraer variables estructurales por árbol}} \\ \hline
+HU5 & Calcular features: altura, área/volumen de copa, densidad, descriptores & 8 h & Alta \\ \hline
+HU5 & Publicar diccionario de variables (nombre, unidad, rango esperado) & 3 h & Media \\ \hline
+HU5 & Control de faltantes (\(<\) 2\%) y exportes CSV/Parquet & 3 h & Alta \\ \hline
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\small\textit{HU6: Evaluar e integrar información RGB como feature complementario}} \\ \hline
+HU6 & Preparar datos RGB co-registrados (si aplica) & 6 h & Media \\ \hline
+HU6 & Evaluar aporte de RGB e integrar si supera umbral acordado & 4 h & Alta \\ \hline
+HU6 & Documentar decisión y parámetros de fusión & 2 h & Media \\ \hline
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\small\textit{HU7: Clasificar cada árbol a nivel de familia}} \\ \hline
+HU7 & Definir splitting espacial (bloques) y semillas; preparar datasets & 4 h & Alta \\ \hline
+HU7 & Entrenar modelos baseline y ajuste ligero de hiperparámetros & 8 h & Alta \\ \hline
+HU7 & Exportar y versionar artefactos de modelo y resultados & 4 h & Alta \\ \hline
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\small\textit{HU8: Clasificar a nivel de especie (aspiracional)}} \\ \hline
+HU8 & Seleccionar especies prioritarias y verificar \(n\) por clase & 3 h & Media \\ \hline
+HU8 & Entrenar modelos intra-sitio (hold-out/k-fold espacial) y guardar artefactos & 6 h & Media \\ \hline
+HU8 & Informe de factibilidad y limitaciones & 3 h & Media \\ \hline
+\end{tabularx}
+\end{table}
 
 \section{10. Planificación de Sprints}
 
