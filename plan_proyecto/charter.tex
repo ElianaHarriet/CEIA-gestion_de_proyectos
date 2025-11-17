@@ -32,14 +32,29 @@
 \fechaFINALPlan{9 de diciembre de 2025} 	%Fecha de final de cursada de GdP
 \fechaFINALTrabajo{x de x de 2026}	%Fecha de defensa pública del trabajo final
 
+% Configurar numeración de secciones en el índice
+\setcounter{secnumdepth}{3}  % Numerar hasta subsubsection
+\setcounter{tocdepth}{3}     % Mostrar en TOC hasta subsubsection
+
 % Evitar títulos huérfanos al final de página
 \usepackage{needspace}
-% Penalizar saltos de página después de títulos
+
+% Reconfigurar titlesec para MOSTRAR números de sección
+% (sobrescribe la configuración de charter.cls que los oculta)
 \usepackage{titlesec}
 \titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
 \titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
 \titlespacing*{\section}{0pt}{3.5ex plus 1ex minus .2ex}{2.3ex plus .2ex}
 \titlespacing*{\subsection}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+
+% Reconfigurar el índice para MOSTRAR números de sección
+\usepackage{titletoc}
+\titlecontents{section}
+              [0em]
+              {\addvspace{1pc}\bfseries}
+              {\thecontentslabel\enspace}  % <-- Esto muestra el número
+              {}
+              {\mdseries\titlerule*[.75pc]{.}\bfseries\contentspage}
 
 % Aumentar penalty para evitar viudas y huérfanas
 \widowpenalty=10000
