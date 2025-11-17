@@ -42,27 +42,99 @@
 - ✅ "se supone que: INTA garantizará..." (OK porque INTA es nombre propio)
 - ❌ "Propósito del proyecto: Dotar a INTA..."
 - ✅ "Propósito del proyecto: dotar a INTA..."
+- ❌ "Esto incluye: Filtrado de ruido..."
+- ✅ "Esto incluye: filtrado de ruido..."
+
+**Casos especiales con siglas técnicas:**
+Cuando después de dos puntos sigue una sigla técnica, mantener las mayúsculas de la sigla:
+- ✅ "Exportes: CSV, Parquet"
+- ✅ "métricas: IoU, Dice"
+- ✅ "Formato requerido: LAS 1.2 es el estándar."
+
+**Excepción:** Solo usar minúscula inicial cuando NO es una sigla sino una palabra común:
+- ❌ "Esto incluye: Filtrado de ruido..."
+- ✅ "Esto incluye: filtrado de ruido..."
+
+### Roles y títulos
+**Regla:** En historias de usuario y roles descriptivos, usar minúsculas.
+
+**Ejemplos:**
+- ❌ "Como Técnico INTA Yuto..."
+- ✅ "Como técnico INTA Yuto..."
+- ❌ "Como Investigador INTA..."
+- ✅ "Como investigador INTA..."
+- ❌ "Roles considerados: Técnico INTA Yuto, Investigador INTA"
+- ✅ "Roles considerados: técnico INTA Yuto, investigador INTA"
+
+### Prioridades y estados
+**Regla:** Niveles de prioridad en minúsculas.
+
+**Ejemplos:**
+- ❌ "[Prioridad: Alta]"
+- ✅ "[Prioridad: alta]"
+- ❌ "[Prioridad: Media]"
+- ✅ "[Prioridad: media]"
+- ❌ "[Prioridad: Muy Alta]"
+- ✅ "[Prioridad: muy alta]"
 
 ### Siglas y acrónimos
-**Regla:** IA siempre en mayúsculas (no "ia" ni "Ia").
+**Regla:** IA siempre en mayúsculas (no "ia" ni "Ia"). Nombres propios de organizaciones siempre en mayúsculas (INTA, FIUBA, LSE, UNJu).
 
 ---
 
 ## 3. Uso de cursivas (itálicas)
 
-**Regla:** Términos en inglés y expresiones latinas van en cursiva.
+**Regla:** Términos en inglés, expresiones latinas y siglas técnicas van en cursiva.
 
 **Ejemplos:**
 - ✅ \textit{Light Detection and Ranging} (LiDAR)
 - ✅ \textit{Cross-Industry Standard Process for Data Mining} (CRISP-DM)
 - ✅ \textit{e.g.}, \textit{i.e.}
 - ✅ \emph{Sprint Review}, \emph{Product Backlog}
+- ✅ \textit{DTM} (\textit{Digital Terrain Model})
+- ✅ \textit{DSM} (\textit{Digital Surface Model})
+- ✅ \textit{nDSM} (\textit{normalized DSM})
+
+**Siglas técnicas - primera aparición:**
+Cuando una sigla técnica aparece por primera vez, debe incluirse su definición completa en itálica:
+- ✅ "Se generan el \textit{DTM} (\textit{Digital Terrain Model}, modelo digital del terreno) y el \textit{DSM} (\textit{Digital Surface Model}, modelo digital de superficie)"
+- Apariciones posteriores: usar solo \textit{DTM}, \textit{DSM}, \textit{nDSM} en itálica
 
 **Excepción:** Cuando el término extranjero ya está ampliamente adoptado y no requiere énfasis (evaluar caso por caso).
 
 ---
 
 ## 4. Formato de números
+
+### Números menores a diez
+**Regla:** En texto narrativo, escribir en letras los números del uno al nueve. Usar cifras para 10 en adelante.
+
+**Ejemplos:**
+- ❌ "cada 6 meses"
+- ✅ "cada seis meses"
+- ❌ "hasta 6 categorías"
+- ✅ "hasta seis categorías"
+- ❌ "1 sitio"
+- ✅ "un sitio"
+
+**Excepciones:** 
+- Números en contextos técnicos: Story Points (SP: 1, 3, 5, 8, 13), versiones (LAS 1.2/1.4), medidas (0,10 m), épicas (Épica 1, 2, 3), IDs (HU1, HU2)
+- Números en fórmulas matemáticas
+- Números en tablas y listas técnicas
+
+### Decimales
+**Regla:** Usar coma para separador decimal en español académico.
+
+**Ejemplos:**
+- ❌ "macro-F1 ≥ 0.70"
+- ✅ "macro-F1 ≥ 0,70"
+- ❌ "umbral de 0.50"
+- ✅ "umbral de 0,50"
+
+**Excepciones:**
+- Versiones de formato técnico: LAS 1.2/1.4 (mantener punto)
+- Números de leyes y normativas: Ley 25.326 (mantener punto)
+- Comandos y parámetros LaTeX: width=0.6, vspace{0.5em} (mantener punto)
 
 ### Separadores de miles
 **Regla:** No usar puntos ni comas como separadores de miles en español académico. Usar espacio fino o nada.
@@ -97,6 +169,13 @@
 - ✅ "a partir de nubes de puntos LiDAR"
 - ✅ "modelos generados a partir de estas técnicas"
 
+### Expresiones formales
+**Regla:** Preferir construcciones formales en lugar de expresiones coloquiales.
+
+**Ejemplos:**
+- ❌ "Esto deja la puerta abierta para futuras implementaciones"
+- ✅ "De este modo, se mantiene la posibilidad de incorporar la implementación en etapas posteriores"
+
 ---
 
 ## 6. Estructura de secciones en LaTeX
@@ -116,9 +195,9 @@
 % En el preámbulo:
 \titulo{Aplicaciones de IA a la segmentación y clasificación de datos LIDAR...}
 
-% Dentro del documento, usar \textbf para subtítulos:
-\textbf{Funcionalidades opcionales} (se implementarán según...)
-\textbf{Criterio para Story Points (SP).} Se puntúa cada historia...
+% Dentro del documento, evitar negrita en subtítulos:
+\emph{Funcionalidades opcionales} (se implementarán según...)
+\emph{Criterio para Story Points (SP).} Se puntúa cada historia...
 ```
 
 ---
@@ -137,13 +216,16 @@
 
 % Antes de títulos importantes en el contenido:
 \needspace{3\baselineskip}
-\textbf{Riesgos identificados:}
+\emph{Riesgos identificados:}
 ```
 
 **Cuándo aplicar `\needspace`:**
 - Antes de subtítulos importantes dentro de secciones largas
 - Especialmente antes de listas que siguen a un subtítulo
 - En transiciones críticas del documento
+- Antes de items en listas que quedan huérfanos al final de página
+
+**Importante:** La configuración global con `enumitem` (`\setlist{before=\needspace{...}}`) no funciona confiablemente para items internos de listas. Es mejor agregar `\needspace{4\baselineskip}` manualmente antes de cada item problemático.
 
 ---
 
@@ -198,15 +280,37 @@ Antes de considerar una sección terminada, verificar:
 
 - [ ] No hay gerundios innecesarios
 - [ ] Todas las siglas están correctamente capitalizadas
-- [ ] Términos en inglés están en cursiva
+- [ ] Términos en inglés y siglas técnicas (DTM, DSM, nDSM) están en cursiva
+- [ ] Siglas técnicas definidas en primera aparición
 - [ ] Números sin separadores de miles incorrectos
+- [ ] Números del 1-9 escritos en letras en texto narrativo (excepto contextos técnicos)
+- [ ] Decimales con coma (0,70 no 0.70) excepto en comandos LaTeX y versiones técnicas
 - [ ] "Con base en" en lugar de "en base a"
 - [ ] Minúsculas después de dos puntos (excepto nombres propios)
+- [ ] Roles y prioridades en minúsculas ("Como técnico...", "Prioridad: alta")
+- [ ] Expresiones formales en lugar de coloquiales
 - [ ] Títulos de sección sin numeración manual
 - [ ] No se usa `\titulo` dentro del contenido del documento
 - [ ] Títulos importantes tienen `\needspace` si es necesario
 - [ ] Terminología consistente en toda la sección
 - [ ] Referencias internas usan `\ref`, no números manuales
+- [ ] Fórmulas matemáticas con espaciado correcto (usar $+$ en lugar de + para operadores)
+
+---
+
+## 12. Negritas (nueva regla)
+
+**Regla:** Evitar el uso de negrita en el contenido. Solo se admite negrita en los títulos de sección/subsección definidos por LaTeX.
+
+**Cómo reemplazar:**
+- Usar `\emph{...}` para énfasis puntual.
+- Si funciona como subtítulo dentro del texto y se desea más jerarquía, preferir `\subsection*{...}` o `\subsubsection*{...}` (sin numeración), o `\emph{...}` si no se quiere crear un título.
+- En tablas, evitar `\textbf{...}` en celdas; usar formato regular o versalitas `\textsc{...}` si se necesita distinción leve.
+
+**Ejemplos:**
+- ❌ `\textbf{Alcance ajustado:}`
+- ✅ `\emph{Alcance ajustado:}`
+- ✅ `\subsubsection*{Alcance ajustado}` (si se desea como subtítulo)
 
 ---
 
@@ -218,4 +322,17 @@ Antes de considerar una sección terminada, verificar:
 
 ---
 
-**Última actualización:** 10 de noviembre de 2025
+**Última actualización:** 17 de noviembre de 2025
+
+**Resumen de correcciones aplicadas:**
+1. Gerundios → infinitivos/construcciones alternativas
+2. Mayúsculas después de dos puntos → minúsculas (excepto nombres propios)
+3. Roles en historias de usuario → minúsculas ("Como técnico...")
+4. Prioridades → minúsculas ("Prioridad: alta")
+5. Negritas en contenido → énfasis con `\emph{...}`
+6. Números 1-9 en texto narrativo → escritos en letras (seis, un)
+7. Decimales → formato con coma (0,70 no 0.70)
+8. Siglas técnicas DTM/DSM/nDSM → en itálica con definición en primera aparición
+9. Expresiones coloquiales → formales académicas
+10. Fórmulas matemáticas → espaciado correcto con operadores en modo matemático
+11. Control de página → `\needspace` manual antes de items problemáticos

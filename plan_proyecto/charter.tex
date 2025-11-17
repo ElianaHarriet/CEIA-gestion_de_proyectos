@@ -87,7 +87,7 @@
 Revisión & \multicolumn{1}{c|}{\cellcolor[HTML]{C0C0C0}Detalles de los cambios realizados} & Fecha      \\ \hline
 0      & Creación del documento                                 &\fechaInicioName \\ \hline
 1      & Se completa hasta el punto 5 inclusive                & {4} de {noviembre} de 2025 \\ \hline
-%2      & Se completa hasta el punto 9 inclusive
+2      & Se completa hasta el punto 9 inclusive                & {11} de {noviembre} de 2025 \\ \hline
 %		  Se puede agregar algo más \newline
 %		  En distintas líneas \newline
 %		  Así                                                    & {día} de {mes} de 202X \\ \hline
@@ -184,13 +184,13 @@ En la figura \ref{fig:diagBloques} se presenta el diagrama en bloques del sistem
 El pipeline se estructura en las siguientes etapas:
 
 \begin{enumerate}
-    \item \textbf{Adquisición de datos:} Nubes de puntos LiDAR (formato \texttt{.las}) de más de 1000 hectáreas, imágenes RGB de drones y etiquetas de campo con información de especies/familias por árbol.
-    \item \textbf{Preprocesamiento:} Filtrado de ruido, normalización de alturas, clasificación de puntos en categorías (suelo, vegetación) y generación de modelos derivados necesarios para la segmentación.
-    \item \textbf{Segmentación de árboles individuales:} Aplicación de algoritmos de segmentación automática para delimitar cada árbol en la nube de puntos.
-    \item \textbf{Extracción de features:} Cálculo de variables estructurales por árbol (altura, volumen de copa, área de copa, forma, densidad de puntos) y descriptores geométricos.
-    \item \textbf{Clasificación de especies:} Entrenamiento de modelos de clasificación con los features extraídos y las etiquetas de campo. Predicción de familia y/o especie para cada árbol segmentado.
-    \item \textbf{QA y validación:} Evaluación de métricas de segmentación y clasificación, validación cruzada entre sitios para medir generalización, y análisis de errores.
-    \item \textbf{Entregables:} Nubes de puntos clasificadas por árbol, bases de datos con información taxonómica y estructural, reportes de performance y pipeline documentado para reproducibilidad.
+    \item \emph{Adquisición de datos:} nubes de puntos LiDAR (formato \texttt{.las}) de más de 1000 hectáreas, imágenes RGB de drones y etiquetas de campo con información de especies/familias por árbol.
+    \item \emph{Preprocesamiento:} filtrado de ruido, normalización de alturas, clasificación de puntos en categorías (suelo, vegetación) y generación de modelos derivados necesarios para la segmentación.
+    \item \emph{Segmentación de árboles individuales:} aplicación de algoritmos de segmentación automática para delimitar cada árbol en la nube de puntos.
+    \item \emph{Extracción de features:} cálculo de variables estructurales por árbol (altura, volumen de copa, área de copa, forma, densidad de puntos) y descriptores geométricos.
+    \item \emph{Clasificación de especies:} entrenamiento de modelos de clasificación con los features extraídos y las etiquetas de campo. Predicción de familia y/o especie para cada árbol segmentado.
+    \item \emph{QA y validación:} evaluación de métricas de segmentación y clasificación, validación cruzada entre sitios para medir generalización, y análisis de errores.
+    \item \emph{Entregables:} nubes de puntos clasificadas por árbol, bases de datos con información taxonómica y estructural, reportes de performance y pipeline documentado para reproducibilidad.
 \end{enumerate}
 
 Las tecnologías y herramientas consideradas incluyen: paquetes Python para procesamiento de LiDAR (PDAL, laspy), frameworks de deep learning (PyTorch, TensorFlow), y recursos de cómputo GPU facilitados por el Laboratorio de Sistemas Embebidos (LSE) de FIUBA mediante interacción con otros organismos, u otras plataformas disponibles para estudiantes.
@@ -216,22 +216,22 @@ Usuario final & Equipo técnico INTA Yuto & \empclientename & Investigadores y t
 \end{table}
 
 \needspace{3\baselineskip}
-\textbf{Características principales de los interesados:}
+\emph{Características principales de los interesados:}
 
 \begin{itemize}
-	\item \textbf{Auspiciantes:} FIUBA, a través del Laboratorio de Sistemas Embebidos (LSE), e INTA facilitaron conjuntamente la propuesta de este proyecto. No existe aporte económico directo, pero proveen los recursos técnicos necesarios (acceso a datos, conocimiento experto).
+	\item \emph{Auspiciantes:} FIUBA, a través del Laboratorio de Sistemas Embebidos (LSE), e INTA facilitaron conjuntamente la propuesta de este proyecto. No existe aporte económico directo, pero proveen los recursos técnicos necesarios (acceso a datos, conocimiento experto).
 	
-	\item \textbf{Cliente:} el equipo técnico de INTA Yuto (Estación Experimental de Cultivos Tropicales, Jujuy) es el cliente y usuario final de la herramienta desarrollada. Utilizarán el pipeline para clasificar especies en sus inventarios forestales y monitoreo de bosques nativos.
+	\item \emph{Cliente:} el equipo técnico de INTA Yuto (Estación Experimental de Cultivos Tropicales, Jujuy) es el cliente y usuario final de la herramienta desarrollada. Utilizarán el pipeline para clasificar especies en sus inventarios forestales y monitoreo de bosques nativos.
 	
-	\item \textbf{Impulsores:} tanto el Ing. Martín Galarza como el Ing. Flavio Speranza (ambos de INTA) impulsan el desarrollo de este proyecto. Han identificado la necesidad de automatizar la clasificación de especies mediante técnicas de inteligencia artificial ante el gran volumen de datos LiDAR adquiridos recientemente.
+	\item \emph{Impulsores:} tanto el Ing. Martín Galarza como el Ing. Flavio Speranza (ambos de INTA) impulsan el desarrollo de este proyecto. Han identificado la necesidad de automatizar la clasificación de especies mediante técnicas de inteligencia artificial ante el gran volumen de datos LiDAR adquiridos recientemente.
 	
-	\item \textbf{Responsable:} la Ing. Eliana Harriet es la alumna responsable del desarrollo completo del proyecto como trabajo final de la Especialización en Inteligencia Artificial de FIUBA. Es quien ejecutará todas las tareas técnicas y de documentación.
+	\item \emph{Responsable:} la Ing. Eliana Harriet es la alumna responsable del desarrollo completo del proyecto como trabajo final de la Especialización en Inteligencia Artificial de FIUBA. Es quien ejecutará todas las tareas técnicas y de documentación.
 	
-	\item \textbf{Colaboradores:} alumnos de la Universidad Nacional de Jujuy (UNJu) trabajan en paralelo en los datasets y temas relacionados al monitoreo forestal. Si hay avances relevantes en el procesamiento de datos o información complementaria por parte de INTA o UNJu, serán recibidos y considerados para el proyecto.
+	\item \emph{Colaboradores:} alumnos de la Universidad Nacional de Jujuy (UNJu) trabajan en paralelo en los datasets y temas relacionados al monitoreo forestal. Si hay avances relevantes en el procesamiento de datos o información complementaria por parte de INTA o UNJu, serán recibidos y considerados para el proyecto.
 	
-	\item \textbf{Orientador:} el Ing. Martín Galarza es investigador y extensionista del INTA. Desarrolla labores de investigación aplicada y extensión rural referidas al uso sustentable del recurso forestal en el marco de acción de desarrollo territorial de la Agencia de Extensión Rural del INTA. Es el principal contacto técnico del proyecto, tiene amplio conocimiento del dominio forestal y de los datos LiDAR disponibles. Se muestra disponible para reuniones regulares y consultas técnicas.
+	\item \emph{Orientador:} el Ing. Martín Galarza es investigador y extensionista del INTA. Desarrolla labores de investigación aplicada y extensión rural referidas al uso sustentable del recurso forestal en el marco de acción de desarrollo territorial de la Agencia de Extensión Rural del INTA. Es el principal contacto técnico del proyecto, tiene amplio conocimiento del dominio forestal y de los datos LiDAR disponibles. Se muestra disponible para reuniones regulares y consultas técnicas.
 	
-	\item \textbf{Usuario final:} el equipo técnico de INTA Yuto será el usuario final de la herramienta desarrollada. Utilizarán el pipeline para clasificar especies en sus inventarios forestales y monitoreo de bosques nativos.
+	\item \emph{Usuario final:} el equipo técnico de INTA Yuto será el usuario final de la herramienta desarrollada. Utilizarán el pipeline para clasificar especies en sus inventarios forestales y monitoreo de bosques nativos.
 \end{itemize}
 
 
@@ -242,14 +242,14 @@ Dotar a INTA de una herramienta automatizada basada en inteligencia artificial q
 
 El proyecto surge de la reciente incorporación de tecnología LiDAR en INTA Yuto, lo que crea la oportunidad de aplicar técnicas de inteligencia artificial que antes no eran viables.
 
-Con este desarrollo, INTA podrá monitorear más bosques en menos tiempo, tomar decisiones de gestión forestal mejor fundamentadas, establecer una base sólida de información para el monitoreo continuo (cada 6 meses o anual) y abrir nuevas líneas de investigación en la caracterización automatizada de bosques nativos del noroeste argentino.
+Con este desarrollo, INTA podrá monitorear más bosques en menos tiempo, tomar decisiones de gestión forestal mejor fundamentadas, establecer una base sólida de información para el monitoreo continuo (cada seis meses o anual) y abrir nuevas líneas de investigación en la caracterización automatizada de bosques nativos del noroeste argentino.
 
 \section{Alcance del proyecto}
 \label{sec:alcance}
 
 \begin{center}
 \colorbox{cyan!10}{\parbox{0.95\textwidth}{%
-\textbf{Alcance ajustado (INTA – Nov 2025):} el proyecto se concentra en un caso de estudio específico, un sitio forestal de 200--300 ha, con \~{}120 árboles georreferenciados, enfocándose en hasta 6 categorías de árboles de gran porte. Este ajuste, frente a la propuesta original de múltiples sitios y \(>\)1000 ha, reduce la variabilidad y permite un desarrollo más profundo del pipeline. Datos de una única campaña LiDAR, sin análisis multitemporal.
+\emph{Alcance ajustado (INTA – Nov 2025):} el proyecto se concentra en un caso de estudio específico, un sitio forestal de 200--300 ha, con \~{}120 árboles georreferenciados, enfocándose en hasta seis categorías de árboles de gran porte. Este ajuste, frente a la propuesta original de múltiples sitios y \(>\)1000 ha, reduce la variabilidad y permite un desarrollo más profundo del pipeline. Datos de una única campaña LiDAR, sin análisis multitemporal.
 }}
 \end{center}
 
@@ -258,9 +258,10 @@ Con este desarrollo, INTA podrá monitorear más bosques en menos tiempo, tomar 
 El presente proyecto incluye:
 
 \begin{itemize}
-	\item \textbf{Desarrollo del pipeline completo de procesamiento:} Diseño e implementación de un flujo de trabajo integral y modular para el procesamiento de nubes de puntos LiDAR, desde la carga de datos hasta la generación de predicciones de especies. Este pipeline es una contribución original del proyecto y podrá ser extendido por INTA según sus necesidades futuras.
+	\item \emph{Desarrollo del pipeline completo de procesamiento:} diseño e implementación de un flujo de trabajo integral y modular para el procesamiento de nubes de puntos LiDAR, desde la carga de datos hasta la generación de predicciones de especies. Este pipeline es una contribución original del proyecto y podrá ser extendido por INTA según sus necesidades futuras.
 	
-	\item \textbf{Preprocesamiento de datos LiDAR:} Desarrollo de rutinas propias de preprocesamiento adaptadas a las características específicas de los datos. Esto incluye:
+  \needspace{3\baselineskip}
+	\item \emph{Preprocesamiento de datos LiDAR:} desarrollo de rutinas propias de preprocesamiento adaptadas a las características específicas de los datos. Esto incluye:
 	\begin{itemize}
 		\item Filtrado de ruido y puntos atípicos.
 		\item Clasificación de puntos en categorías (suelo, vegetación).
@@ -268,35 +269,35 @@ El presente proyecto incluye:
 	\end{itemize}
 	Aunque INTA ha realizado trabajo previo sobre los datasets, el preprocesamiento se desarrollará con base en la necesidad para garantizar compatibilidad con el pipeline propuesto.
 	
-	\item \textbf{Algoritmos de segmentación de árboles individuales:} Implementación de algoritmos propios para segmentar cada árbol individual en la nube de puntos LiDAR, independientes de las herramientas actuales de INTA (CloudStation/Yellowscan).
+	\item \emph{Algoritmos de segmentación de árboles individuales:} implementación de algoritmos propios para segmentar cada árbol individual en la nube de puntos LiDAR, independientes de las herramientas actuales de INTA (CloudStation/Yellowscan).
 	
-	\item \textbf{Extracción de features estructurales:} Cálculo automatizado de variables por árbol segmentado. Se calculan altura, volumen de copa, área de copa, forma, densidad de puntos y descriptores geométricos relevantes para la clasificación.
+	\item \emph{Extracción de features estructurales:} cálculo automatizado de variables por árbol segmentado. Se calculan altura, volumen de copa, área de copa, forma, densidad de puntos y descriptores geométricos relevantes para la clasificación.
 	
-	\item \textbf{Integración de datos RGB:} Procesamiento e integración de imágenes RGB como features complementarios en la medida en que resulten necesarios para mejorar la clasificación. El enfoque principal se basa en datos LiDAR, con RGB como apoyo opcional según los resultados experimentales.
+	\item \emph{Integración de datos RGB:} procesamiento e integración de imágenes RGB como features complementarios en la medida en que resulten necesarios para mejorar la clasificación. El enfoque principal se basa en datos LiDAR, con RGB como apoyo opcional según los resultados experimentales.
 	
-	\item \textbf{Desarrollo y evaluación de modelos de clasificación:} Experimentación con múltiples técnicas de machine learning y deep learning para clasificación de especies. Se explorarán diferentes arquitecturas y enfoques (supervisados y no supervisados), con selección de los que ofrezcan mejores resultados según métricas de performance definidas.
+	\item \emph{Desarrollo y evaluación de modelos de clasificación:} experimentación con múltiples técnicas de machine learning y deep learning para clasificación de especies. Se explorarán diferentes arquitecturas y enfoques (supervisados y no supervisados), con selección de los que ofrezcan mejores resultados según métricas de performance definidas.
 	
-	\item \textbf{Clasificación taxonómica a nivel familia y especie (acotada al alcance):} 
+	\item \emph{Clasificación taxonómica a nivel familia y especie (acotada al alcance):} 
 	\begin{itemize}
-		\item Clasificación a nivel de familia taxonómica (objetivo principal y prioritario) sobre \textbf{árboles de gran porte} incluidos en las \textbf{$\le$ 6 categorías} definidas con INTA.
-		\item Clasificación a nivel de especie (objetivo aspiracional), \textbf{sujeta a disponibilidad de etiquetas suficientes} dentro de las categorías seleccionadas y a resultados experimentales.
+		\item Clasificación a nivel de familia taxonómica (objetivo principal y prioritario) sobre \emph{árboles de gran porte} incluidos en las \emph{$\le$ 6 categorías} definidas con INTA.
+		\item Clasificación a nivel de especie (objetivo aspiracional), \emph{sujeta a disponibilidad de etiquetas suficientes} dentro de las categorías seleccionadas y a resultados experimentales.
 	\end{itemize}
 	
-	\item \textbf{Validación y análisis de performance (alineada al alcance):} 
+	\item \emph{Validación y análisis de performance (alineada al alcance):} 
 	\begin{itemize}
 		\item Evaluación exhaustiva con métricas estándar (accuracy, precision, recall, F1-score).
-		\item \textbf{Validación espacial intra-sitio} (\textit{e.g.}, hold-out por bloques, k-fold espacial) para medir generalización dentro del sitio disponible.
+		\item \emph{Validación espacial intra-sitio} (\textit{e.g.}, hold-out por bloques, k-fold espacial) para medir generalización dentro del sitio disponible.
 		\item Análisis detallado de errores, con identificación de las especies que se confunden más frecuentemente y las causas de fallos en las predicciones.
 	\end{itemize}
 	
-	\item \textbf{Documentación técnica completa:} 
+	\item \emph{Documentación técnica completa:} 
 	\begin{itemize}
 		\item Código fuente documentado y comentado.
 		\item Documentación del pipeline con información necesaria para que INTA pueda comprender, usar, mantener y desplegar la solución.
 		\item Especificaciones técnicas de requerimientos de hardware/software.
 	\end{itemize}
 	
-	\item \textbf{Entregables de resultados:} 
+	\item \emph{Entregables de resultados:} 
 	\begin{itemize}
 		\item Nubes de puntos segmentadas por árbol individual.
 		\item Base de datos con predicciones de familia/especie por árbol.
@@ -305,27 +306,27 @@ El presente proyecto incluye:
 		\item Visualizaciones y reportes de resultados (en la medida que los modelos y tiempo lo permitan).
 	\end{itemize}
 	
-	\item \textbf{Memoria del trabajo final:} Redacción completa del documento académico con marco teórico, metodología, resultados, discusión y conclusiones.
+	\item \emph{Memoria del trabajo final:} Redacción completa del documento académico con marco teórico, metodología, resultados, discusión y conclusiones.
 \end{itemize}
 
-\textbf{Funcionalidades opcionales} (se implementarán según disponibilidad de tiempo y viabilidad técnica; varias requieren datos adicionales no contemplados en este alcance):
+\emph{Funcionalidades opcionales} (se implementarán según disponibilidad de tiempo y viabilidad técnica; varias requieren datos adicionales no contemplados en este alcance):
 \begin{itemize}
 	\item Análisis de series temporales para detección de cambios (\textit{requeriría datos multitemporales no disponibles en este alcance}).
 	\item Estimación cuantitativa de biomasa y stock de carbono a partir de las variables estructurales extraídas.
 	\item Módulos adicionales de monitoreo temporal que permitan evaluar dinámica forestal.
 \end{itemize}
 
-El presente proyecto \textbf{no incluye}:
+El presente proyecto \emph{no incluye}:
 \begin{itemize}
 	\item Adquisición de nuevos datos LiDAR con drones. La captura de datos es responsabilidad de INTA y se utilizarán los datasets existentes.
-	\item Recolección de nuevas etiquetas de campo por parte del proyecto. La generación y validación de etiquetas sobre imágenes será coordinada por INTA/UNJu en paralelo y \textbf{fuera del alcance} de este trabajo.
+	\item Recolección de nuevas etiquetas de campo por parte del proyecto. La generación y validación de etiquetas sobre imágenes será coordinada por INTA/UNJu en paralelo y \emph{fuera del alcance} de este trabajo.
 	\item Desarrollo de interfaz gráfica de usuario (GUI) o aplicación web/móvil para visualización interactiva de resultados.
 	\item Despliegue del sistema en infraestructura de producción de INTA. Se proveerá toda la documentación necesaria para el despliegue, pero la implementación en sus sistemas es externa al alcance.
 	\item Capacitación formal o talleres para el equipo técnico de INTA. El conocimiento se transferirá mediante la documentación técnica completa.
 	\item Aplicación del modelo a otros ecosistemas fuera de los bosques nativos del noroeste argentino o a bosques no nativos. El alcance se limita a los datos disponibles de la región NOA.
 	\item Notebooks de análisis exploratorio de datos (EDA) como entregable formal, aunque se desarrollarán como parte del proceso de trabajo y podrán compartirse como material complementario.
-	\item \textbf{Validación cross-site} (entre distintos sitios) y \textbf{análisis multitemporal}; requieren datos que no forman parte del alcance confirmado.
-	\item \textbf{Clasificación de arbustos/arbustales u otras formas de vida} fuera de \textit{árboles de gran porte} definidos con INTA.
+	\item \emph{Validación cross-site} (entre distintos sitios) y \emph{análisis multitemporal}; requieren datos que no forman parte del alcance confirmado.
+	\item \emph{Clasificación de arbustos/arbustales u otras formas de vida} fuera de \textit{árboles de gran porte} definidos con INTA.
 \end{itemize}
 
 
@@ -335,65 +336,65 @@ El presente proyecto \textbf{no incluye}:
 Para el desarrollo del presente proyecto se supone que:
 
 \begin{itemize}
-	\item \textbf{Disponibilidad de datos LiDAR (confirmado con INTA – Nov 2025):} INTA garantizará acceso continuo a los datos LiDAR del sitio de trabajo (200--300 ha) durante todo el proyecto. Los datos están disponibles en formatos LAS 1.2/1.4 o LAZ, con atributos de intensidad, RGB y retornos múltiples. INTA puede colgar los datos en la nube para facilitar el acceso. Se reconoce que INTA trabaja en paralelo en el procesamiento y mejora de la calidad de estos datos, por lo que pueden aplicarse modificaciones o mejoras en la medida de lo posible. Cualquier retraso en la entrega de datos se atribuirá a tareas legítimas de procesamiento y no afectará significativamente el cronograma.
+	\item \emph{Disponibilidad de datos LiDAR (confirmado con INTA – Nov 2025):} INTA garantizará acceso continuo a los datos LiDAR del sitio de trabajo (200--300 ha) durante todo el proyecto. Los datos están disponibles en formatos LAS 1.2/1.4 o LAZ, con atributos de intensidad, RGB y retornos múltiples. INTA puede colgar los datos en la nube para facilitar el acceso. Se reconoce que INTA trabaja en paralelo en el procesamiento y mejora de la calidad de estos datos, por lo que pueden aplicarse modificaciones o mejoras en la medida de lo posible. Cualquier retraso en la entrega de datos se atribuirá a tareas legítimas de procesamiento y no afectará significativamente el cronograma.
 	
-	\item \textbf{Estado de las etiquetas de campo (confirmado con INTA – Nov 2025):} INTA dispone de aproximadamente 120 árboles con datos georreferenciados de campo. Las etiquetas sobre imágenes están en desarrollo conjunto con la Universidad Nacional de Jujuy (UNJu) en paralelo a este proyecto. Se asume que los datos de campo disponibles y las etiquetas en desarrollo estarán accesibles en tiempo razonable para las etapas de entrenamiento y validación de los modelos. Este supuesto requiere validación temprana mediante reuniones con el director. El alcance del proyecto se limita a \textbf{hasta 6 categorías de árboles de gran porte}, sin incluir arbustos.
+	\item \emph{Estado de las etiquetas de campo (confirmado con INTA – Nov 2025):} INTA dispone de aproximadamente 120 árboles con datos georreferenciados de campo. Las etiquetas sobre imágenes están en desarrollo conjunto con la Universidad Nacional de Jujuy (UNJu) en paralelo a este proyecto. Se asume que los datos de campo disponibles y las etiquetas en desarrollo estarán accesibles en tiempo razonable para las etapas de entrenamiento y validación de los modelos. Este supuesto requiere validación temprana mediante reuniones con el director. El alcance del proyecto se limita a \emph{hasta seis categorías de árboles de gran porte}, sin incluir arbustos.
 	
-	\item \textbf{Acceso a recursos computacionales GPU:} se contará con acceso a recursos de cómputo GPU, ya sea a través del Laboratorio de Sistemas Embebidos (LSE) de FIUBA, plataformas cloud para estudiantes, u otros medios disponibles. Se reconoce que pueden existir limitaciones operativas como restricciones de tiempo de uso diario o colas de espera para acceder al recurso. La computadora personal del estudiante no es suficiente para el procesamiento intensivo requerido.
+	\item \emph{Acceso a recursos computacionales GPU:} se contará con acceso a recursos de cómputo GPU, ya sea a través del Laboratorio de Sistemas Embebidos (LSE) de FIUBA, plataformas cloud para estudiantes, u otros medios disponibles. Se reconoce que pueden existir limitaciones operativas como restricciones de tiempo de uso diario o colas de espera para acceder al recurso. La computadora personal del estudiante no es suficiente para el procesamiento intensivo requerido.
 	
-	\item \textbf{Viabilidad de clasificación taxonómica (ajustado al alcance):} es técnicamente viable lograr clasificación automatizada de especies al menos a nivel de familia taxonómica sobre las \textbf{hasta 6 categorías de árboles de gran porte} acordadas con INTA. La clasificación a nivel de especie también se considera factible, aunque dependerá de la cantidad de especímenes etiquetados disponibles por categoría dentro del conjunto de \~{}120 árboles y de los resultados experimentales. Los umbrales de calidad aceptables acordados son macro-F1 \(\ge\) 0,70 para familia y \(\ge\) 0,60 para especie.
+	\item \emph{Viabilidad de clasificación taxonómica (ajustado al alcance):} es técnicamente viable lograr clasificación automatizada de especies al menos a nivel de familia taxonómica sobre las \emph{hasta seis categorías de árboles de gran porte} acordadas con INTA. La clasificación a nivel de especie también se considera factible, aunque dependerá de la cantidad de especímenes etiquetados disponibles por categoría dentro del conjunto de \~{}120 árboles y de los resultados experimentales. Los umbrales de calidad aceptables acordados son macro-F1 \(\ge\) 0,70 para familia y \(\ge\) 0,60 para especie.
 	
-	\item \textbf{Alcance limitado a un sitio (confirmado con INTA – Nov 2025):} El proyecto trabajará con datos de un solo sitio de 200--300 ha. Esto implica que la validación será espacial intra-sitio (hold-out por bloques, k-fold espacial) y no habrá validación cross-site entre diferentes bosques. La propuesta original consideraba múltiples sitios con alta variabilidad; el alcance ajustado reduce esta variabilidad y simplifica el problema.
+	\item \emph{Alcance limitado a un sitio (confirmado con INTA – Nov 2025):} el proyecto trabajará con datos de un solo sitio de 200--300 ha. Esto implica que la validación será espacial intra-sitio (hold-out por bloques, k-fold espacial) y no habrá validación cross-site entre diferentes bosques. La propuesta original consideraba múltiples sitios con alta variabilidad; el alcance ajustado reduce esta variabilidad y simplifica el problema.
 	
-	\item \textbf{Propiedad y uso legal de los datos:} INTA es el propietario exclusivo de los datos LiDAR y de campo. No existen restricciones legales, acuerdos de confidencialidad ni permisos especiales requeridos para el uso de estos datos en el contexto del trabajo final del posgrado. Los resultados del proyecto podrán ser publicados y compartidos de forma abierta bajo su previo permiso.
+	\item \emph{Propiedad y uso legal de los datos:} INTA es el propietario exclusivo de los datos LiDAR y de campo. No existen restricciones legales, acuerdos de confidencialidad ni permisos especiales requeridos para el uso de estos datos en el contexto del trabajo final del posgrado. Los resultados del proyecto podrán ser publicados y compartidos de forma abierta bajo su previo permiso.
 \end{itemize}
 
 \section{Product Backlog}
 \label{sec:backlog}
 
-Este Product Backlog se organiza en cuatro \textbf{\'{e}picas} alineadas al flujo del pipeline. Cada \'{e}pica contiene al menos dos historias de usuario (HU), redactadas en el formato: ``\textit{Como [rol], quiero [tal cosa] para [tal otra cosa]}''. Cada HU indica \textbf{prioridad} y \textbf{Story Points (SP)}.
+Este Product Backlog se organiza en cuatro \emph{\'{e}picas} alineadas al flujo del pipeline. Cada \'{e}pica contiene al menos dos historias de usuario (HU), redactadas en el formato: ``\textit{Como [rol], quiero [tal cosa] para [tal otra cosa]}''. Cada HU indica \emph{prioridad} y \emph{Story Points (SP)}.
 
-\textbf{Criterio para Story Points (SP).} Se punt\'ua cada historia seg\'un tres dimensiones y se redondea la suma al n\'umero Fibonacci superior m\'as cercano (1, 2, 3, 5, 8, 13, 21, 34):
+\emph{Criterio para Story Points (SP).} Se punt\'ua cada historia seg\'un tres dimensiones y se redondea la suma al n\'umero Fibonacci superior m\'as cercano (1, 2, 3, 5, 8, 13, 21, 34):
 \begin{itemize}
   \item Dificultad (cantidad de trabajo): 1 / 3 / 5
   \item Complejidad t\'ecnica: 1 / 5 / 13
   \item Incertidumbre (riesgo/novedad): 2 / 3 / 5
 \end{itemize}
 \vspace{-0.5em}
-\noindent SP $=$ FibonacciRedondeado(Dificultad + Complejidad + Incertidumbre).
+\noindent SP $=$ Fibonacci\_Redondeado(Dificultad + Complejidad + Incertidumbre)
 
-\textbf{Roles considerados:} T\'ecnico INTA Yuto, Investigador INTA, Colaborador externo.
+\emph{Roles considerados:} técnico INTA Yuto, investigador INTA, colaborador externo.
 
 \begin{itemize}
-  \item \textbf{\'{E}pica 1 — Ingesta y preprocesamiento de datos}
+  \item \emph{\'{E}pica 1 — Ingesta y preprocesamiento de datos}
     \begin{itemize}
-      \item \textbf{HU1.} Como T\'ecnico INTA Yuto, quiero cargar y validar un lote de nubes LiDAR y etiquetas asociadas para iniciar el procesamiento de un sitio. [Prioridad: Alta, SP: 13 (D3+C5+I3)] \textit{(Opcional: No)}
-      \item \textbf{HU2.} Como Investigador INTA, quiero normalizar alturas y clasificar puntos (suelo/vegetaci\'on) para asegurar datos consistentes para la segmentaci\'on. [Prioridad: Alta, SP: 13 (D3+C5+I3)] \textit{(Opcional: No)}
+      \item \emph{HU1.} Como técnico INTA Yuto, quiero cargar y validar un lote de nubes LiDAR y etiquetas asociadas para iniciar el procesamiento de un sitio. [Prioridad: alta, SP: 13 (D3+C5+I3)] \textit{(Opcional: No)}
+      \item \emph{HU2.} Como investigador INTA, quiero normalizar alturas y clasificar puntos (suelo/vegetaci\'on) para asegurar datos consistentes para la segmentaci\'on. [Prioridad: alta, SP: 13 (D3+C5+I3)] \textit{(Opcional: No)}
     \end{itemize}
-  \item \textbf{\'{E}pica 2 — Segmentaci\'on de \'{a}rboles individuales}
+  \item \emph{\'{E}pica 2 — Segmentaci\'on de \'{a}rboles individuales}
     \begin{itemize}
-      \item \textbf{HU3.} Como T\'ecnico INTA Yuto, quiero segmentar \'{a}rboles individuales en un sitio para contar con instancias por \'{a}rbol. [Prioridad: Alta, SP: 21 (D5+C13+I3)] \textit{(Opcional: No)}
-      \item \textbf{HU4.} Como Investigador INTA, quiero obtener un resumen de individuos segmentados y cobertura por sitio para monitorear calidad y completitud. [Prioridad: Media, SP: 8 (D3+C3+I2)] \textit{(Opcional: No)}
+      \item \emph{HU3.} Como técnico INTA Yuto, quiero segmentar \'{a}rboles individuales en un sitio para contar con instancias por \'{a}rbol. [Prioridad: alta, SP: 21 (D5+C13+I3)] \textit{(Opcional: No)}
+      \item \emph{HU4.} Como investigador INTA, quiero obtener un resumen de individuos segmentados y cobertura por sitio para monitorear calidad y completitud. [Prioridad: media, SP: 8 (D3+C3+I2)] \textit{(Opcional: No)}
     \end{itemize}
-  \item \textbf{\'{E}pica 3 — Extracci\'on de features e integraci\'on RGB}
+  \item \emph{\'{E}pica 3 — Extracci\'on de features e integraci\'on RGB}
     \begin{itemize}
-      \item \textbf{HU5.} Como Investigador INTA, quiero extraer variables estructurales por \'{a}rbol (altura, \'{a}rea/volumen de copa, densidad, descriptores geom\'etricos) para alimentar modelos de clasificaci\'on. [Prioridad: Alta, SP: 13 (D5+C5+I3)] \textit{(Opcional: No)}
-      \item \textbf{HU6.} Como T\'ecnico INTA Yuto, quiero evaluar e integrar informaci\'on RGB como feature complementario para mejorar la discriminaci\'on de especies cuando aporte valor. [Prioridad: Media-Alta, SP: 13 (D3+C5+I3)] \textit{(Opcional: No; se considerar\'a su uso seg\'un resultados)}
+      \item \emph{HU5.} Como investigador INTA, quiero extraer variables estructurales por \'{a}rbol (altura, \'{a}rea/volumen de copa, densidad, descriptores geom\'etricos) para alimentar modelos de clasificaci\'on. [Prioridad: alta, SP: 13 (D5+C5+I3)] \textit{(Opcional: No)}
+      \item \emph{HU6.} Como técnico INTA Yuto, quiero evaluar e integrar informaci\'on RGB como feature complementario para mejorar la discriminaci\'on de especies cuando aporte valor. [Prioridad: media-alta, SP: 13 (D3+C5+I3)] \textit{(Opcional: No; se considerar\'a su uso seg\'un resultados)}
     \end{itemize}
-  \item \textbf{\'{E}pica 4 — Clasificaci\'on taxon\'omica y resultados}
+  \item \emph{\'{E}pica 4 — Clasificaci\'on taxon\'omica y resultados}
     \begin{itemize}
-      \item \textbf{HU7.} Como Investigador INTA, quiero clasificar cada \'{a}rbol a nivel de \textbf{familia} para contar con mapas y estad\'isticas de composici\'on taxon\'omica por sitio. [Prioridad: Muy Alta, SP: 21 (D5+C13+I3)] \textit{(Opcional: No)}
-      \item \textbf{HU8.} Como Investigador INTA, quiero clasificar a nivel de \textbf{especie} cuando sea viable para an\'alisis m\'as finos. [Prioridad: Media, SP: 34 (D5+C13+I5)] \textit{(Opcional: S\'i; aspiracional seg\'un datos)}
+      \item \emph{HU7.} Como investigador INTA, quiero clasificar cada \'{a}rbol a nivel de \emph{familia} para contar con mapas y estad\'isticas de composici\'on taxon\'omica por sitio. [Prioridad: muy alta, SP: 21 (D5+C13+I3)] \textit{(Opcional: No)}
+      \item \emph{HU8.} Como investigador INTA, quiero clasificar a nivel de \emph{especie} cuando sea viable para an\'alisis m\'as finos. [Prioridad: media, SP: 34 (D5+C13+I5)] \textit{(Opcional: S\'i; aspiracional seg\'un datos)}
     \end{itemize}
 \end{itemize}
 
-\textbf{Notas:}
+\emph{Notas:}
 \begin{itemize}
-  \item \textbf{Alcance ajustado:} el proyecto trabaja con \textbf{1 sitio único} de 200--300 ha, por lo que la validación será \textbf{espacial intra-sitio} (hold-out por bloques, k-fold espacial), no cross-site entre diferentes bosques.
+  \item \emph{Alcance ajustado:} el proyecto trabaja con \emph{1 sitio único} de 200--300 ha, por lo que la validación será \emph{espacial intra-sitio} (hold-out por bloques, k-fold espacial), no cross-site entre diferentes bosques.
   \item La carga segura de datos y aspectos de bit\'acora/\'etica se abordan en Secciones~\ref{sec:gobernanza} y \ref{sec:riesgos}.
-  \item \textbf{Reproducibilidad:} el pipeline completo y sus m\'odulos deber\'an ejecutarse por script y dejar logs/configuraciones reproducibles; esto se exigir\'a como \textbf{criterio de aceptaci\'on} en las HU de m\'odulo (Secci\'on~\ref{sec:criteriosAceptacion}).
-  \item \textbf{Exportaci\'on de resultados (HU7/HU8):} se incluir\'a como criterios de aceptaci\'on la generaci\'on de salidas en formatos acordados, con candidatos: CSV/Parquet (tabular por \'{a}rbol), GeoPackage/GeoJSON (geoespacial) y/o LAS con etiquetas por punto. La selecci\'on final podr\'a ajustarse para maximizar utilidad y calidad de uso.
-  \item \textbf{RGB:} se considerar\'a su integraci\'on cuando aporte valor; no se requerir\'a presentar comparativas de performance como entregable espec\'ifico.
+  \item \emph{Reproducibilidad:} el pipeline completo y sus m\'odulos deber\'an ejecutarse por script y dejar logs/configuraciones reproducibles; esto se exigir\'a como \emph{criterio de aceptaci\'on} en las HU de m\'odulo (Secci\'on~\ref{sec:criteriosAceptacion}).
+  \item \emph{Exportaci\'on de resultados (HU7/HU8):} se incluir\'a como criterios de aceptaci\'on la generaci\'on de salidas en formatos acordados, con candidatos: CSV/Parquet (tabular por \'{a}rbol), GeoPackage/GeoJSON (geoespacial) y/o LAS con etiquetas por punto. La selecci\'on final podr\'a ajustarse para maximizar utilidad y calidad de uso.
+  \item \emph{RGB:} se considerar\'a su integraci\'on cuando aporte valor; no se requerir\'a presentar comparativas de performance como entregable espec\'ifico.
 \end{itemize}
 
 \section{Criterios de aceptación de historias de usuario}
@@ -402,60 +403,60 @@ Este Product Backlog se organiza en cuatro \textbf{\'{e}picas} alineadas al fluj
 Los siguientes criterios son medibles, verificables y permiten declarar cada historia como Done. Se incluyen reproducibilidad por script y, cuando aplique, validación entre sitios y formatos de exportación acordados.
 
 \begin{itemize}
-  \item \textbf{HU1 — Carga y validación de datos (LiDAR + etiquetas)}
+  \item \emph{HU1 — Carga y validación de datos (LiDAR + etiquetas)}
     \begin{itemize}
       \item Se ingiere al menos un sitio completo (nubes \texttt{.las} y etiquetas asociadas). El archivo de configuración versionado debe indicar las rutas de entrada y salida.
       \item Se valida automáticamente: CRS, bounding box, densidad de puntos, presencia de atributos clave, consistencia de IDs entre LiDAR y etiquetas. Se genera un reporte (CSV/HTML) con resultados y advertencias.
       \item Fallas de validación detienen el proceso con mensaje claro y código de salida distinto de cero; se registran logs con timestamp reproducibles.
       \item Ejecución reproducible via único script/comando documentado (incluye parámetros y semillas, deja artefactos y logs en carpeta de salida).
     \end{itemize}
-  \item \textbf{HU2 — Normalización de alturas y clasificación suelo/vegetación}
+  \item \emph{HU2 — Normalización de alturas y clasificación suelo/vegetación}
     \begin{itemize}
-      \item Se generan el DTM y el DSM y se normalizan las alturas con la resta del DTM (nDSM). Como control de offset, se valida que, por tile, la mediana de las alturas de los puntos clasificados como suelo esté dentro de una tolerancia T respecto de 0\,m (nivel de referencia); T queda definida y documentada en el reporte. Si el offset excede T, se ajustan parámetros o se reestima el DTM.
+      \item Se generan el DTM (\textit{Digital Terrain Model}) y el DSM (\textit{Digital Surface Model}) y se normalizan las alturas con la resta del DTM (nDSM). Como control de offset, se valida que, por tile, la mediana de las alturas de los puntos clasificados como suelo esté dentro de una tolerancia T respecto de 0\,m (nivel de referencia); T queda definida y documentada en el reporte. Si el offset excede T, se ajustan parámetros o se reestima el DTM.
       \item Clasificación de puntos en suelo/vegetación disponible como atributo y resumen de calidad (porcentaje de puntos por clase, densidad post-filtrado) por tile/sitio.
       \item QA mínimo: histogramas/figuras antes/después y métricas de control guardadas; parámetros utilizados quedan registrados en logs/config.
       \item Pipeline reproducible por script con entrada/salida configurables y sin pasos manuales.
     \end{itemize}
-  \item \textbf{HU3 — Segmentación de árboles individuales}
+  \item \emph{HU3 — Segmentación de árboles individuales}
     \begin{itemize}
       \item Se produce una asignación de ID de árbol por punto o por cluster con cobertura \(>\) 90\% del área procesada y sin IDs duplicados dentro del sitio.
       \item Validación en un subconjunto anotado: se reporta al menos una métrica de localización/segmentación (p. ej., IoU, precisión/recobrado de detección de copas) con umbral objetivo acordado con INTA.
       \item Entregables: listado de individuos (ID, centroides, bounding geometry) y resumen de conteo por tile/sitio exportados (CSV/GeoPackage).
       \item Ejecución por script, parámetros y semillas registrados; errores/omisiones quedan trazados en logs.
     \end{itemize}
-  \item \textbf{HU4 — Resumen de individuos y cobertura por sitio}
+  \item \emph{HU4 — Resumen de individuos y cobertura por sitio}
     \begin{itemize}
       \item Se genera una tabla por sitio con: número de individuos, densidad (ind/ha), y cobertura de copa estimada (\%).
       \item Consistencias: el total de individuos coincide con el producido por HU3 (\(\pm\) 1\%); se documentan supuestos del cálculo de cobertura.
       \item Exportes: CSV/Parquet y, cuando corresponda, capa geoespacial (GeoPackage/GeoJSON) con polígonos/superficies de copa.
       \item Reproducibilidad: script único genera todas las salidas en una carpeta con sello temporal y logs.
     \end{itemize}
-  \item \textbf{HU5 — Extracción de features estructurales por árbol}
+  \item \emph{HU5 — Extracción de features estructurales por árbol}
     \begin{itemize}
       \item Se calculan y documentan al menos: altura, área de copa, volumen/forma de copa, densidad de puntos y 2–3 descriptores geométricos adicionales por individuo.
       \item Esquema de datos publicado (diccionario de variables, unidades, rangos esperados) y control de calidad (tasas de faltantes \(<\) 2\% salvo justificación en reporte).
       \item Tests mínimos: verificación en un subconjunto sintético o reducido con valores esperados y tiempo de ejecución \(\le\) objetivo acordado.
       \item Exportes tabulares (CSV/Parquet) listos para modelado; reproducible por script con logs.
     \end{itemize}
-  \item \textbf{HU6 — Evaluación/integración de RGB como feature}
+  \item \emph{HU6 — Evaluación/integración de RGB como feature}
     \begin{itemize}
       \item Se documenta decisión: no integrar si no aporta valor medible; integrar si aporta mejora. Criterio de aporte: aumento \(\ge\) 2–3 pp en macro-F1 (o métrica acordada) en validación interna.
       \item Si se integra: features RGB quedan en el dataset de entrenamiento con trazabilidad y ablation simple (con/\,sin RGB) registrada en un breve informe.
-      \item Si no se integra: se guarda el experimento y la justificación (dataset insuficiente, costo/beneficio, ruido). Esto deja la puerta abierta para futuras implementaciones.
+      \item Si no se integra: se guarda el experimento y la justificación (dataset insuficiente, costo/beneficio, ruido). De este modo, se mantiene la posibilidad de incorporar la implementación en etapas posteriores.
       \item Reproducibilidad por script; parámetros de fusión y preprocesamiento RGB registrados en config/logs.
     \end{itemize}
-  \item \textbf{HU7 — Clasificación a nivel de familia}
+  \item \emph{HU7 — Clasificación a nivel de familia}
     \begin{itemize}
-      \item Métrica objetivo en hold-out: macro-F1 y balanced accuracy alcanzan o superan el umbral acordado con INTA para familia (p. ej., macro-F1 \(\ge\) 0.70), con reporte de varianza por semillas.
-      \item \textbf{Validación espacial intra-sitio}: hold-out por bloques espaciales o k-fold espacial; se reportan métricas por fold y matriz de confusión agregada.
+      \item Métrica objetivo en hold-out: macro-F1 y balanced accuracy alcanzan o superan el umbral acordado con INTA para familia (p. ej., macro-F1 \(\ge\) 0,70), con reporte de varianza por semillas.
+      \item \emph{Validación espacial intra-sitio}: hold-out por bloques espaciales o k-fold espacial; se reportan métricas por fold y matriz de confusión agregada.
       \item Exportes obligatorios: predicciones por árbol en CSV/Parquet (ID, familia, probabilidad/confianza), y capa geoespacial (GeoPackage/GeoJSON) o LAS etiquetado por punto, según aplique.
       \item Reproducibilidad: entrenamiento e inferencia se ejecutan por script único con configuración versionada; se guardan pesos, semillas, y logs.
     \end{itemize}
-  \item \textbf{HU8 — Clasificación a nivel de especie (aspiracional)}
+  \item \emph{HU8 — Clasificación a nivel de especie (aspiracional)}
     \begin{itemize}
-      \item Condición de datos: al menos \(n\) muestras por especie prioritaria dentro de las \textbf{hasta 6 categorías de árboles de gran porte}; en su ausencia, se entrega análisis de factibilidad y plan de muestreo/curación.
-      \item Métrica objetivo en hold-out por especie prioritaria con umbral inicial acordado con INTA (p. ej., macro-F1 \(\ge\) 0.50); se reportan clases minoritarias y errores comunes.
-      \item \textbf{Validación espacial intra-sitio}: k-fold estratificado espacial o hold-out por bloques; se reporta estabilidad de métricas entre folds.
+      \item Condición de datos: al menos \(n\) muestras por especie prioritaria dentro de las \emph{hasta seis categorías de árboles de gran porte}; en su ausencia, se entrega análisis de factibilidad y plan de muestreo/curación.
+      \item Métrica objetivo en hold-out por especie prioritaria con umbral inicial acordado con INTA (p. ej., macro-F1 \(\ge\) 0,50); se reportan clases minoritarias y errores comunes.
+      \item \emph{Validación espacial intra-sitio}: k-fold estratificado espacial o hold-out por bloques; se reporta estabilidad de métricas entre folds.
       \item Exportes análogos a HU7 y notebook/Reporte breve con hallazgos y limitaciones.
       \item Reproducibilidad por script con registros de configuración, pesos y logs.
     \end{itemize}
@@ -463,13 +464,13 @@ Los siguientes criterios son medibles, verificables y permiten declarar cada his
 
 \section{Fases de CRISP-DM}
 
-El proyecto se organiza según la metodología CRISP-DM (\textit{Cross-Industry Standard Process for Data Mining}), adaptada al contexto de clasificación de especies arbóreas con datos LiDAR. Se presentan las cinco primeras fases; la fase de Despliegue queda fuera del alcance del trabajo final.
+El proyecto se organiza según la metodología CRISP-DM (\textit{Cross-Industry Standard Process for Data Mining}), adaptada al contexto de clasificación de especies arbóreas con datos LiDAR. Se presentan las cinco primeras fases; la fase de despliegue queda fuera del alcance del trabajo final.
 
 \subsection{Comprensión del negocio}
 
-\textbf{Objetivo:} Entender el problema de clasificación de especies en bosques nativos del NOA y el valor de la solución automatizada basada en IA para INTA Yuto.
+\emph{Objetivo:} entender el problema de clasificación de especies en bosques nativos del NOA y el valor de la solución automatizada basada en IA para INTA Yuto.
 
-\textbf{Preguntas clave:}
+\emph{Preguntas clave:}
 \begin{itemize}
   \item ¿Por qué INTA necesita clasificar especies de forma automatizada?
   \item ¿Qué limitaciones tiene el proceso manual actual?
@@ -477,7 +478,7 @@ El proyecto se organiza según la metodología CRISP-DM (\textit{Cross-Industry 
   \item ¿Cuáles son las métricas de éxito acordadas con el cliente?
 \end{itemize}
 
-\textbf{Valor agregado de la IA:}
+\emph{Valor agregado de la IA:}
 \begin{itemize}
   \item Automatización del procesamiento de grandes extensiones (200--300 ha) de nubes de puntos LiDAR.
   \item Clasificación taxonómica escalable a nivel familia y especie sin intervención manual exhaustiva.
@@ -485,7 +486,7 @@ El proyecto se organiza según la metodología CRISP-DM (\textit{Cross-Industry 
   \item Base para monitoreo continuo de biodiversidad y dinámica forestal.
 \end{itemize}
 
-\textbf{Métricas de éxito acordadas:}
+\emph{Métricas de éxito acordadas:}
 \begin{itemize}
   \item Clasificación de familia: macro-F1 \(\ge\) 0,70.
   \item Clasificación de especie: macro-F1 \(\ge\) 0,60 (aspiracional).
@@ -493,25 +494,25 @@ El proyecto se organiza según la metodología CRISP-DM (\textit{Cross-Industry 
   \item Tolerancia en nivel de referencia (offset 0 m): \(\pm\) 0,10 m (ajustable a \(\pm\) 0,20 m según calidad de datos).
 \end{itemize}
 
-\textbf{Artefactos y entregables:}
+\emph{Artefactos y entregables:}
 \begin{itemize}
   \item Documento de objetivos y métricas acordadas.
   \item Listado de beneficios cuantificables (tiempo, área procesada, precisión esperada).
   \item Definición de criterios de éxito y umbrales de aceptación.
 \end{itemize}
 
-\textbf{Riesgos identificados:}
+\emph{Riesgos identificados:}
 \begin{itemize}
   \item Cambios en los objetivos o prioridades de INTA durante el proyecto.
   \item Desalineación entre expectativas de precisión y capacidad técnica real.
-  \item \textit{Mitigación:} reuniones periódicas con el director, validación temprana de métricas, y documentación clara de supuestos.
+  \item Mitigación: reuniones periódicas con el director, validación temprana de métricas, y documentación clara de supuestos.
 \end{itemize}
 
 \subsection{Comprensión de los datos}
 
-\textbf{Objetivo:} caracterizar los datos LiDAR, RGB (si aplica) y etiquetas de campo disponibles. Se evalúa su calidad, completitud y adecuación para el problema.
+\emph{Objetivo:} caracterizar los datos LiDAR, RGB (si aplica) y etiquetas de campo disponibles. Se evalúa su calidad, completitud y adecuación para el problema.
 
-\textbf{Preguntas clave:}
+\emph{Preguntas clave:}
 \begin{itemize}
   \item ¿Qué datos están disponibles (LiDAR, RGB, etiquetas de campo)?
   \item ¿Cuál es la estructura, formato y tamaño de los datos?
@@ -520,16 +521,16 @@ El proyecto se organiza según la metodología CRISP-DM (\textit{Cross-Industry 
   \item ¿Qué cobertura tienen las etiquetas de campo respecto al total de datos LiDAR?
 \end{itemize}
 
-\textbf{Descripción de los datos (según alcance confirmado con INTA):}
+\emph{Descripción de los datos (según alcance confirmado con INTA):}
 \begin{itemize}
-  \item \textbf{Nubes de puntos LiDAR:} 1 sitio, 200--300 ha, formato LAS 1.2/1.4 o LAZ.
-  \item \textbf{Atributos LiDAR:} intensidad, RGB, retornos múltiples, clasificación ground/vegetation (disponible o a generar con LidR).
-  \item \textbf{Etiquetas de campo:} \~{}120 árboles con datos georreferenciados. Etiquetas sobre imágenes en desarrollo (INTA/UNJu).
-  \item \textbf{Categorías taxonómicas:} hasta 6 categorías de \textit{árboles de gran porte} (arbustos fuera de alcance).
-  \item \textbf{Tamaño de datos:} cada nube cubre \~{}30 ha con tamaño 2--9 GB.
+  \item \emph{Nubes de puntos LiDAR:} 1 sitio, 200--300 ha, formato LAS 1.2/1.4 o LAZ.
+  \item \emph{Atributos LiDAR:} intensidad, RGB, retornos múltiples, clasificación ground/vegetation (disponible o a generar con LidR).
+  \item \emph{Etiquetas de campo:} \~{}120 árboles con datos georreferenciados. Etiquetas sobre imágenes en desarrollo (INTA/UNJu).
+  \item \emph{Categorías taxonómicas:} hasta seis categorías de \textit{árboles de gran porte} (arbustos fuera de alcance).
+  \item \emph{Tamaño de datos:} cada nube cubre \~{}30 ha con tamaño 2--9 GB.
 \end{itemize}
 
-\textbf{Análisis exploratorio de datos (EDA):}
+\emph{Análisis exploratorio de datos (EDA):}
 \begin{itemize}
   \item Visualización de nubes de puntos en 3D (subconjuntos representativos).
   \item Distribución de densidad de puntos (pts/m\(^2\)) por zona.
@@ -538,14 +539,14 @@ El proyecto se organiza según la metodología CRISP-DM (\textit{Cross-Industry 
   \item Identificación de ruido, puntos atípicos, o zonas con baja cobertura.
 \end{itemize}
 
-\textbf{Artefactos y entregables:}
+\emph{Artefactos y entregables:}
 \begin{itemize}
   \item Reporte de EDA con estadísticas descriptivas y visualizaciones.
   \item Documentación de estructura de archivos y esquema de datos.
   \item Análisis de calidad: completitud, consistencia, y limitaciones conocidas.
 \end{itemize}
 
-\textbf{Riesgos identificados:}
+\emph{Riesgos identificados:}
 \begin{itemize}
   \item Datos de campo insuficientes para todas las categorías objetivo.
   \item Desbalance severo de clases que afecte el entrenamiento.
@@ -555,9 +556,9 @@ El proyecto se organiza según la metodología CRISP-DM (\textit{Cross-Industry 
 
 \subsection{Preparación de los datos}
 
-\textbf{Objetivo:} Limpiar, transformar y organizar los datos LiDAR, RGB (opcional) y etiquetas de campo para que sean aptos para la segmentación y modelado posterior.
+\emph{Objetivo:} limpiar, transformar y organizar los datos LiDAR, RGB (opcional) y etiquetas de campo para que sean aptos para la segmentación y modelado posterior.
 
-\textbf{Preguntas clave:}
+\emph{Preguntas clave:}
 \begin{itemize}
   \item ¿Qué pasos de preprocesamiento son necesarios (filtrado, clasificación ground/vegetation)?
   \item ¿Cómo se generan los modelos derivados (DTM, DSM, nDSM)?
@@ -566,49 +567,50 @@ El proyecto se organiza según la metodología CRISP-DM (\textit{Cross-Industry 
   \item ¿Qué formato y estructura tendrán los datos procesados?
 \end{itemize}
 
-\textbf{Actividades de preparación:}
+\emph{Actividades de preparación:}
 \begin{itemize}
-  \item \textbf{Filtrado y limpieza de nubes de puntos:}
+  \item \emph{Filtrado y limpieza de nubes de puntos:}
   \begin{itemize}
     \item Eliminación de puntos atípicos (ruido, aves, etc.).
     \item Filtrado de puntos según intensidad o retornos múltiples si es necesario.
   \end{itemize}
   
-  \item \textbf{Clasificación ground/vegetation:}
+  \item \emph{Clasificación ground/vegetation:}
   \begin{itemize}
     \item Aplicación de algoritmos de clasificación de suelo (ej. LidR en R, PDAL, o similar).
     \item Validación visual en subconjuntos representativos.
   \end{itemize}
   
-  \item \textbf{Generación de modelos digitales:}
+  \item \emph{Generación de modelos digitales:}
   \begin{itemize}
-    \item DTM (Digital Terrain Model): modelo del terreno desnudo.
-    \item DSM (Digital Surface Model): modelo de superficie que incluye vegetación.
-    \item nDSM (normalized DSM): resta DSM - DTM para obtener alturas relativas de vegetación respecto al suelo local. Propósito: convertir alturas absolutas en alturas relativas al suelo, lo que facilita el análisis estructural de árboles.
+    \item DTM: modelo del terreno desnudo.
+    \item DSM: modelo de superficie que incluye vegetación.
+    \item nDSM (\textit{normalized DSM}): resta \textit{DSM} - \textit{DTM} para obtener alturas relativas de vegetación respecto al suelo local. Propósito: convertir alturas absolutas en alturas relativas al suelo, lo que facilita el análisis estructural de árboles.
   \end{itemize}
   
-  \item \textbf{Procesamiento de imágenes RGB (opcional):}
+  \item \emph{Procesamiento de imágenes RGB (opcional):}
   \begin{itemize}
     \item Co-registro espacial entre ortomosaicos RGB y nubes de puntos LiDAR.
     \item Extracción de información espectral (valores RGB por punto LiDAR).
     \item Integración condicionada: solo si mejora macro-F1 en \(\ge\) 2--3 puntos porcentuales.
   \end{itemize}
   
-  \item \textbf{Integración de etiquetas de campo:}
+  \item \emph{Integración de etiquetas de campo:}
   \begin{itemize}
     \item Vinculación de coordenadas de campo con árboles en nube de puntos.
     \item Asignación de etiquetas taxonómicas a subconjuntos de puntos LiDAR.
     \item Validación de matching geoespacial (tolerancia \(\pm\) 0,10--0,20 m).
   \end{itemize}
   
-  \item \textbf{Organización y formato de datos:}
+  \needspace{3\baselineskip}
+  \item \emph{Organización y formato de datos:}
   \begin{itemize}
     \item Estructura de carpetas: \texttt{data/raw}, \texttt{data/processed}, \texttt{data/labels}.
     \item Exportación en formatos estándar: LAS/LAZ (nubes), GeoTIFF (rasters), CSV/Parquet (tablas).
   \end{itemize}
 \end{itemize}
 
-\textbf{Artefactos y entregables:}
+\emph{Artefactos y entregables:}
 \begin{itemize}
   \item Nubes de puntos limpias y clasificadas (ground/vegetation).
   \item Modelos DTM, DSM, nDSM en formato GeoTIFF.
@@ -619,7 +621,7 @@ El proyecto se organiza según la metodología CRISP-DM (\textit{Cross-Industry 
   \item Reproducibilidad: ejecución completa por script sin pasos manuales.
 \end{itemize}
 
-\textbf{Riesgos identificados:}
+\emph{Riesgos identificados:}
 \begin{itemize}
   \item Calidad desconocida de la clasificación suelo/vegetación: no se sabe si se logrará con exactitud determinar la altura neta de los árboles, lo que afectaría las etapas posteriores de segmentación y extracción de variables.
   \item Calidad desconocida del co-registro entre RGB y LiDAR: no se sabe si las imágenes RGB estarán suficientemente alineadas con los datos LiDAR para permitir una integración efectiva posterior.
@@ -628,9 +630,9 @@ El proyecto se organiza según la metodología CRISP-DM (\textit{Cross-Industry 
 
 \subsection{Modelado}
 
-\textbf{Objetivo:} Segmentar árboles individuales, extraer variables estructurales, y desarrollar modelos de clasificación de especies/familias.
+\emph{Objetivo:} segmentar árboles individuales, extraer variables estructurales, y desarrollar modelos de clasificación de especies/familias.
 
-\textbf{Preguntas clave:}
+\emph{Preguntas clave:}
 \begin{itemize}
   \item ¿Qué algoritmo de segmentación es más efectivo para los bosques nativos disponibles?
   \item ¿Qué variables estructurales son más discriminativas para clasificación taxonómica?
@@ -638,15 +640,16 @@ El proyecto se organiza según la metodología CRISP-DM (\textit{Cross-Industry 
   \item ¿Cómo manejar el desbalance de clases y garantizar reproducibilidad?
 \end{itemize}
 
-\textbf{Actividades de modelado:}
+\needspace{3\baselineskip}
+\emph{Actividades de modelado:}
 \begin{itemize}
-  \item \textbf{Segmentación de árboles individuales:}
+  \item \emph{Segmentación de árboles individuales:}
   \begin{itemize}
     \item Algoritmos candidatos: watershed 3D, clustering basado en densidad, region growing.
     \item Validación visual y cuantitativa (métricas de segmentación: IoU, precisión/recall por instancia).
   \end{itemize}
   
-  \item \textbf{Extracción de variables estructurales por árbol:}
+  \item \emph{Extracción de variables estructurales por árbol:}
   \begin{itemize}
     \item Altura total, área de copa, volumen de copa, forma (ratio altura/ancho).
     \item Densidad de puntos, descriptores geométricos (momentos, convex hull).
@@ -654,22 +657,22 @@ El proyecto se organiza según la metodología CRISP-DM (\textit{Cross-Industry 
     \item Documentación de variables en un diccionario de features (nombre, unidad, descripción).
   \end{itemize}
   
-  \item \textbf{Splitting train/val/test:}
+  \item \emph{Splitting train/val/test:}
   \begin{itemize}
     \item Validación espacial intra-sitio (hold-out por bloques o k-fold espacial) para medir generalización dentro del sitio disponible.
     \item Estratificación por clase para mantener distribución balanceada.
     \item Fijación de seeds para reproducibilidad.
   \end{itemize}
   
-  \item \textbf{Desarrollo de modelos de clasificación:}
+  \item \emph{Desarrollo de modelos de clasificación:}
   \begin{itemize}
-    \item \textbf{Baseline (modelos clásicos):} Random Forest, XGBoost, LightGBM sobre features tabulares.
-    \item \textbf{Deep learning (opcional):} PointNet, PointNet++, DGCNN sobre nubes de puntos crudas.
+    \item \emph{Baseline (modelos clásicos):} Random Forest, XGBoost, LightGBM sobre features tabulares.
+    \item \emph{Deep learning (opcional):} PointNet, PointNet++, DGCNN sobre nubes de puntos crudas.
     \item Manejo de desbalance: class weights, focal loss, oversampling/undersampling.
     \item Integración RGB: solo si aporta mejora \(\ge\) 2--3 puntos porcentuales en macro-F1.
   \end{itemize}
   
-  \item \textbf{Hiperparámetros y reproducibilidad:}
+  \item \emph{Hiperparámetros y reproducibilidad:}
   \begin{itemize}
     \item Configuración en archivos YAML/JSON.
     \item Grid search o random search para optimización.
@@ -678,7 +681,7 @@ El proyecto se organiza según la metodología CRISP-DM (\textit{Cross-Industry 
   \end{itemize}
 \end{itemize}
 
-\textbf{Artefactos y entregables:}
+\emph{Artefactos y entregables:}
 \begin{itemize}
   \item Árboles segmentados con IDs únicos.
   \item Tabla de features estructurales por árbol (CSV/Parquet).
@@ -688,21 +691,21 @@ El proyecto se organiza según la metodología CRISP-DM (\textit{Cross-Industry 
   \item Reproducibilidad verificada: mismos seeds \(\rightarrow\) mismos resultados (dentro de tolerancia numérica).
 \end{itemize}
 
-\textbf{Riesgos identificados:}
+\emph{Riesgos identificados:}
 \begin{itemize}
   \item Posibles errores de segmentación (over/under-segmentation) que podrían propagar ruido a la clasificación.
   \item Las variables estructurales disponibles podrían no ser suficientemente discriminativas para separar familias/especies similares.
   \item Riesgo de overfitting en clases mayoritarias y underfitting en minoritarias.
   \item Limitaciones de recursos GPU (tiempo/memoria).
   \item Incertidumbre sobre la generalización a sitios no vistos (a evaluar en fase siguiente).
-  \item \textit{Mitigación:} validación iterativa de segmentación en subconjuntos, análisis de correlación de features, regularización, early stopping, y \textbf{validación espacial intra-sitio} obligatoria. Si en el futuro hubiera múltiples sitios, se complementará con validación cross-site.
+  \item \textit{Mitigación:} validación iterativa de segmentación en subconjuntos, análisis de correlación de features, regularización, early stopping, y \emph{validación espacial intra-sitio} obligatoria. Si en el futuro hubiera múltiples sitios, se complementará con validación cross-site.
 \end{itemize}
 
 \subsection{Evaluación del modelo}
 
-\textbf{Objetivo:} validar el desempeño de los modelos en función de métricas acordadas. Esto incluye \textbf{validación espacial intra-sitio} y análisis de errores.
+\emph{Objetivo:} validar el desempeño de los modelos en función de métricas acordadas. Esto incluye \emph{validación espacial intra-sitio} y análisis de errores.
 
-\textbf{Preguntas clave:}
+\emph{Preguntas clave:}
 \begin{itemize}
   \item ¿Los modelos alcanzan las métricas objetivo (macro-F1 \(\ge\) 0,70 familia, \(\ge\) 0,60 especie)?
   \item ¿Qué clases se confunden más frecuentemente y por qué?
@@ -710,30 +713,31 @@ El proyecto se organiza según la metodología CRISP-DM (\textit{Cross-Industry 
   \item ¿Qué nivel de interpretabilidad tiene el modelo?
 \end{itemize}
 
-\textbf{Actividades de evaluación:}
+\emph{Actividades de evaluación:}
 \begin{itemize}
-  \item \textbf{Métricas de clasificación:}
+  \item \emph{Métricas de clasificación:}
   \begin{itemize}
     \item Macro-F1, micro-F1, accuracy, balanced accuracy.
     \item Precisión, recall, F1-score por clase.
     \item Matrices de confusión (familia y especie).
   \end{itemize}
   
-  \item \textbf{Validación espacial intra-sitio:}
+  \item \emph{Validación espacial intra-sitio:}
   \begin{itemize}
     \item Hold-out por bloques espaciales o k-fold espacial.
     \item Métricas en conjunto de validación y test independientes.
     \item Análisis de variabilidad de métricas entre folds (si k-fold).
   \end{itemize}
   
-  \item \textbf{Análisis de errores:}
+  \needspace{3\baselineskip}
+  \item \emph{Análisis de errores:}
   \begin{itemize}
     \item Identificación de clases más confundidas (matriz de confusión).
     \item Análisis de casos de falsos positivos y falsos negativos.
     \item Evaluación de patrones: ¿errores concentrados en zonas específicas, alturas, densidades?
   \end{itemize}
   
-  \item \textbf{Interpretabilidad (según tipo de modelo):}
+  \item \emph{Interpretabilidad (según tipo de modelo):}
   \begin{itemize}
     \item Feature importances (Random Forest, XGBoost).
     \item SHAP values para explicabilidad detallada (opcional).
@@ -741,7 +745,7 @@ El proyecto se organiza según la metodología CRISP-DM (\textit{Cross-Industry 
   \end{itemize}
 \end{itemize}
 
-\textbf{Artefactos y entregables:}
+\emph{Artefactos y entregables:}
 \begin{itemize}
   \item Reporte de métricas en train/val/test (tablas, gráficos).
   \item Matrices de confusión por nivel taxonómico.
@@ -751,14 +755,14 @@ El proyecto se organiza según la metodología CRISP-DM (\textit{Cross-Industry 
   \item Documentación de umbrales de decisión y ajustes post-hoc si aplican.
 \end{itemize}
 
-\textbf{Criterios de éxito:}
+\emph{Criterios de éxito:}
 \begin{itemize}
-  \item \textbf{HU7 (familia):} macro-F1 \(\ge\) 0,70 y balanced accuracy en umbral acordado en hold-out. Validación espacial intra-sitio exitosa.
-  \item \textbf{HU8 (especie):} macro-F1 \(\ge\) 0,60 en hold-out. Validación espacial intra-sitio con métricas estables.
+  \item \emph{HU7 (familia):} macro-F1 \(\ge\) 0,70 y balanced accuracy en umbral acordado en hold-out. Validación espacial intra-sitio exitosa.
+  \item \emph{HU8 (especie):} macro-F1 \(\ge\) 0,60 en hold-out. Validación espacial intra-sitio con métricas estables.
   \item Análisis de errores completo con recomendaciones de mejora.
 \end{itemize}
 
-\textbf{Riesgos identificados:}
+\emph{Riesgos identificados:}
 \begin{itemize}
   \item Incertidumbre sobre si se alcanzarán los umbrales mínimos de macro-F1 en todas las categorías objetivo.
   \item Posible alta varianza de métricas entre folds espaciales, lo que indicaría baja robustez del modelo.
@@ -771,12 +775,12 @@ El proyecto se organiza según la metodología CRISP-DM (\textit{Cross-Industry 
 
 \begin{center}
 \colorbox{cyan!10}{\parbox{0.95\textwidth}{%
-\textbf{Notas de alcance para esta WBS:}
+\emph{Notas de alcance para esta WBS:}
 \begin{itemize}
-  \item \textbf{Ámbito de datos:} 1 sitio (200--300 ha), \textbf{hasta 6 categorías} de árboles de gran porte; sin multitemporalidad.
-  \item \textbf{Validación:} \textit{intra-sitio} (hold-out por bloques o k-fold espacial). No se incluye validación \textit{cross-site}.
-  \item \textbf{RGB:} integración \textit{opcional y condicionada} a mejora \(\ge\) 2--3 pp en macro-F1.
-  \item \textbf{Especie (HU8):} aspiracional y sujeta a disponibilidad de datos por clase.
+  \item \emph{Ámbito de datos:} un sitio (200--300 ha), \emph{hasta seis categorías} de árboles de gran porte; sin multitemporalidad.
+  \item \emph{Validación:} \textit{intra-sitio} (hold-out por bloques o k-fold espacial). No se incluye validación \textit{cross-site}.
+  \item \emph{RGB:} integración \textit{opcional y condicionada} a mejora \(\ge\) 2--3 pp en macro-F1.
+  \item \emph{Especie (HU8):} aspiracional y sujeta a disponibilidad de datos por clase.
 \end{itemize}
 }}
 \end{center}
@@ -793,7 +797,7 @@ Historia de usuario & Tarea técnica & Estimación & Prioridad \\ \hline
 \multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\small\textit{HU1: Cargar y validar nubes LiDAR y etiquetas asociadas}} \\ \hline
 HU1 & Configurar estructura de carpetas y archivo de configuración (rutas, seeds) & 2 h & Alta \\ \hline
 HU1 & Implementar script de ingesta y validación (CRS, densidad, atributos) con reporte & 6 h & Alta \\ \hline
-HU1 & Implementar controles de consistencia etiquetas--LiDAR (matching espacial, duplicados, fuera de bbox) con resumen de métricas & 4 h & Alta \\ \hline
+HU1 & Implementar controles de consistencia etiquetas--LiDAR (matching espacial, duplicados, fuera de box) con resumen de métricas & 4 h & Alta \\ \hline
 \multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\small\textit{HU2: Normalizar alturas y clasificar puntos (suelo/vegetación)}} \\ \hline
 HU2 & Generar DTM/DSM y normalizar alturas (nDSM) & 6 h & Alta \\ \hline
 HU2 & Control de offset (\(\pm\) 0,10--0,20 m) y reporte automático & 4 h & Alta \\ \hline
@@ -839,7 +843,7 @@ HU8 & Informe de factibilidad y limitaciones & 3 h & Media \\ \hline
 
 Organizar las tareas técnicas del proyecto en sprints de trabajo que permitan distribuir de forma equilibrada la carga horaria total, estimada en 600 horas.
 
-\textbf{Consigna:}
+\emph{Consigna:}
 \begin{itemize}
   \item Completar una tabla que relacione sprints con HU y tareas técnicas correspondientes.
   \item Incluir estimación en horas para cada tarea.
@@ -847,26 +851,26 @@ Organizar las tareas técnicas del proyecto en sprints de trabajo que permitan d
   \item Contemplar también tareas de planificación, documentación, redacción de memoria y preparación de defensa.
 \end{itemize}
 
-\textbf{Conceptos clave:}
+\emph{Conceptos clave:}
 \begin{itemize}
   \item Una \'{e}pica es una unidad funcional amplia; una historia de usuario es una funcionalidad concreta; un sprint es una unidad de tiempo donde se ejecutan tareas.
   \item Las tareas son el nivel más desagregado: permiten estimar tiempos, asignar responsables y monitorear progreso.
 \end{itemize}
 
-\textbf{Duración sugerida:}
+\emph{Duración sugerida:}
 \begin{itemize}
   \item Para un proyecto de 600 h, se recomienda planificar entre 10 y 12 sprints de aproximadamente 2 semanas cada uno.
   \item Asignar entre 45 y 50 horas efectivas por sprint a tareas técnicas.
   \item Reservar 100 a 120 h para actividades no técnicas (planificación, escritura, reuniones, defensa).
 \end{itemize}
 
-\textbf{Importante:}
+\emph{Importante:}
 \begin{itemize}
   \item En proyectos individuales, el responsable suele ser el propio autor.
   \item Aun así, desagregar tareas facilita el seguimiento y mejora continua.
 \end{itemize}
 
-\textbf{Conversión opcional de Story Points a horas:}
+\emph{Conversión opcional de Story Points a horas:}
 \begin{itemize}
   \item 1 SP \(\approx\) 2 h como referencia flexible.
   \item Tener en cuenta aproximaciones tipo Fibonacci.
@@ -891,7 +895,7 @@ Sprint 6 & Defensa & Preparación de la exposición & 20 h / 13 SP & Alumno & 0\
 \end{tabularx}
 \end{table}
 
-\textbf{Recomendaciones:}
+\emph{Recomendaciones:}
 \begin{itemize}
   \item Verificar que la carga horaria por sprint sea equilibrada.
   \item Usar sprints de 1 a 3 semanas, acordes al cronograma general.
@@ -1050,12 +1054,12 @@ La revisión de sprint (\emph{Sprint Review}) es una práctica fundamental en me
 
 Aunque el proyecto aún se encuentre en etapa de planificación, esta sección permite proyectar cómo se evaluarán las funcionalidades más importantes del backlog. Esta mirada anticipada favorece la planificación enfocada en valor y permite reflexionar sobre posibles obstáculos.
 
-\textbf{Objetivo:} anticipar cómo se evaluará el avance del proyecto a medida que se desarrollen las funcionalidades. Se utilizan como base en al menos cuatro historias de usuario del \emph{Product Backlog}.
+\emph{Objetivo:} anticipar cómo se evaluará el avance del proyecto a medida que se desarrollen las funcionalidades. Se utilizan como base en al menos cuatro historias de usuario del \emph{Product Backlog}.
 
 
 Seleccionar al menos 4 HU del Product Backlog. Para cada una, completar la siguiente tabla de revisión proyectada:
 
-\textbf{Formato sugerido:}
+\emph{Formato sugerido:}
 \begin{table}[htpb]
 \renewcommand{\arraystretch}{1.5}
 \begin{tabular}{|>{\raggedright\arraybackslash}m{2.4cm}|
@@ -1065,7 +1069,7 @@ Seleccionar al menos 4 HU del Product Backlog. Para cada una, completar la sigui
                 >{\raggedright\arraybackslash}m{3cm}|}
 \hline
 \rowcolor[HTML]{CCCCCC}
-\textbf{HU seleccionada} & \textbf{Tareas asociadas} & \textbf{Entregable esperado} & \textbf{¿Cómo sabrás que está cumplida?} & \textbf{Observaciones o riesgos} \\
+\emph{HU seleccionada} & \emph{Tareas asociadas} & \emph{Entregable esperado} & \emph{¿Cómo sabrás que está cumplida?} & \emph{Observaciones o riesgos} \\
 \hline
                          & Tarea 1 &                             &                                           &                                     \\ \cline{2-2}
 \multirow{-2}{=}{HU1}    & Tarea 2 & \multirow{-2}{=}{Módulo funcional} & \multirow{-2}{=}{Cumple criterios de aceptación definidos} & \multirow{-2}{=}{Falta validar con el tutor} \\
@@ -1087,7 +1091,7 @@ Seleccionar al menos 4 HU del Product Backlog. Para cada una, completar la sigui
 
 La retrospectiva de sprint es una práctica orientada a la mejora continua. Al finalizar un sprint, el equipo (o el alumno, si trabaja de forma individual) reflexiona sobre lo que funcionó bien, lo que puede mejorarse y qué acciones concretas pueden implementarse para trabajar mejor en el futuro.
 
-Durante la cursada se propuso el uso de la \textbf{Estrella de la Retrospectiva}, que organiza la reflexión en torno a cinco ejes:
+Durante la cursada se propuso el uso de la \emph{Estrella de la Retrospectiva}, que organiza la reflexión en torno a cinco ejes:
 
 \begin{itemize}
 \item  ¿Qué hacer más?
@@ -1099,12 +1103,12 @@ Durante la cursada se propuso el uso de la \textbf{Estrella de la Retrospectiva}
 
 Aun en una etapa temprana, esta herramienta permite que el alumno planifique su forma de trabajar, identifique anticipadamente posibles dificultades y diseñe estrategias de organización personal.
 
-\textbf{Objetivo:} reflexionar sobre las condiciones iniciales del proyecto. Se identifican fortalezas, posibles dificultades y estrategias de mejora, incluso antes del inicio del desarrollo.
+\emph{Objetivo:} reflexionar sobre las condiciones iniciales del proyecto. Se identifican fortalezas, posibles dificultades y estrategias de mejora, incluso antes del inicio del desarrollo.
 
 
 Completar la siguiente tabla con base en los cinco ejes de la Estrella de la Retrospectiva (\emph{Starfish} o estrella de mar). Esta instancia te ayudará a definir buenas prácticas desde el inicio y prepararte para enfrentar el trabajo de forma organizada y flexible. Se deberá completar la tabla al menos para 3 sprints técnicos y 1 no técnico.
 
-\textbf{Formato sugerido:}
+\emph{Formato sugerido:}
 
 \begin{table}[htpb]
 \renewcommand{\arraystretch}{1.4}
@@ -1116,7 +1120,7 @@ Completar la siguiente tabla con base en los cinco ejes de la Estrella de la Ret
                 >{\raggedright\arraybackslash}p{2.3cm}|}
 \hline
 \rowcolor[HTML]{CCCCCC} 
-\textbf{Sprint tipo y N°} & \textbf{¿Qué hacer más?} & \textbf{¿Qué hacer menos?} & \textbf{¿Qué mantener?} & \textbf{¿Qué empezar a hacer?} & \textbf{¿Qué dejar de hacer?} \\
+\emph{Sprint tipo y N°} & \emph{¿Qué hacer más?} & \emph{¿Qué hacer menos?} & \emph{¿Qué mantener?} & \emph{¿Qué empezar a hacer?} & \emph{¿Qué dejar de hacer?} \\
 \hline
 Sprint técnico - 1 & Validaciones continuas con el alumno & Cambios sin versión registrada & Pruebas con datos simulados & Documentar cambios propuestos & Ajustes sin análisis de impacto \\
 \hline
