@@ -88,6 +88,7 @@ Revisión & \multicolumn{1}{c|}{\cellcolor[HTML]{C0C0C0}Detalles de los cambios 
 0      & Creación del documento                                 &\fechaInicioName \\ \hline
 1      & Se completa hasta el punto 5 inclusive                & {4} de {noviembre} de 2025 \\ \hline
 2      & Se completa hasta el punto 9 inclusive                & {11} de {noviembre} de 2025 \\ \hline
+3      & Se completa hasta el punto 12 inclusive               & {18} de {noviembre} de 2025 \\ \hline
 %		  Se puede agregar algo más \newline
 %		  En distintas líneas \newline
 %		  Así                                                    & {día} de {mes} de 202X \\ \hline
@@ -940,41 +941,70 @@ Incluir una imagen legible del diagrama de Gantt. Si es muy ancho, presentar pri
 \section{Gobernanza de datos}
 \label{sec:gobernanza}
 
-En esta sección se debe analizar de manera integral el marco normativo y ético asociado al uso de los datos y al desarrollo de soluciones basadas en inteligencia artificial.
-
-El análisis se divide en dos partes:
-
-\begin{itemize}
-  \item Cumplimiento normativo.
-  \item Ética en el uso de inteligencia artificial.
-\end{itemize}
-
 \subsection{Cumplimiento normativo}
-Este análisis es clave para garantizar el cumplimiento normativo y evitar conflictos legales durante el desarrollo y publicación del proyecto.
 
-En esta subsección se debe identificar si los datos utilizados en el proyecto están sujetos a normativas de protección de datos y privacidad, y en qué condiciones pueden emplearse.
+\subsubsection*{Naturaleza y origen de los datos}
 
-Aspectos a considerar:
+Los datos utilizados provienen del Instituto Nacional de Tecnología Agropecuaria (INTA) y consisten en nubes de puntos LiDAR, datos de campo con etiquetas taxonómicas e imágenes RGB aéreas (uso opcional). Esta información corresponde a datos ambientales de ecosistemas forestales y \emph{no contiene datos personales identificables}. Por lo tanto, el proyecto no está sujeto a normativas de protección de datos personales como GDPR, HIPAA o Ley 25.326.
 
-\begin{itemize}
-  \item Determinar si los datos están regulados por normativas como el GDPR, la Ley 25.326 de Protección de Datos Personales (Argentina), la HIPAA u otras, según la jurisdicción o la temática del proyecto.
-  \item Aclarar si las fuentes de datos son propias, de acceso público o licenciadas. En este último caso, explicitar la licencia correspondiente y sus condiciones de uso. Realizar este mismo análisis para las herramientas y, en caso de corresponder, para los modelos preentrenados a emplear.
-  \item Analizar la viabilidad legal del proyecto. Se deben identificar los mecanismos necesarios para garantizar el cumplimiento normativo y la trazabilidad de los datos.
-\end{itemize}
+\subsubsection*{Propiedad y condiciones de uso}
+
+INTA es el propietario exclusivo de los datos. Estos serán utilizados con fines académicos y de investigación en el contexto de este trabajo final, sin restricciones de confidencialidad formales. Los resultados (código, modelos, documentación) serán transferidos a INTA. La publicación académica está prevista sujeta a aprobación previa de INTA.
+
+\subsubsection*{Licenciamiento de software y herramientas}
+
+El desarrollo se basará prioritariamente en herramientas de código abierto (PDAL, laspy, scikit-learn, PyTorch/TensorFlow, lidR) con licencias permisivas (MIT, Apache 2.0, BSD, GPL-3). El uso de software propietario (CloudStation, Yellowscan) se evaluará solo si aporta valor y está disponible sin costo.
+
+El código desarrollado se publicará bajo licencia permisiva tipo \emph{MIT o Apache 2.0} (a confirmar con INTA), facilitando uso, modificación y redistribución. Si se utilizan modelos preentrenados (PointNet, PointNet++, DGCNN), se verificará que sus licencias permitan uso académico y redistribución. Todas las licencias empleadas se documentarán en el repositorio del proyecto.
+
+Los modelos entrenados serán transferidos a INTA bajo las mismas condiciones que el código fuente. Su distribución pública requerirá autorización explícita de INTA.
 
 \subsection{Ética en el uso de inteligencia artificial}
 
-En esta subsección se debe reflexionar sobre los aspectos éticos vinculados al uso de datos y algoritmos de inteligencia artificial. Se espera una evaluación de la integridad del sistema y su impacto social.
+\subsubsection*{Sesgos en datos y modelos}
 
-Aspectos a considerar:
+El dataset de \~{}120 árboles etiquetados de hasta seis categorías en un sitio de 200--300 ha presenta riesgos potenciales de sesgo:
 
 \begin{itemize}
-	\item Identificar posibles sesgos en los datos o modelos (ideológicos, culturales, de género, geográficos, etc.) y analizar sus consecuencias (por ejemplo: discriminación, manipulación, pérdida de privacidad o desinformación).
-	\item Analizar los posibles riesgos en términos de impacto social del uso indebido de la solución a desarrollar.
-	\item En caso de corresponder, proponer medidas de mitigación y mecanismos de confianza (auditorías, documentación, trazabilidad, revisión humana, etc.).
-	\item Finalmente, elaborar una reflexión general sobre la ética del proyecto. Se debe considerar tanto la equidad y transparencia del sistema como su impacto potencial en la sociedad.
-
+  \item \emph{Desbalance de clases:} algunas especies pueden estar subrepresentadas, resultando en baja precisión para esas categorías. Se abordará mediante técnicas de balanceo (\textit{class weights}, sobremuestreo) y validación por clase.
+  
+  \item \emph{Sesgo espacial:} si los árboles etiquetados provienen de zonas específicas, el modelo podría no generalizar a otras áreas. La validación espacial intra-sitio ayudará a detectarlo.
+  
+  \item \emph{Sesgo temporal:} datos de una única campaña LiDAR limitan la aplicabilidad a otras épocas del año. Esta limitación se documentará explícitamente.
 \end{itemize}
+
+Estrategias de mitigación: análisis exploratorio de datos, reporte de métricas desagregadas por clase, validación iterativa con INTA.
+
+\subsubsection*{Impacto social y riesgos de uso indebido}
+
+El modelo apoyará decisiones en gestión forestal, conservación y monitoreo de biodiversidad. Las predicciones podrían influir en planificación de intervenciones, identificación de áreas de conservación, estimación de biomasa y stocks de carbono.
+
+\emph{Consecuencias de clasificaciones incorrectas:} subestimación de biodiversidad en áreas prioritarias, valoración incorrecta de stocks de carbono, decisiones inadecuadas de gestión basadas en información errónea.
+
+\emph{Medidas de mitigación:}
+\begin{itemize}
+  \item El modelo se utilizará como \emph{herramienta de apoyo}, no como sistema autónomo.
+  \item \emph{Revisión humana} por expertos de INTA antes de decisiones operativas.
+  \item \emph{Umbrales de confianza} mínimos; predicciones con baja confianza requieren revisión manual.
+  \item \emph{Validación de campo} periódica para verificar precisión del modelo.
+\end{itemize}
+
+No se identificaron intereses económicos indebidos. El proyecto se enmarca en la misión de INTA de promover desarrollo sostenible y conservación. El objetivo es favorecer la conservación de bosques nativos, contribuyendo a preservar ecosistemas y servicios ambientales de los cuales dependen comunidades locales. No se prevén impactos negativos.
+
+\subsubsection*{Transparencia, interpretabilidad y trazabilidad}
+
+INTA requiere que el modelo sea interpretable. Se implementarán:
+
+\begin{itemize}
+  \item \emph{Documentación completa:} código comentado, documentación técnica, diccionario de features.
+  \item \emph{Interpretabilidad:} análisis de importancia de features (Random Forest, XGBoost). Opcionalmente, SHAP values para explicabilidad detallada.
+  \item \emph{Trazabilidad:} control de versiones (Git), versionado de datos/modelos, logs con métricas/seeds/configuraciones, matrices de confusión y análisis de errores.
+  \item \emph{Reproducibilidad:} proceso ejecutable mediante scripts con configuraciones explícitas.
+\end{itemize}
+
+\subsubsection*{Reflexión ética general}
+
+El proyecto se alinea con principios de IA responsable: contribuye a conservación de ecosistemas, usa herramientas transparentes y auditables, implementa medidas para mitigar sesgos, reconoce la necesidad de supervisión humana, y transfiere capacidades a INTA. Presenta bajo riesgo ético y normativo: no involucra datos personales, no genera sesgos discriminatorios hacia personas, y tiene propósito de beneficio ambiental. Las medidas propuestas (revisión humana, interpretabilidad, validación continua) son proporcionales a los riesgos identificados.
 
 
 \section{Gestión de riesgos}
