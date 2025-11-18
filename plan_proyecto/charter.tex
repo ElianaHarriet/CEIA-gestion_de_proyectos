@@ -841,67 +841,209 @@ HU8 & Informe de factibilidad y limitaciones & 3 h & Media \\ \hline
 \end{table}
 
 \section{Planificación de Sprints}
+\label{sec:sprints}
 
-Organizar las tareas técnicas del proyecto en sprints de trabajo que permitan distribuir de forma equilibrada la carga horaria total, estimada en 600 horas.
+El proyecto se organiza en sprints de dos semanas, distribuyendo las 600 horas estimadas a lo largo de diez meses de desarrollo (incluyendo dos meses del plan de proyecto), con disponibilidad promedio de 15 horas semanales. La planificación contempla tareas técnicas derivadas de las historias de usuario, así como actividades de gestión, documentación y preparación de la defensa.
 
-\emph{Consigna:}
+\subsection*{Criterios de planificación}
+
 \begin{itemize}
-  \item Completar una tabla que relacione sprints con HU y tareas técnicas correspondientes.
-  \item Incluir estimación en horas para cada tarea.
-  \item Indicar responsable y porcentaje de avance estimado o completado.
-  \item Contemplar también tareas de planificación, documentación, redacción de memoria y preparación de defensa.
+  \item \emph{Duración de sprints:} dos semanas cada uno, con carga horaria variable según disponibilidad y complejidad de tareas.
+  \item \emph{Secuencia de desarrollo:} las HUs se abordan de forma secuencial para garantizar que cada etapa del pipeline se valide antes de avanzar a la siguiente.
+  \item \emph{Horas no técnicas:} se distribuyen a lo largo del proyecto e incluyen planificación inicial, reuniones con director/INTA, redacción continua de memoria y preparación de defensa.
+  \item \emph{Flexibilidad:} se reservan horas de contingencia en sprints finales para ajustes, validación adicional y correcciones previas a la defensa.
 \end{itemize}
 
-\emph{Conceptos clave:}
+\subsection*{Distribución de horas totales}
+
 \begin{itemize}
-  \item Una \'{e}pica es una unidad funcional amplia; una historia de usuario es una funcionalidad concreta; un sprint es una unidad de tiempo donde se ejecutan tareas.
-  \item Las tareas son el nivel más desagregado: permiten estimar tiempos, asignar responsables y monitorear progreso.
+  \item \emph{Planificación inicial y análisis exploratorio (Sprint 0--1):} 83 h (redacción del charter, reuniones iniciales, análisis exploratorio de datos).
+  \item \emph{Tareas técnicas (HU1--HU8):} 291 h (preprocesamiento, segmentación, extracción de features, clasificación, validación).
+  \item \emph{Reuniones con director/INTA:} 29 h distribuidas en todos los sprints.
+  \item \emph{Redacción de memoria:} 135 h (escritura continua desde Sprint 2, intensificación en sprints finales).
+  \item \emph{Preparación de defensa:} 23 h (Sprint 14).
+  \item \emph{Contingencia:} 39 h (evaluación RGB opcional, ajustes, imprevistos distribuidos por sprint).
 \end{itemize}
 
-\emph{Duración sugerida:}
-\begin{itemize}
-  \item Para un proyecto de 600 h, se recomienda planificar entre 10 y 12 sprints de aproximadamente 2 semanas cada uno.
-  \item Asignar entre 45 y 50 horas efectivas por sprint a tareas técnicas.
-  \item Reservar 100 a 120 h para actividades no técnicas (planificación, escritura, reuniones, defensa).
-\end{itemize}
+\textbf{Total:} 600 horas.
 
-\emph{Importante:}
-\begin{itemize}
-  \item En proyectos individuales, el responsable suele ser el propio autor.
-  \item Aun así, desagregar tareas facilita el seguimiento y mejora continua.
-\end{itemize}
-
-\emph{Conversión opcional de Story Points a horas:}
-\begin{itemize}
-  \item 1 SP \(\approx\) 2 h como referencia flexible.
-  \item Tener en cuenta aproximaciones tipo Fibonacci.
-\end{itemize}
+\subsection*{Planificación por sprint}
 
 \begin{table}[htpb]
 \centering
-\caption{Formato sugerido}
-\begin{tabularx}{\linewidth}{@{}|l|l|X|c|l|c|@{}}
+\caption{Sprints 0 a 4}
+\begin{tabularx}{\linewidth}{@{}|c|X|c|c|@{}}
 \hline
 \rowcolor[HTML]{C0C0C0}
-Sprint & HU o fase & Tarea & Horas / SP & Responsable & \% Completado \\ \hline
-Sprint 0 & Planificación & Definir alcance y cronograma & 10 h & Alumno & 100\% \\ \hline
-Sprint 0 & Planificación & Reunión con el tutor/cliente & 5 h & Alumno & 50\% \\ \hline
-Sprint 0 & Planificación & Ajuste de los entregables & 6 h & Alumno & 25\% \\ \hline
-Sprint 1 & HU1 & Tarea 1 HU1 & 6 h / 3 SP & Alumno & 0\% \\ \hline
-Sprint 1 & HU1 & Tarea 2 HU1 & 10 h / 5 SP & Alumno & 0\% \\ \hline
-Sprint 2 & HU2 & Tarea 1 HU2 & 7 h / 5 SP & Alumno & 0\% \\ \hline
-... & ... & ... & ... & ... & ... \\ \hline
-Sprint 5 & Escritura & Redacción memoria & 50 h / 34 SP & Alumno & 0\% \\ \hline
-Sprint 6 & Defensa & Preparación de la exposición & 20 h / 13 SP & Alumno & 0\% \\ \hline
+Sprint & Tareas & Horas & \% Avance \\ \hline
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 0 : Planificación y alcance}} \\ \hline
+0 & Redacción del plan de proyecto (charter) & 45 h & 70\% \\ \hline
+0 & Conversaciones iniciales con INTA y director & 5 h & 50\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 0:}} & \textbf{50 h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 1 : Análisis exploratorio}} \\ \hline
+1 & Análisis exploratorio de datos LiDAR (EDA) & 20 h & 0\% \\ \hline
+1 & Familiarización con herramientas (PDAL, laspy, lidR) & 10 h & 0\% \\ \hline
+1 & Contingencia & 3 h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 1:}} & \textbf{33 h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 2 : HU1 — Ingesta y validación}} \\ \hline
+2 & Configurar estructura de carpetas y config (HU1) & 5 h & 0\% \\ \hline
+2 & Script de ingesta y validación LiDAR (HU1) & 12 h & 0\% \\ \hline
+2 & Controles de consistencia etiquetas--LiDAR (HU1) & 8 h & 0\% \\ \hline
+2 & Reuniones con director & 2 h & 0\% \\ \hline
+2 & Redacción: metodología (ingesta de datos) & 6 h & 0\% \\ \hline
+2 & Contingencia & 3 h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 2:}} & \textbf{36 h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 3 : HU2 — Preprocesamiento}} \\ \hline
+3 & Generar DTM/DSM y normalizar alturas (HU2) & 12 h & 0\% \\ \hline
+3 & Control de offset y reporte (HU2) & 8 h & 0\% \\ \hline
+3 & Clasificación suelo/vegetación (HU2) & 10 h & 0\% \\ \hline
+3 & Reuniones con director & 2 h & 0\% \\ \hline
+3 & Redacción: metodología (preprocesamiento) & 6 h & 0\% \\ \hline
+3 & Contingencia & 3 h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 3:}} & \textbf{41 h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 4 : HU3 — Segmentación}} \\ \hline
+4 & Implementar segmentación de árboles (HU3) & 14 h & 0\% \\ \hline
+4 & Ajuste de parámetros y consolidación de IDs (HU3) & 10 h & 0\% \\ \hline
+4 & Generar salidas por árbol (HU3) & 10 h & 0\% \\ \hline
+4 & Reuniones con director & 2 h & 0\% \\ \hline
+4 & Redacción: metodología (segmentación) & 8 h & 0\% \\ \hline
+4 & Contingencia & 3 h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 4:}} & \textbf{47 h} \\ \hline
 \end{tabularx}
 \end{table}
 
-\emph{Recomendaciones:}
+\begin{table}[htpb]
+\centering
+\caption{Sprints 5 a 9}
+\begin{tabularx}{\linewidth}{@{}|c|X|c|c|@{}}
+\hline
+\rowcolor[HTML]{C0C0C0}
+Sprint & Tareas & Horas & \% Avance \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 5 : HU4 — QA segmentación}} \\ \hline
+5 & Generar tabla por sitio: conteo, densidad (HU4) & 6 h & 0\% \\ \hline
+5 & Estimar cobertura y exportar capa geoespacial (HU4) & 8 h & 0\% \\ \hline
+5 & Chequeos de consistencia HU3 vs HU4 (HU4) & 5 h & 0\% \\ \hline
+5 & Reuniones con INTA: validación de segmentación & 3 h & 0\% \\ \hline
+5 & Redacción: resultados preliminares (segmentación) & 10 h & 0\% \\ \hline
+5 & Contingencia & 3 h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 5:}} & \textbf{35 h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 6 : HU5 — Extracción de features}} \\ \hline
+6 & Calcular features estructurales por árbol (HU5) & 13 h & 0\% \\ \hline
+6 & Publicar diccionario de variables (HU5) & 5 h & 0\% \\ \hline
+6 & Control de faltantes y exportes (HU5) & 5 h & 0\% \\ \hline
+6 & Reuniones con director & 2 h & 0\% \\ \hline
+6 & Redacción: metodología (features) & 6 h & 0\% \\ \hline
+6 & Contingencia & 3 h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 6:}} & \textbf{34 h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 7 : HU6 — Evaluación RGB (opcional)}} \\ \hline
+7 & Preparar datos RGB co-registrados (HU6) & 10 h & 0\% \\ \hline
+7 & Evaluar aporte de RGB e integrar si aporta (HU6) & 8 h & 0\% \\ \hline
+7 & Documentar decisión RGB (HU6) & 4 h & 0\% \\ \hline
+7 & Reuniones con director & 2 h & 0\% \\ \hline
+7 & Redacción: metodología (integración RGB) & 4 h & 0\% \\ \hline
+7 & Contingencia & 3 h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 7:}} & \textbf{31 h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 8 : HU7 — Clasificación familia}} \\ \hline
+8 & Definir splitting espacial y preparar datasets (HU7) & 8 h & 0\% \\ \hline
+8 & Entrenar modelos baseline (familia) (HU7) & 14 h & 0\% \\ \hline
+8 & Exportar y versionar artefactos (HU7) & 8 h & 0\% \\ \hline
+8 & Reuniones con director & 2 h & 0\% \\ \hline
+8 & Redacción: metodología (clasificación) & 8 h & 0\% \\ \hline
+8 & Contingencia & 3 h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 8:}} & \textbf{43 h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 9 : Validación y ajustes HU7}} \\ \hline
+9 & Análisis de resultados y matrices de confusión (HU7) & 10 h & 0\% \\ \hline
+9 & Ajuste de hiperparámetros y re-entrenamiento (HU7) & 14 h & 0\% \\ \hline
+9 & Reuniones con INTA: validación de clasificación & 3 h & 0\% \\ \hline
+9 & Redacción: resultados (clasificación familia) & 12 h & 0\% \\ \hline
+9 & Contingencia & 3 h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 9:}} & \textbf{42 h} \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[htpb]
+\centering
+\caption{Sprints 10 a 14}
+\begin{tabularx}{\linewidth}{@{}|c|X|c|c|@{}}
+\hline
+\rowcolor[HTML]{C0C0C0}
+Sprint & Tareas & Horas & \% Avance \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 10 : HU8 — Clasificación especie (aspiracional)}} \\ \hline
+10 & Seleccionar especies prioritarias y verificar \textit{n} por clase (HU8) & 6 h & 0\% \\ \hline
+10 & Entrenar modelos especie (hold-out espacial) (HU8) & 10 h & 0\% \\ \hline
+10 & Informe de factibilidad y limitaciones (HU8) & 5 h & 0\% \\ \hline
+10 & Reuniones con director & 2 h & 0\% \\ \hline
+10 & Redacción: resultados (clasificación especie) & 8 h & 0\% \\ \hline
+10 & Contingencia & 3 h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 10:}} & \textbf{34 h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 11 : Evaluación integral y análisis de errores}} \\ \hline
+11 & Generación de reportes finales de métricas & 10 h & 0\% \\ \hline
+11 & Análisis de errores y patrones espaciales & 12 h & 0\% \\ \hline
+11 & Feature importance y explicabilidad (SHAP) & 10 h & 0\% \\ \hline
+11 & Reuniones con director & 2 h & 0\% \\ \hline
+11 & Redacción: evaluación y discusión & 15 h & 0\% \\ \hline
+11 & Contingencia & 3 h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 11:}} & \textbf{52 h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 12 : Documentación y entregables}} \\ \hline
+12 & Documentación técnica del pipeline & 13 h & 0\% \\ \hline
+12 & Preparación de entregables para INTA & 11 h & 0\% \\ \hline
+12 & Generación de visualizaciones y figuras & 10 h & 0\% \\ \hline
+12 & Reuniones con INTA: transferencia de resultados & 3 h & 0\% \\ \hline
+12 & Redacción: conclusiones y recomendaciones & 12 h & 0\% \\ \hline
+12 & Contingencia & 3 h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 12:}} & \textbf{52 h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 13 : Redacción final de memoria}} \\ \hline
+13 & Revisión y corrección integral de la memoria & 20 h & 0\% \\ \hline
+13 & Ajustes de formato, referencias y figuras & 12 h & 0\% \\ \hline
+13 & Revisión con director & 4 h & 0\% \\ \hline
+13 & Correcciones finales & 8 h & 0\% \\ \hline
+13 & Contingencia & 3 h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 13:}} & \textbf{47 h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 14 : Preparación de defensa}} \\ \hline
+14 & Diseño de presentación para defensa & 8 h & 0\% \\ \hline
+14 & Ensayo de defensa & 6 h & 0\% \\ \hline
+14 & Ajustes finales según feedback & 6 h & 0\% \\ \hline
+14 & Contingencia y revisiones de último momento & 3 h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 14:}} & \textbf{23 h} \\ \hline
+
+\multicolumn{3}{|r|}{\cellcolor[HTML]{FFFFCC}\textbf{TOTAL PROYECTO:}} & \cellcolor[HTML]{FFFFCC}\textbf{600 h} \\ \hline
+\end{tabularx}
+\end{table}
+
+\subsection*{Consideraciones adicionales}
+
 \begin{itemize}
-  \item Verificar que la carga horaria por sprint sea equilibrada.
-  \item Usar sprints de 1 a 3 semanas, acordes al cronograma general.
-  \item Actualizar el \% completado durante el seguimiento del proyecto.
-  \item Considerar un sprint final exclusivo para pruebas, revisión y ajustes antes de la defensa.
+  \item \emph{Sprint 0:} actualmente en curso. Incluye toda la cursada de Gestión de Proyectos y la redacción de este plan. Avance actual: \~{}75\%.
+  
+  \item \emph{Sprints 1--6:} foco en ingesta, preprocesamiento, segmentación y extracción de features. Se valida cada etapa antes de avanzar a la siguiente.
+  
+  \item \emph{Sprints 7--10:} evaluación de RGB (opcional), clasificación a nivel de familia (prioritario) y especie (aspiracional). Se intensifica la redacción de resultados.
+  
+  \item \emph{Sprints 11--12:} evaluación integral, análisis de errores, documentación técnica y transferencia de entregables a INTA.
+
+  \item \emph{Sprint 13:} redacción final de memoria, correcciones y revisión con director.
+
+  \item \emph{Sprint 14:} preparación de defensa. Se reservan 3 h de contingencia para ajustes finales, validaciones adicionales o imprevistos de último momento.
+  
+  \item \emph{Flexibilidad:} si HU8 (especie) no es viable por limitaciones de datos, las horas se reasignan a validación adicional de HU7 o mejora de documentación.
+  
+  \item \emph{Redacción distribuida:} 135 h totales de redacción distribuidas desde Sprint 2 (metodología incremental) hasta Sprint 13 (revisión final), evitando sobrecarga al final del proyecto.
+  
+  \item \emph{Reuniones:} distribuidas a lo largo del proyecto (2--3 h cada dos semanas en un escenario ideal), totalizando 29 h. Incluyen reuniones con director y sesiones de validación con INTA.
 \end{itemize}
 
 
