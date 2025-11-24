@@ -1216,7 +1216,7 @@ El proyecto se alinea con principios de IA responsable: contribuye a conservaci�
 \end{itemize}
 
 \needspace{3\baselineskip}
-\emph{Riesgo 6: delays en feedback de INTA o director.}
+\emph{Riesgo 6: demoras en feedback de INTA o director.}
 \begin{itemize}
 	\item Severidad (S): 5.\\
 	Demoras en la retroalimentación de \textit{stakeholders} externos podrían generar bloqueos puntuales en validaciones clave (segmentación en Sprint 5, clasificación en Sprint 9), obligando a continuar sin confirmación o generando re-trabajo posterior. El impacto es moderado porque afecta la alineación con el cliente, pero no detiene completamente el proyecto.
@@ -1248,7 +1248,7 @@ R2: Poder computacional insuficiente & 6 & 5 & 30 & -- & -- & -- \\ \hline
 R3: Reducción disponibilidad horaria & 7 & 7 & 49 & 6 & 5 & 30 \\ \hline
 R4: Calidad insuficiente datos LiDAR & 7 & 2 & 14 & -- & -- & -- \\ \hline
 R5: Software propietario no disponible & 4 & 3 & 12 & -- & -- & -- \\ \hline
-R6: Delays en feedback INTA/director & 5 & 2 & 10 & -- & -- & -- \\ \hline
+R6: Demoras en feedback INTA/director & 5 & 2 & 10 & -- & -- & -- \\ \hline
 R7: HU6 (RGB) sin valor discriminativo & 4 & 5 & 20 & -- & -- & -- \\ \hline
 \end{tabularx}%
 \caption{Matriz de riesgos con valores de severidad, ocurrencia y RPN.}
@@ -1256,9 +1256,9 @@ R7: HU6 (RGB) sin valor discriminativo & 4 & 5 & 20 & -- & -- & -- \\ \hline
 
 \subsection*{Criterio adoptado}
 
-Se tomarán medidas de mitigación formal en los riesgos cuyos números de RPN sean mayores a \textbf{50}.
+Se tomarán medidas de mitigación formal en los riesgos cuyos números de RPN sean mayores a 50.
 
-Con base en este criterio, solo el \textbf{Riesgo 3} (RPN = 49) se encuentra al límite del umbral y requiere un plan de mitigación explícito. Los demás riesgos presentan RPN \(\le\) 32 y se consideran aceptables con las medidas preventivas ya incorporadas en la planificación del proyecto.
+Con base en este criterio, solo el Riesgo 3 (RPN = 49) se encuentra al límite del umbral y requiere un plan de mitigación explícito. Los demás riesgos presentan RPN \(\le\) 32 y se consideran aceptables con las medidas preventivas ya incorporadas en la planificación del proyecto.
 
 \emph{Nota:} los valores marcados con (*) en la tabla corresponden a la situación posterior a la aplicación de la mitigación.
 
@@ -1266,23 +1266,23 @@ Con base en este criterio, solo el \textbf{Riesgo 3} (RPN = 49) se encuentra al 
 
 \emph{Riesgo 3: reducción de disponibilidad horaria por compromisos laborales, académicos o imprevistos.}
 
-\textbf{Medidas de mitigación:}
+\emph{Medidas de mitigación:}
 
 \begin{itemize}
-  \item \textbf{Planificación flexible con contingencia:} el proyecto incluye 39\,h de contingencia distribuidas a lo largo de los sprints. El viaje de febrero-marzo ya fue contemplado en el diagrama de Gantt con duración máxima, por lo que no representa un riesgo adicional. Los sprints de dos semanas permiten ajustes incrementales sin comprometer el cronograma global.
+  \item Planificación flexible con contingencia: el proyecto incluye 39\,h de contingencia distribuidas a lo largo de los sprints. El viaje de febrero-marzo ya fue contemplado en el diagrama de Gantt con duración máxima, por lo que no representa un riesgo adicional. Los sprints de dos semanas permiten ajustes incrementales sin comprometer el cronograma global.
   
-  \item \textbf{Priorización estricta de historias de usuario:} HU1 a HU5 y HU7 (clasificación a nivel de familia) son obligatorias y constituyen el núcleo del proyecto. HU6 (integración RGB) y HU8 (clasificación a nivel de especie) son opcionales/aspiracionales. En caso de reducción horaria significativa, se priorizarán las HU obligatorias y se sacrificarán las opcionales.
+  \item Priorización estricta de historias de usuario: HU1 a HU5 y HU7 (clasificación a nivel de familia) son obligatorias y constituyen el núcleo del proyecto. HU6 (integración RGB) y HU8 (clasificación a nivel de especie) son opcionales/aspiracionales. En caso de reducción horaria significativa, se priorizarán las HU obligatorias y se sacrificarán las opcionales.
   
-  \item \textbf{Redacción distribuida:} las 135\,h de redacción de memoria están distribuidas desde el Sprint 2 (metodología incremental) hasta el Sprint 13 (revisión final), evitando sobrecarga al final del proyecto y permitiendo avances progresivos incluso con disponibilidad reducida.
+  \item Redacción distribuida: las 135\,h de redacción de memoria están distribuidas desde el Sprint 2 (metodología incremental) hasta el Sprint 13 (revisión final), para evitar sobrecarga al final del proyecto y permitir avances progresivos incluso con disponibilidad reducida.
   
-  \item \textbf{Comunicación proactiva:} ante imprevistos que afecten la disponibilidad horaria, se alertará al director y a INTA con al menos una semana de anticipación. Las reuniones podrán reprogramarse sin afectar los avances técnicos.
+  \item Comunicación proactiva: ante imprevistos que afecten la disponibilidad horaria, se alertará al director y a INTA con al menos una semana de anticipación. Las reuniones podrán reprogramarse sin afectar los avances técnicos.
   
-  \item \textbf{Revisión semanal de avance:} se implementará un seguimiento de horas reales vs. horas planificadas. Si se detectan desvíos mayores al 10\% en un sprint, se ajustará el alcance en la \textit{Sprint Review} correspondiente, redistribuyendo tareas o extendiendo plazos de manera controlada.
+  \item Revisión semanal de avance: se implementará un seguimiento de horas reales respecto a las horas planificadas. Si se detectan desvíos mayores al 10\% en un sprint, se ajustará el alcance en la \textit{Sprint Review} correspondiente, para redistribuir tareas o extender plazos de manera controlada.
   
-  \item \textbf{Acciones reactivas:} en caso de reducción horaria sostenida, se reasignarán horas de HU6/HU8 a HU7 (la clasificación a nivel de familia es prioritaria). Si es necesario, se podrá extender la duración de sprints críticos de dos a tres semanas. Además, se simplificará la experimentación (menos arquitecturas, ajuste ligero de hiperparámetros) para optimizar el uso del tiempo disponible.
+  \item Acciones reactivas: en caso de reducción horaria sostenida, se reasignarán horas de HU6/HU8 a HU7 (la clasificación a nivel de familia es prioritaria). Si es necesario, se podrá extender la duración de sprints críticos de dos a tres semanas. Además, se simplificará la experimentación (menos arquitecturas, ajuste ligero de hiperparámetros) para optimizar el uso del tiempo disponible.
 \end{itemize}
 
-\textbf{Nueva asignación de S y O tras la mitigación:}
+\emph{Nueva asignación de S y O tras la mitigación:}
 
 \begin{itemize}
   \item Severidad (S*): 6.\\
