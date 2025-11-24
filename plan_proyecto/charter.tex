@@ -1298,87 +1298,120 @@ Con base en este criterio, solo el Riesgo 3 (RPN = 49) se encuentra al límite d
 \section{Sprint Review}
 \label{sec:sprint_review}
 
-La revisión de sprint (\emph{Sprint Review}) es una práctica fundamental en metodologías ágiles. Consiste en revisar y evaluar lo que se ha completado al finalizar un sprint. En esta instancia, se presentan los avances y se verifica si las funcionalidades cumplen con los criterios de aceptación establecidos. También se identifican entregables parciales y se consideran ajustes si es necesario.
+La \emph{Sprint Review} permite evaluar el cumplimiento de funcionalidades al finalizar cada sprint, verificando que los entregables satisfagan los criterios de aceptación establecidos. El objetivo es anticipar cómo se evaluará el avance del proyecto. Se utilizan como base cuatro historias de usuario del \emph{Product Backlog}.
 
-Aunque el proyecto aún se encuentre en etapa de planificación, esta sección permite proyectar cómo se evaluarán las funcionalidades más importantes del backlog. Esta mirada anticipada favorece la planificación enfocada en valor y permite reflexionar sobre posibles obstáculos.
+\begin{center}
+\colorbox{cyan!10}{\parbox{0.95\textwidth}{%
+\emph{Ejercicio proyectivo:} La siguiente sección presenta un ejercicio proyectivo basado en un escenario hipotético de finalización del proyecto (diciembre 2026). Este ejercicio permite anticipar criterios de validación, entregables esperados y riesgos potenciales para cada historia de usuario seleccionada. Los contenidos reflejan expectativas realistas con base en la planificación actual, pero podrán ajustarse durante la ejecución según los resultados obtenidos.
+}}
+\end{center}
 
-\emph{Objetivo:} anticipar cómo se evaluará el avance del proyecto a medida que se desarrollen las funcionalidades. Se utilizan como base al menos cuatro historias de usuario del \emph{Product Backlog}.
+\needspace{10\baselineskip}
+\subsection*{Revisión proyectada de historias de usuario seleccionadas}
 
+Se presentan las cuatro historias de usuario seleccionadas con sus respectivos criterios de validación:
 
-Seleccionar al menos 4 HU del Product Backlog. Para cada una, completar la siguiente tabla de revisión proyectada:
+\needspace{3\baselineskip}
+\emph{HU1: Carga y validación de datos LiDAR (Sprint 2)}
 
-\emph{Formato sugerido:}
-\begin{table}[htpb]
-\renewcommand{\arraystretch}{1.5}
-\begin{tabular}{|>{\raggedright\arraybackslash}m{2.4cm}|
-                >{\raggedright\arraybackslash}m{2.3cm}|
-                >{\raggedright\arraybackslash}m{3cm}|
-                >{\raggedright\arraybackslash}m{3cm}|
-                >{\raggedright\arraybackslash}m{3cm}|}
-\hline
-\rowcolor[HTML]{CCCCCC}
-\emph{HU seleccionada} & \emph{Tareas asociadas} & \emph{Entregable esperado} & \emph{¿Cómo sabrás que está cumplida?} & \emph{Observaciones o riesgos} \\
-\hline
-                         & Tarea 1 &                             &                                           &                                     \\ \cline{2-2}
-\multirow{-2}{=}{HU1}    & Tarea 2 & \multirow{-2}{=}{Módulo funcional} & \multirow{-2}{=}{Cumple criterios de aceptación definidos} & \multirow{-2}{=}{Falta validar con el tutor} \\
-\hline
-                         & Tarea 1 &                             &                                           &                                     \\ \cline{2-2}
-\multirow{-2}{=}{HU3}    & Tarea 2 & \multirow{-2}{=}{Reporte generado} & \multirow{-2}{=}{Exportación disponible y clara} & \multirow{-2}{=}{Requiere datos reales} \\
-\hline
-                         & Tarea 1 &                             &                                           &                                     \\ \cline{2-2}
-\multirow{-2}{=}{HU5}    & Tarea 2 & \multirow{-2}{=}{Panel de gestión} & \multirow{-2}{=}{Roles diferenciados operativos} & \multirow{-2}{=}{Riesgo en integración} \\
-\hline
-                         & Tarea 1 &                             &                                           &                                     \\ \cline{2-2}
-\multirow{-2}{=}{HU7}    & Tarea 2 & \multirow{-2}{=}{Informe trimestral} & \multirow{-2}{=}{PDF con gráficos y evolución} & \multirow{-2}{=}{Puede faltar tiempo para ajustes} \\
-\hline
-\end{tabular}
-\end{table}
+\emph{Tareas completadas:} se configuró la estructura de carpetas y archivo de configuración; se implementó el script de ingesta y validación; se aplicaron controles de consistencia etiquetas-LiDAR.
+
+\emph{Entregable obtenido:} script de ingesta con reporte de validación automático (CSV/HTML).
+
+\emph{Verificación de cumplimiento:} el reporte se generó sin errores críticos; los logs fueron reproducibles; se validó exitosamente el CRS, la densidad y la consistencia de IDs.
+
+\emph{Dificultades encontradas:} se detectó formato de etiquetas inconsistente con la documentación inicial. Fue necesaria validación temprana con INTA para corregir discrepancias.
+
+\vspace{1em}
+
+\needspace{3\baselineskip}
+\emph{HU3: Segmentación de árboles individuales (Sprint 4)}
+
+\emph{Tareas completadas:} se implementó la segmentación de árboles individuales; se ajustaron parámetros y se consolidaron los IDs; se generaron salidas por árbol para etapas posteriores.
+
+\emph{Entregable obtenido:} listado de individuos con ID, centroides y geometrías; cobertura del 92\,\% del sitio.
+
+\emph{Verificación de cumplimiento:} las métricas de segmentación (IoU, precisión) superaron el umbral acordado; no se detectaron IDs duplicados; los exportes CSV y GeoPackage quedaron disponibles.
+
+\emph{Dificultades encontradas:} las zonas de vegetación densa requirieron ajuste manual de parámetros. Se planificó tiempo adicional para validación visual con INTA.
+
+\vspace{1em}
+
+\needspace{3\baselineskip}
+\emph{HU5: Extracción de features estructurales (Sprint 6)}
+
+\emph{Tareas completadas:} se calcularon \textit{features} estructurales por árbol; se publicó el diccionario de variables; se controló la presencia de faltantes y se realizaron los exportes.
+
+\emph{Entregable obtenido:} dataset tabular (CSV/Parquet) con \textit{features} por individuo; diccionario de variables documentado.
+
+\emph{Verificación de cumplimiento:} se calcularon siete \textit{features} (altura, área/volumen copa, densidad, descriptores); los faltantes representaron 1,3\,\%; los tests en \textit{subset} sintético fueron exitosos.
+
+\emph{Dificultades encontradas:} los árboles en borde de \textit{tiles} presentaron \textit{features} incompletos. Se documentaron criterios de exclusión basados en distancia al borde.
+
+\vspace{1em}
+
+\needspace{3\baselineskip}
+\emph{HU7: Clasificación a nivel de familia (Sprint 8)}
+
+\emph{Tareas completadas:} se definió el \textit{splitting} espacial y se prepararon los \textit{datasets}; se entrenaron modelos \textit{baseline} de clasificación; se exportaron y versionaron los artefactos de modelo.
+
+\emph{Entregable obtenido:} modelo de clasificación entrenado; reporte de métricas (macro-F1, matriz de confusión); artefactos versionados.
+
+\emph{Verificación de cumplimiento:} se alcanzó un macro-F1 de 0,73 en \textit{hold-out} espacial (objetivo: \(\ge\) 0,70); la validación por clase fue exitosa; se documentó el \textit{feature importance}; la reproducibilidad quedó garantizada.
+
+\emph{Dificultades encontradas:} el desbalance de clases requirió técnicas de sobremuestreo (SMOTE). Se validó con INTA que los resultados eran operativos antes de cerrar la \textit{Sprint Review}.
 
 \section{Sprint Retrospective}    
 \label{sec:sprint_retro}
 
-La retrospectiva de sprint es una práctica orientada a la mejora continua. Al finalizar un sprint, el equipo (o el alumno, si trabaja de forma individual) reflexiona sobre lo que funcionó bien, lo que puede mejorarse y qué acciones concretas pueden implementarse para trabajar mejor en el futuro.
+La \emph{Sprint Retrospective} permite reflexionar sobre lo que funcionó bien y lo que puede mejorarse. El objetivo es identificar aprendizajes clave del proyecto completado.
 
-Durante la cursada se propuso el uso de la \emph{Estrella de la Retrospectiva}, que organiza la reflexión en torno a cinco ejes:
-
-\begin{itemize}
-\item  ¿Qué hacer más?
-\item  ¿Qué hacer menos?
-\item  ¿Qué mantener?
-\item  ¿Qué empezar a hacer?
-\item  ¿Qué dejar de hacer?
-\end{itemize}
-
-Aun en una etapa temprana, esta herramienta permite que el alumno planifique su forma de trabajar, identifique anticipadamente posibles dificultades y diseñe estrategias de organización personal.
-
-\emph{Objetivo:} reflexionar sobre las condiciones iniciales del proyecto. Se identifican fortalezas, posibles dificultades y estrategias de mejora, incluso antes del inicio del desarrollo.
-
-
-Completar la siguiente tabla con base en los cinco ejes de la Estrella de la Retrospectiva (\emph{Starfish} o estrella de mar). Esta instancia te ayudará a definir buenas prácticas desde el inicio y prepararte para enfrentar el trabajo de forma organizada y flexible. Se deberá completar la tabla al menos para 3 sprints técnicos y 1 no técnico.
-
-\emph{Formato sugerido:}
+\begin{center}
+\colorbox{cyan!10}{\parbox{0.95\textwidth}{%
+\emph{Reflexión post-proyecto (escenario hipotético):} la siguiente sección presenta una reflexión sobre cuatro sprints clave del proyecto completado (tres técnicos y uno no técnico). Aunque el proyecto se encuentra en etapa de planificación, este ejercicio permite anticipar aprendizajes y buenas prácticas. Los contenidos se basan en un escenario hipotético de ejecución entre enero y diciembre de 2026, considerando los desafíos técnicos previstos y la gestión de la disponibilidad horaria limitada (15 h/semana promedio con compromisos paralelos).
+}}
+\end{center}
 
 \begin{table}[htpb]
-\renewcommand{\arraystretch}{1.4}
-\begin{tabular}{|>{\raggedright\arraybackslash}p{1.8cm}|
-                >{\raggedright\arraybackslash}p{2.3cm}|
-                >{\raggedright\arraybackslash}p{2.3cm}|
-                >{\raggedright\arraybackslash}p{2.3cm}|
-                >{\raggedright\arraybackslash}p{2.3cm}|
-                >{\raggedright\arraybackslash}p{2.3cm}|}
+\renewcommand{\arraystretch}{1.5}
+\centering
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2cm}|
+                >{\raggedright\arraybackslash}p{2.4cm}|
+                >{\raggedright\arraybackslash}p{2.4cm}|
+                >{\raggedright\arraybackslash}p{2.4cm}|
+                >{\raggedright\arraybackslash}p{2.4cm}|
+                >{\raggedright\arraybackslash}p{2.4cm}|}
 \hline
 \rowcolor[HTML]{CCCCCC} 
-\emph{Sprint tipo y N°} & \emph{¿Qué hacer más?} & \emph{¿Qué hacer menos?} & \emph{¿Qué mantener?} & \emph{¿Qué empezar a hacer?} & \emph{¿Qué dejar de hacer?} \\
+\emph{Sprint} & \emph{¿Qué hacer más?} & \emph{¿Qué hacer menos?} & \emph{¿Qué mantener?} & \emph{¿Qué empezar a hacer?} & \emph{¿Qué dejar de hacer?} \\
 \hline
-Sprint técnico - 1 & Validaciones continuas con el alumno & Cambios sin versión registrada & Pruebas con datos simulados & Documentar cambios propuestos & Ajustes sin análisis de impacto \\
+Sprint 2 (técnico): HU1 — Ingesta y validación & Validación temprana con INTA; pruebas con subsets. & Asumir datos perfectos sin verificar. & Control de versiones riguroso (Git + tags). & Documentar decisiones en README; checklist de validación. & Avanzar sin confirmar CRS y densidad entre tiles. \\
 \hline
-Sprint técnico - 2 & Verificar configuraciones en múltiples escenarios & Modificar parámetros sin guardar historial & Perfiles reutilizables & Usar logs para configuración & Repetir pruebas manuales innecesarias \\
-\hline
-Sprint técnico - 8 & Comparar correlaciones con casos previos & Cambiar parámetros sin justificar & Revisión cruzada de métricas & Anotar configuraciones usadas & Trabajar sin respaldo de datos \\
-\hline
-Sprint no técnico - 12 (por ej.: ``Defensa'') & Ensayos orales con feedback & Cambiar contenidos en la memoria & Material visual claro & Dividir la presentación por bloques & Agregar gráficos difíciles de explicar \\
+Sprint 4 (técnico): HU3 — Segmentación & Ajuste iterativo con validación visual; consultar literatura especializada. & Probar configuraciones sin registrar resultados. & Notebooks para exploración; scripts para producción. & Tests unitarios para IDs únicos y cobertura mayor al 90~\%; logging detallado. & Confiar solo en métricas automáticas sin validación visual. \\
 \hline
 \end{tabular}
+\caption{Sprint Retrospective: Sprints 2 y 4 (ingesta y segmentación).}
+\end{table}
+
+\begin{table}[htpb]
+\renewcommand{\arraystretch}{1.5}
+\centering
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2cm}|
+                >{\raggedright\arraybackslash}p{2.4cm}|
+                >{\raggedright\arraybackslash}p{2.4cm}|
+                >{\raggedright\arraybackslash}p{2.4cm}|
+                >{\raggedright\arraybackslash}p{2.4cm}|
+                >{\raggedright\arraybackslash}p{2.4cm}|}
+\hline
+\rowcolor[HTML]{CCCCCC} 
+\emph{Sprint} & \emph{¿Qué hacer más?} & \emph{¿Qué hacer menos?} & \emph{¿Qué mantener?} & \emph{¿Qué empezar a hacer?} & \emph{¿Qué dejar de hacer?} \\
+\hline
+Sprint 8 (técnico): HU7 — Clasificación familia & Experimentación con múltiples modelos en paralelo; análisis por clase. & Entrenar sin analizar desbalance; cambiar hiperparámetros sin justificación. & Validación espacial estricta (	extit{hold-out} por bloques). & SHAP para explicabilidad; artefactos versionados (modelos, configs, métricas). & Conformarse con métricas globales sin revisar performance por clase. \\
+\hline
+Sprint 13 (no técnico): Redacción final de memoria & Revisión cruzada entre secciones; 	extit{feedback} anticipado del director. & Dejar correcciones para última semana; agregar contenido sin revisar impacto. & Redacción incremental desde Sprint 2. & BibTeX para referencias; checklists de formato. & Escribir sin validar referencias a figuras/tablas. \\
+\hline
+\end{tabular}
+\caption{Sprint Retrospective: Sprints 8 y 13 (clasificación y redacción).}
 \end{table}
 
 
