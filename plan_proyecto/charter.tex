@@ -89,6 +89,7 @@ Revisión & \multicolumn{1}{c|}{\cellcolor[HTML]{C0C0C0}Detalles de los cambios 
 1      & Se completa hasta el punto 5 inclusive                & {4} de {noviembre} de 2025 \\ \hline
 2      & Se completa hasta el punto 9 inclusive                & {11} de {noviembre} de 2025 \\ \hline
 3      & Se completa hasta el punto 12 inclusive               & {18} de {noviembre} de 2025 \\ \hline
+4      & Se completa el plan	 & {25} de {noviembre} de 2025 \\ \hline
 %		  Se puede agregar algo más \newline
 %		  En distintas líneas \newline
 %		  Así                                                    & {día} de {mes} de 202X \\ \hline
@@ -1167,35 +1168,74 @@ El proyecto se alinea con principios de IA responsable: contribuye a conservaci�
 \section{Gestión de riesgos}
 \label{sec:riesgos}
 
-\begin{consigna}{red}
-a) Identificación de los riesgos (al menos cinco) y estimación de sus consecuencias:
- 
-Riesgo 1: detallar el riesgo (riesgo es algo que si ocurre altera los planes previstos de forma negativa)
-\begin{itemize}
-	\item Severidad (S): mientras más severo, más alto es el número (usar números del 1 al 10).\\
-	Justificar el motivo por el cual se asigna determinado número de severidad (S).
-	\item Probabilidad de ocurrencia (O): mientras más probable, más alto es el número (usar del 1 al 10).\\
-	Justificar el motivo por el cual se asigna determinado número de (O). 
-\end{itemize}   
+\subsection*{Identificación de los riesgos y estimación de sus consecuencias}
 
-Riesgo 2:
+\needspace{3\baselineskip}
+\emph{Riesgo 1: datos de entrenamiento insuficientes o desbalanceados por categoría.}
 \begin{itemize}
-	\item Severidad (S): X.\\
-	Justificación...
-	\item Ocurrencia (O): Y.\\
-	Justificación...
+	\item Severidad (S): 8.\\
+	El dataset cuenta con aproximadamente 120 árboles etiquetados distribuidos en hasta seis categorías. Si algunas clases están significativamente subrepresentadas, el modelo no alcanzará los umbrales de macro-F1 objetivo (familia: \(\ge\) 0,70; especie: \(\ge\) 0,60), comprometiendo directamente el éxito de HU7 y HU8. Este riesgo afecta el objetivo principal del proyecto, por lo que su severidad es muy alta.
+	\item Probabilidad de ocurrencia (O): 4.\\
+	Aunque INTA ha seleccionado árboles de gran porte con criterios ecológicos, la distribución natural de especies en ecosistemas forestales tiende a ser desigual. Es probable que al menos una o dos categorías tengan \(n < 15\) ejemplares, lo que dificultaría el entrenamiento. La probabilidad es moderada porque se cuenta con validación por clase y técnicas de balanceo como mitigación.
 \end{itemize}
 
-Riesgo 3:
+\needspace{3\baselineskip}
+\emph{Riesgo 2: poder computacional insuficiente para entrenamiento de modelos.}
 \begin{itemize}
-	\item Severidad (S):  X.\\
-	Justificación...
-	\item Ocurrencia (O): Y.\\
-	Justificación...
+	\item Severidad (S): 6.\\
+	La falta de recursos GPU/RAM limitaría la experimentación con arquitecturas de \textit{deep learning} (PointNet++, DGCNN) y aumentaría los tiempos de entrenamiento, afectando la capacidad de probar múltiples configuraciones en los sprints asignados. Sin embargo, existen alternativas viables como modelos clásicos (\textit{Random Forest}, \textit{XGBoost}) y servicios en la nube (Google Colab, clusters universitarios), por lo que el impacto es moderado-alto pero no crítico.
+	\item Probabilidad de ocurrencia (O): 5.\\
+	El proyecto depende de recursos externos (GPU de laboratorio, créditos en la nube, Colab gratuito con limitaciones). La disponibilidad de estos recursos no está garantizada en todo momento, lo que genera una probabilidad media de ocurrencia.
 \end{itemize}
 
+\needspace{3\baselineskip}
+\emph{Riesgo 3: reducción de disponibilidad horaria por compromisos laborales, académicos o imprevistos.}
+\begin{itemize}
+	\item Severidad (S): 7.\\
+	Una reducción significativa en la disponibilidad semanal (planificada en 15 h/semana promedio) generaría atrasos en cascada en el cronograma de sprints, afectando entregas parciales y validaciones con INTA. Esto podría comprometer la finalización del proyecto en los plazos establecidos o forzar recortes en el alcance. La severidad es alta porque impacta la planificación completa.
+	\item Probabilidad de ocurrencia (O): 7.\\
+	El proyecto se desarrolla en paralelo a un trabajo full-time, ayudantía en FIUBA y cursada del posgrado. Además, existen imprevistos potenciales (enfermedad, emergencias familiares). Aunque el viaje de febrero-marzo ya fue contemplado en el diagrama de Gantt con duración máxima, la probabilidad de que ocurran reducciones horarias puntuales durante el resto del año es alta.
+\end{itemize}
 
-b) Tabla de gestión de riesgos:      (El RPN se calcula como RPN=SxO)
+\needspace{3\baselineskip}
+\emph{Riesgo 4: calidad insuficiente de datos LiDAR (ruido, densidad irregular, errores de georreferenciación).}
+\begin{itemize}
+	\item Severidad (S): 7.\\
+	Problemas de calidad en los datos LiDAR (ruido excesivo, densidad de puntos heterogénea, desajustes de georreferenciación) afectarían toda la \textit{pipeline} desde el preprocesamiento hasta la clasificación. Esto podría invalidar la segmentación de árboles individuales (HU3) y generar \textit{features} no representativos (HU5), comprometiendo la calidad de los modelos. La severidad es alta porque impacta múltiples historias de usuario.
+	\item Probabilidad de ocurrencia (O): 2.\\
+	Los datos provienen de INTA, institución con experiencia en adquisición y procesamiento LiDAR. Es razonable asumir que los datos han pasado por controles de calidad estándar. Sin embargo, siempre existe un riesgo residual en datos de campo, especialmente en zonas de vegetación densa. La probabilidad es baja pero no nula.
+\end{itemize}
+
+\needspace{3\baselineskip}
+\emph{Riesgo 5: software propietario (CloudStation, Yellowscan) no disponible o con limitaciones de licencia.}
+\begin{itemize}
+	\item Severidad (S): 4.\\
+	Si el software propietario especializado no está disponible o presenta restricciones de licencia, será necesario recurrir a alternativas \textit{open-source} (PDAL, laspy, lidR, CloudCompare). Esto implica tiempo adicional de adaptación y aprendizaje de herramientas, pero no compromete la viabilidad del proyecto. El impacto es moderado porque existen alternativas funcionales.
+	\item Probabilidad de ocurrencia (O): 3.\\
+	El proyecto prioriza herramientas de código abierto desde el diseño. El uso de software propietario solo se evaluará si aporta valor significativo y está disponible sin costo. La probabilidad de dependencia crítica de software propietario es baja-media.
+\end{itemize}
+
+\needspace{3\baselineskip}
+\emph{Riesgo 6: delays en feedback de INTA o director.}
+\begin{itemize}
+	\item Severidad (S): 5.\\
+	Demoras en la retroalimentación de \textit{stakeholders} externos podrían generar bloqueos puntuales en validaciones clave (segmentación en Sprint 5, clasificación en Sprint 9), obligando a continuar sin confirmación o generando re-trabajo posterior. El impacto es moderado porque afecta la alineación con el cliente, pero no detiene completamente el proyecto.
+	\item Probabilidad de ocurrencia (O): 2.\\
+	Tanto el director como INTA han mostrado compromiso con el proyecto. Las reuniones están planificadas cada dos semanas con flexibilidad. La probabilidad de demoras recurrentes es baja, aunque no se descarta algún retraso puntual.
+\end{itemize}
+
+\needspace{3\baselineskip}
+\emph{Riesgo 7: HU6 (integración RGB) consume tiempo sin aportar valor discriminativo.}
+\begin{itemize}
+	\item Severidad (S): 4.\\
+	Si la integración de datos RGB (HU6, Sprint 7) no mejora las métricas de clasificación de manera significativa, las horas invertidas (22\,h) no tendrán retorno directo. Sin embargo, HU6 es opcional y el proyecto cuenta con 39\,h de contingencia distribuidas. Además, la detección temprana de falta de valor permite redirigir esfuerzos a otras HU. El impacto es moderado y acotado.
+	\item Probabilidad de ocurrencia (O): 5.\\
+	Existe incertidumbre real sobre el aporte de información RGB en la discriminación de especies de árboles con nubes de puntos LiDAR. La literatura muestra resultados mixtos. La probabilidad de que RGB no aporte valor suficiente es media.
+\end{itemize}
+
+\subsection*{Tabla de gestión de riesgos}
+
+El RPN (\textit{Risk Priority Number}) se calcula como \(RPN = S \times O\).
 
 \begin{table}[htpb]
 \centering
@@ -1203,36 +1243,57 @@ b) Tabla de gestión de riesgos:      (El RPN se calcula como RPN=SxO)
 \hline
 \rowcolor[HTML]{C0C0C0} 
 Riesgo & S & O & RPN & S* & O* & RPN* \\ \hline
-       &   &   &     &    &    &      \\ \hline
-       &   &   &     &    &    &      \\ \hline
-       &   &   &     &    &    &      \\ \hline
-       &   &   &     &    &    &      \\ \hline
-       &   &   &     &    &    &      \\ \hline
+R1: Datos insuficientes/desbalanceados & 8 & 4 & 32 & -- & -- & -- \\ \hline
+R2: Poder computacional insuficiente & 6 & 5 & 30 & -- & -- & -- \\ \hline
+R3: Reducción disponibilidad horaria & 7 & 7 & 49 & 6 & 5 & 30 \\ \hline
+R4: Calidad insuficiente datos LiDAR & 7 & 2 & 14 & -- & -- & -- \\ \hline
+R5: Software propietario no disponible & 4 & 3 & 12 & -- & -- & -- \\ \hline
+R6: Delays en feedback INTA/director & 5 & 2 & 10 & -- & -- & -- \\ \hline
+R7: HU6 (RGB) sin valor discriminativo & 4 & 5 & 20 & -- & -- & -- \\ \hline
 \end{tabularx}%
+\caption{Matriz de riesgos con valores de severidad, ocurrencia y RPN.}
 \end{table}
 
-Criterio adoptado: 
+\subsection*{Criterio adoptado}
 
-Se tomarán medidas de mitigación en los riesgos cuyos números de RPN sean mayores a...
+Se tomarán medidas de mitigación formal en los riesgos cuyos números de RPN sean mayores a \textbf{50}.
 
-Nota: los valores marcados con (*) en la tabla corresponden luego de haber aplicado la mitigación.
+Con base en este criterio, solo el \textbf{Riesgo 3} (RPN = 49) se encuentra al límite del umbral y requiere un plan de mitigación explícito. Los demás riesgos presentan RPN \(\le\) 32 y se consideran aceptables con las medidas preventivas ya incorporadas en la planificación del proyecto.
 
-c) Plan de mitigación de los riesgos que originalmente excedían el RPN máximo establecido:
- 
-Riesgo 1: plan de mitigación (si por el RPN fuera necesario elaborar un plan de mitigación).
-  Nueva asignación de S y O, con su respectiva justificación:
-  \begin{itemize}
-	\item Severidad (S*): mientras más severo, más alto es el número (usar números del 1 al 10).
-          Justificar el motivo por el cual se asigna determinado número de severidad (S).
-	\item Probabilidad de ocurrencia (O*): mientras más probable, más alto es el número (usar del 1 al 10).
-          Justificar el motivo por el cual se asigna determinado número de (O).
-	\end{itemize}
+\emph{Nota:} los valores marcados con (*) en la tabla corresponden a la situación posterior a la aplicación de la mitigación.
 
-Riesgo 2: plan de mitigación (si por el RPN fuera necesario elaborar un plan de mitigación).
- 
-Riesgo 3: plan de mitigación (si por el RPN fuera necesario elaborar un plan de mitigación).
+\subsection*{Plan de mitigación para riesgos que exceden el umbral}
 
-\end{consigna}
+\emph{Riesgo 3: reducción de disponibilidad horaria por compromisos laborales, académicos o imprevistos.}
+
+\textbf{Medidas de mitigación:}
+
+\begin{itemize}
+  \item \textbf{Planificación flexible con contingencia:} el proyecto incluye 39\,h de contingencia distribuidas a lo largo de los sprints. El viaje de febrero-marzo ya fue contemplado en el diagrama de Gantt con duración máxima, por lo que no representa un riesgo adicional. Los sprints de dos semanas permiten ajustes incrementales sin comprometer el cronograma global.
+  
+  \item \textbf{Priorización estricta de historias de usuario:} HU1 a HU5 y HU7 (clasificación a nivel de familia) son obligatorias y constituyen el núcleo del proyecto. HU6 (integración RGB) y HU8 (clasificación a nivel de especie) son opcionales/aspiracionales. En caso de reducción horaria significativa, se priorizarán las HU obligatorias y se sacrificarán las opcionales.
+  
+  \item \textbf{Redacción distribuida:} las 135\,h de redacción de memoria están distribuidas desde el Sprint 2 (metodología incremental) hasta el Sprint 13 (revisión final), evitando sobrecarga al final del proyecto y permitiendo avances progresivos incluso con disponibilidad reducida.
+  
+  \item \textbf{Comunicación proactiva:} ante imprevistos que afecten la disponibilidad horaria, se alertará al director y a INTA con al menos una semana de anticipación. Las reuniones podrán reprogramarse sin afectar los avances técnicos.
+  
+  \item \textbf{Revisión semanal de avance:} se implementará un seguimiento de horas reales vs. horas planificadas. Si se detectan desvíos mayores al 10\% en un sprint, se ajustará el alcance en la \textit{Sprint Review} correspondiente, redistribuyendo tareas o extendiendo plazos de manera controlada.
+  
+  \item \textbf{Acciones reactivas:} en caso de reducción horaria sostenida, se reasignarán horas de HU6/HU8 a HU7 (la clasificación a nivel de familia es prioritaria). Si es necesario, se podrá extender la duración de sprints críticos de dos a tres semanas. Además, se simplificará la experimentación (menos arquitecturas, ajuste ligero de hiperparámetros) para optimizar el uso del tiempo disponible.
+\end{itemize}
+
+\textbf{Nueva asignación de S y O tras la mitigación:}
+
+\begin{itemize}
+  \item Severidad (S*): 6.\\
+  Con las medidas de priorización, contingencia y redacción distribuida, el impacto de una reducción horaria se limita a ajustes menores en el cronograma o recortes controlados en funcionalidades opcionales. No se espera un atraso crítico que comprometa la finalización del proyecto. La severidad se reduce de 7 a 6.
+  
+  \item Probabilidad de ocurrencia (O*): 5.\\
+  Las medidas de mitigación no eliminan los compromisos laborales, académicos o la posibilidad de imprevistos, pero sí reducen la frecuencia con la que estos eventos generarán impacto severo en el proyecto. La comunicación proactiva y el seguimiento semanal permitirán detectar y ajustar desvíos de manera temprana. La probabilidad se reduce de 7 a 5.
+  
+  \item RPN*: 30 (reducido de 49).\\
+  Con la mitigación aplicada, el riesgo queda por debajo del umbral de 50 y se considera aceptable.
+\end{itemize}
 
 \section{Sprint Review}
 \label{sec:sprint_review}
