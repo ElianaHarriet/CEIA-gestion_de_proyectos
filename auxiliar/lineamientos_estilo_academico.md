@@ -84,7 +84,7 @@ Cuando después de dos puntos sigue una sigla técnica, mantener las mayúsculas
 
 ## 3. Uso de cursivas (itálicas)
 
-**Regla:** Términos en inglés, expresiones latinas y siglas técnicas van en cursiva.
+**Regla general:** Términos en inglés, expresiones latinas y siglas técnicas van en cursiva.
 
 **Ejemplos:**
 - ✅ \textit{Light Detection and Ranging} (LiDAR)
@@ -101,6 +101,27 @@ Cuando una sigla técnica aparece por primera vez, debe incluirse su definición
 - Apariciones posteriores: usar solo \textit{DTM}, \textit{DSM}, \textit{nDSM} en itálica
 
 **Excepción:** Cuando el término extranjero ya está ampliamente adoptado y no requiere énfasis (evaluar caso por caso).
+
+### Regla especial: Items de listas
+
+**Regla:** Los items de listas NO requieren cursiva. Usar texto plano para los labels/títulos de items.
+
+**Ejemplos:**
+- ❌ `\item \emph{Título del item:} descripción...`
+- ✅ `\item Título del item: descripción...`
+- ❌ `\item \emph{HU1.} Historia de usuario...`
+- ✅ `\item HU1. Historia de usuario...`
+
+**Importante:** Esta regla aplica a:
+- Items principales de listas (`\item`)
+- Sub-items en listas anidadas
+- Títulos de historias de usuario, épicas, criterios de aceptación
+- Labels descriptivos en enumeraciones
+
+**Dónde SÍ usar cursiva en listas:**
+Solo para términos técnicos en inglés o conceptos específicos dentro del texto del item:
+- ✅ `\item Validación: se utilizará \textit{hold-out} por bloques o \textit{k-fold} espacial.`
+- ✅ `\item El modelo incluirá \textit{feature importance} y análisis de errores.`
 
 ---
 
@@ -168,6 +189,17 @@ Cuando una sigla técnica aparece por primera vez, debe incluirse su definición
 **Ejemplos:**
 - ✅ "a partir de nubes de puntos LiDAR"
 - ✅ "modelos generados a partir de estas técnicas"
+
+### "El cual", "los cuales", "el mismo", "los mismos"
+**Regla:** Evitar expresiones como "el cual", "la cual", "los cuales", "las cuales", "el mismo", "la misma", "los mismos", "las mismas". En la mayoría de los casos, pueden reemplazarse por el pronombre relativo "que" para lograr una construcción más simple y directa.
+
+**Ejemplos:**
+- ❌ "el diagrama de Gantt, el cual muestra..."
+- ✅ "el diagrama de Gantt, que muestra..."
+- ❌ "servicios ambientales de los cuales dependen..."
+- ✅ "servicios ambientales de que dependen..."
+- ❌ "Se aplicará el mismo criterio"
+- ✅ "Se aplicará el criterio mencionado" o "Se aplicará ese criterio"
 
 ### Expresiones formales
 **Regla:** Preferir construcciones formales en lugar de expresiones coloquiales.
@@ -272,6 +304,28 @@ Mantener consistencia en el uso de:
 - ✅ "como se detalla en la Sección~\ref{sec:gobernanza}"
 - ❌ "como se detalla en la Sección 12"
 
+### Captions de figuras y tablas
+**Regla:** Todas las captions de figuras y tablas deben finalizar con punto.
+
+**Ejemplos:**
+- ❌ `\caption{WBS — HU1 a HU4}`
+- ✅ `\caption{WBS — HU1 a HU4.}`
+- ❌ `\caption{Diagrama de Gantt - Sprints 0 a 3}`
+- ✅ `\caption{Diagrama de Gantt - Sprints 0 a 3.}`
+- ❌ `\caption{Diagrama en bloques del sistema propuesto}`
+- ✅ `\caption{Diagrama en bloques del sistema propuesto.}`
+
+### Tareas técnicas en tablas
+**Regla:** Todas las tareas técnicas en tablas (WBS, planificación de sprints) deben finalizar con punto.
+
+**Ejemplos:**
+- ❌ `HU1 & Configurar estructura de carpetas y archivo de configuración (rutas, seeds) & 2\,h & Alta`
+- ✅ `HU1 & Configurar estructura de carpetas y archivo de configuración (rutas, seeds). & 2\,h & Alta`
+- ❌ `2 & Script de ingesta y validación LiDAR (HU1) & 12\,h & 0\%`
+- ✅ `2 & Script de ingesta y validación LiDAR (HU1). & 12\,h & 0\%`
+- ❌ `14 & Diseño de presentación para defensa & 8\,h & 0\%`
+- ✅ `14 & Diseño de presentación para defensa. & 8\,h & 0\%`
+
 ---
 
 ## 11. Checklist de revisión
@@ -282,10 +336,14 @@ Antes de considerar una sección terminada, verificar:
 - [ ] Todas las siglas están correctamente capitalizadas
 - [ ] Términos en inglés y siglas técnicas (DTM, DSM, nDSM) están en cursiva
 - [ ] Siglas técnicas definidas en primera aparición
+- [ ] Items de listas sin cursiva en labels/títulos (solo cursiva para términos técnicos dentro del texto)
+- [ ] Captions de figuras y tablas finalizan con punto
+- [ ] Tareas técnicas en tablas finalizan con punto
 - [ ] Números sin separadores de miles incorrectos
 - [ ] Números del 1-9 escritos en letras en texto narrativo (excepto contextos técnicos)
 - [ ] Decimales con coma (0,70 no 0.70) excepto en comandos LaTeX y versiones técnicas
 - [ ] "Con base en" en lugar de "en base a"
+- [ ] Evitar "el cual", "los cuales", "el mismo", "los mismos" (reemplazar por "que")
 - [ ] Minúsculas después de dos puntos (excepto nombres propios)
 - [ ] Roles y prioridades en minúsculas ("Como técnico...", "Prioridad: alta")
 - [ ] Expresiones formales en lugar de coloquiales
@@ -322,7 +380,7 @@ Antes de considerar una sección terminada, verificar:
 
 ---
 
-**Última actualización:** 17 de noviembre de 2025
+**Última actualización:** 24 de noviembre de 2025
 
 **Resumen de correcciones aplicadas:**
 1. Gerundios → infinitivos/construcciones alternativas
@@ -336,3 +394,7 @@ Antes de considerar una sección terminada, verificar:
 9. Expresiones coloquiales → formales académicas
 10. Fórmulas matemáticas → espaciado correcto con operadores en modo matemático
 11. Control de página → `\needspace` manual antes de items problemáticos
+12. Items de listas → sin cursiva en labels/títulos (solo cursiva para términos técnicos dentro del texto)
+13. Captions de figuras y tablas → finalizan con punto
+14. Tareas técnicas en tablas → finalizan con punto
+15. **Expresiones redundantes → simplificadas (evitar "el cual", "los cuales", "el mismo", "los mismos"; reemplazar por "que")**
