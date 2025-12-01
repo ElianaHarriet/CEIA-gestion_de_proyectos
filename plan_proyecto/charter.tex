@@ -1312,54 +1312,53 @@ La \emph{Sprint Review} permite evaluar el cumplimiento de funcionalidades al fi
 Se presentan las cuatro historias de usuario seleccionadas con sus respectivos criterios de validación:
 
 \needspace{3\baselineskip}
-\emph{HU1: Carga y validación de datos LiDAR (Sprint 2)}
+\textbf{HU1: carga y validación de datos LiDAR (Sprint 2)}
 
-\emph{Tareas completadas:} se configuró la estructura de carpetas y archivo de configuración; se implementó el script de ingesta y validación; se aplicaron controles de consistencia etiquetas-LiDAR.
-
-\emph{Entregable obtenido:} script de ingesta con reporte de validación automático (CSV/HTML).
-
-\emph{Verificación de cumplimiento:} el reporte se generó sin errores críticos; los logs fueron reproducibles; se validó exitosamente el CRS, la densidad y la consistencia de IDs.
-
-\emph{Dificultades encontradas:} se detectó formato de etiquetas inconsistente con la documentación inicial. Fue necesaria validación temprana con INTA para corregir discrepancias.
-
-\vspace{1em}
-
-\needspace{3\baselineskip}
-\emph{HU3: Segmentación de árboles individuales (Sprint 4)}
-
-\emph{Tareas completadas:} se implementó la segmentación de árboles individuales; se ajustaron parámetros y se consolidaron los IDs; se generaron salidas por árbol para etapas posteriores.
-
-\emph{Entregable obtenido:} listado de individuos con ID, centroides y geometrías; cobertura del 92\,\% del sitio.
-
-\emph{Verificación de cumplimiento:} las métricas de segmentación (IoU, precisión) superaron el umbral acordado; no se detectaron IDs duplicados; los exportes CSV y GeoPackage quedaron disponibles.
-
-\emph{Dificultades encontradas:} las zonas de vegetación densa requirieron ajuste manual de parámetros. Se planificó tiempo adicional para validación visual con INTA.
+\begin{itemize}
+  \item Tareas completadas: se configuró la estructura de carpetas y archivo de configuración; se implementó el script de ingesta y validación; se aplicaron controles de consistencia etiquetas-LiDAR.
+  \item Entregable obtenido: script de ingesta con reporte de validación automático (CSV/HTML).
+  \item Verificación de cumplimiento: el reporte se generó sin errores críticos; los logs fueron reproducibles; se validó exitosamente el CRS, la densidad y la consistencia de IDs.
+  \item Dificultades encontradas: se detectó formato de etiquetas inconsistente con la documentación inicial. Fue necesaria validación temprana con INTA para corregir discrepancias.
+\end{itemize}
 
 \vspace{1em}
 
+
 \needspace{3\baselineskip}
-\emph{HU5: Extracción de features estructurales (Sprint 6)}
+\textbf{HU3: segmentación de árboles individuales (Sprint 4)}
 
-\emph{Tareas completadas:} se calcularon \textit{features} estructurales por árbol; se publicó el diccionario de variables; se controló la presencia de faltantes y se realizaron los exportes.
-
-\emph{Entregable obtenido:} dataset tabular (CSV/Parquet) con \textit{features} por individuo; diccionario de variables documentado.
-
-\emph{Verificación de cumplimiento:} se calcularon siete \textit{features} (altura, área/volumen copa, densidad, descriptores); los faltantes representaron 1,3\,\%; los tests en \textit{subset} sintético fueron exitosos.
-
-\emph{Dificultades encontradas:} los árboles en borde de \textit{tiles} presentaron \textit{features} incompletos. Se documentaron criterios de exclusión basados en distancia al borde.
+\begin{itemize}
+  \item Tareas completadas: se implementó la segmentación de árboles individuales; se ajustaron parámetros y se consolidaron los IDs; se generaron salidas por árbol para etapas posteriores.
+  \item Entregable obtenido: listado de individuos con ID, centroides y geometrías; cobertura del 92\,\% del sitio.
+  \item Verificación de cumplimiento: las métricas de segmentación (IoU, precisión) superaron el umbral acordado; no se detectaron IDs duplicados; los exportes CSV y GeoPackage quedaron disponibles.
+  \item Dificultades encontradas: las zonas de vegetación densa requirieron ajuste manual de parámetros. Se planificó tiempo adicional para validación visual con INTA.
+\end{itemize}
 
 \vspace{1em}
 
+
 \needspace{3\baselineskip}
-\emph{HU7: Clasificación a nivel de familia (Sprint 8)}
+\textbf{HU5: extracción de \textit{features} estructurales (Sprint 6)}
 
-\emph{Tareas completadas:} se definió el \textit{splitting} espacial y se prepararon los \textit{datasets}; se entrenaron modelos \textit{baseline} de clasificación; se exportaron y versionaron los artefactos de modelo.
+\begin{itemize}
+  \item Tareas completadas: se calcularon \textit{features} estructurales por árbol; se publicó el diccionario de variables; se controló la presencia de faltantes y se realizaron los exportes.
+  \item Entregable obtenido: dataset tabular (CSV/Parquet) con \textit{features} por individuo; diccionario de variables documentado.
+  \item Verificación de cumplimiento: se calcularon siete \textit{features} (altura, área/volumen copa, densidad, descriptores); los faltantes representaron 1,3\,\%; los tests en \textit{subset} sintético fueron exitosos.
+  \item Dificultades encontradas: los árboles en borde de \textit{tiles} presentaron \textit{features} incompletos. Se documentaron criterios de exclusión basados en distancia al borde.
+\end{itemize}
 
-\emph{Entregable obtenido:} modelo de clasificación entrenado; reporte de métricas (macro-F1, matriz de confusión); artefactos versionados.
+\vspace{1em}
 
-\emph{Verificación de cumplimiento:} se alcanzó un macro-F1 de 0,73 en \textit{hold-out} espacial (objetivo: \(\ge\) 0,70); la validación por clase fue exitosa; se documentó el \textit{feature importance}; la reproducibilidad quedó garantizada.
 
-\emph{Dificultades encontradas:} el desbalance de clases requirió técnicas de sobremuestreo (SMOTE). Se validó con INTA que los resultados eran operativos antes de cerrar la \textit{Sprint Review}.
+\needspace{3\baselineskip}
+\textbf{HU7: clasificación a nivel de familia (Sprint 8)}
+
+\begin{itemize}
+  \item Tareas completadas: se definió el \textit{splitting} espacial y se prepararon los \textit{datasets}; se entrenaron modelos \textit{baseline} de clasificación; se exportaron y versionaron los artefactos de modelo.
+  \item Entregable obtenido: modelo de clasificación entrenado; reporte de métricas (macro-F1, matriz de confusión); artefactos versionados.
+  \item Verificación de cumplimiento: se alcanzó un macro-F1 de 0,73 en \textit{hold-out} espacial (objetivo: \(\ge\) 0,70); la validación por clase fue exitosa; se documentó el \textit{feature importance}; la reproducibilidad quedó garantizada.
+  \item Dificultades encontradas: el desbalance de clases requirió técnicas de sobremuestreo (SMOTE). Se validó con INTA que los resultados eran operativos antes de cerrar la \textit{Sprint Review}.
+\end{itemize}
 
 \section{Sprint Retrospective}    
 \label{sec:sprint_retro}
@@ -1368,7 +1367,7 @@ La \emph{Sprint Retrospective} permite reflexionar sobre lo que funcionó bien y
 
 \begin{center}
 \colorbox{cyan!10}{\parbox{0.95\textwidth}{%
-\emph{Reflexión post-proyecto (escenario hipotético):} la siguiente sección presenta una reflexión sobre cuatro sprints clave del proyecto completado (tres técnicos y uno no técnico). Aunque el proyecto se encuentra en etapa de planificación, este ejercicio permite anticipar aprendizajes y buenas prácticas. Los contenidos se basan en un escenario hipotético de ejecución entre enero y diciembre de 2026, considerando los desafíos técnicos previstos y la gestión de la disponibilidad horaria limitada (15 h/semana promedio con compromisos paralelos).
+\emph{Reflexión posproyecto (escenario hipotético):} la siguiente sección presenta una reflexión sobre cuatro sprints clave del proyecto completado (tres técnicos y uno no técnico). Aunque el proyecto se encuentra en etapa de planificación, este ejercicio permite anticipar aprendizajes y buenas prácticas. Los contenidos se basan en un escenario hipotético de ejecución entre enero y diciembre de 2026, considerando los desafíos técnicos previstos y la gestión de la disponibilidad horaria limitada (15 h/semana promedio con compromisos paralelos).
 }}
 \end{center}
 
@@ -1383,7 +1382,7 @@ La \emph{Sprint Retrospective} permite reflexionar sobre lo que funcionó bien y
                 >{\raggedright\arraybackslash}p{2.4cm}|}
 \hline
 \rowcolor[HTML]{CCCCCC} 
-\emph{Sprint} & \emph{¿Qué hacer más?} & \emph{¿Qué hacer menos?} & \emph{¿Qué mantener?} & \emph{¿Qué empezar a hacer?} & \emph{¿Qué dejar de hacer?} \\
+Sprint & ¿Qué hacer más? & ¿Qué hacer menos? & ¿Qué mantener? & ¿Qué empezar a hacer? & ¿Qué dejar de hacer? \\
 \hline
 Sprint 2 (técnico): HU1 — Ingesta y validación & Validación temprana con INTA; pruebas con subsets. & Asumir datos perfectos sin verificar. & Control de versiones riguroso (Git + tags). & Documentar decisiones en README; checklist de validación. & Avanzar sin confirmar CRS y densidad entre tiles. \\
 \hline
@@ -1404,9 +1403,9 @@ Sprint 4 (técnico): HU3 — Segmentación & Ajuste iterativo con validación vi
                 >{\raggedright\arraybackslash}p{2.4cm}|}
 \hline
 \rowcolor[HTML]{CCCCCC} 
-\emph{Sprint} & \emph{¿Qué hacer más?} & \emph{¿Qué hacer menos?} & \emph{¿Qué mantener?} & \emph{¿Qué empezar a hacer?} & \emph{¿Qué dejar de hacer?} \\
+Sprint & ¿Qué hacer más? & ¿Qué hacer menos? & ¿Qué mantener? & ¿Qué empezar a hacer? & ¿Qué dejar de hacer? \\
 \hline
-Sprint 8 (técnico): HU7 — Clasificación familia & Experimentación con múltiples modelos en paralelo; análisis por clase. & Entrenar sin analizar desbalance; cambiar hiperparámetros sin justificación. & Validación espacial estricta (	extit{hold-out} por bloques). & SHAP para explicabilidad; artefactos versionados (modelos, configs, métricas). & Conformarse con métricas globales sin revisar performance por clase. \\
+Sprint 8 (técnico): HU7 — Clasificación familia & Experimentar con múltiples modelos en paralelo; análisis por clase. & Entrenar sin analizar desbalance; cambiar hiperparámetros sin justificación. & Validación espacial estricta (	extit{hold-out} por bloques). & SHAP para explicabilidad; artefactos versionados (modelos, configs, métricas). & Conformarse con métricas globales sin revisar performance por clase. \\
 \hline
 Sprint 13 (no técnico): Redacción final de memoria & Revisión cruzada entre secciones; 	extit{feedback} anticipado del director. & Dejar correcciones para última semana; agregar contenido sin revisar impacto. & Redacción incremental desde Sprint 2. & BibTeX para referencias; checklists de formato. & Escribir sin validar referencias a figuras/tablas. \\
 \hline
