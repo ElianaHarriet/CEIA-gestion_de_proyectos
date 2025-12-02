@@ -21,34 +21,34 @@
 - La necesidad de contar con datos precisos y frecuentes es fundamental para la gestión forestal, el monitoreo de carbono y biodiversidad, y la toma de decisiones informadas.
 - Ante el gran volumen de datos LiDAR disponibles, existe una oportunidad significativa de aplicar técnicas avanzadas de inteligencia artificial para automatizar la segmentación y clasificación de especies de manera escalable y reproducible.
 
-## 4. Interesados (48 segundos)
-- El proyecto involucra a una variedad de interesados clave:
-    - **Cliente:** El equipo técnico de INTA Yuto, es destinatario principal de la herramienta, que la utilizará en actividades de investigación y monitoreo forestal.
-    - **Impulsores:** Los Ingenieros Martín Galarza y Flavio Speranza, quienes aportan conocimiento experto y acompañan la definición de requerimientos y validaciones.
-    - **Responsable:** Yo misma, como alumna de la FIUBA, a cargo del desarrollo y la integración del pipeline.
-    - **Colaboradores:** Alumnos de la Universidad Nacional de Jujuy, que participan en tareas complementarias como la validación de datos.
-- Cada uno de estos actores aporta una perspectiva y necesidades específicas, lo que enriquece el desarrollo y asegura la relevancia y aplicabilidad de la solución.
-
-## 5. Propósito (1 minuto, 14 segundos)
+## 4. Propósito (1 minuto, 14 segundos)
 - El propósito central de este proyecto es dotar a INTA de una herramienta automatizada, basada en inteligencia artificial, que permita segmentar árboles individuales en nubes de puntos LiDAR y clasificar sus especies o familias, a partir de datos de campo y fotogrametría RGB.
 - Esta solución busca transformar un proceso actualmente manual y costoso en una tarea reproducible, escalable y eficiente, habilitando el monitoreo de grandes extensiones de bosque nativo con mayor frecuencia y precisión.
 - El desarrollo responde a la reciente incorporación de tecnología LiDAR en INTA Yuto, lo que abre la oportunidad de aplicar técnicas de IA que antes no eran viables y posiciona a la institución a la vanguardia en el uso de herramientas digitales para la gestión forestal.
 - El valor diferencial radica en la construcción de un pipeline modular y abierto, adaptable a distintos escenarios y transferible a otros equipos y regiones, con impacto directo en la toma de decisiones, la gestión sostenible y la generación de conocimiento científico sobre los bosques nativos del noroeste argentino.
 - En síntesis, el proyecto aspira a sentar las bases para la caracterización automatizada de especies arbóreas, optimizando recursos y contribuyendo a la conservación y manejo sostenible de los ecosistemas forestales.
 
-## 6. Solución (1 minuto, 14 segundos)
+## 5. Solución (1 minuto, 14 segundos)
 - La solución consiste en el desarrollo de un pipeline integral basado en inteligencia artificial, diseñado para automatizar la segmentación de árboles individuales en nubes de puntos LiDAR y predecir categorías de especies, al menos a nivel de familia, con la aspiración de alcanzar clasificación a nivel de especie.
 - El pipeline es modular, reproducible y escalable, e integra datos LiDAR, fotogrametría RGB y etiquetas de campo. Se estructura en etapas: adquisición y preprocesamiento de datos, segmentación de árboles, extracción de features, clasificación taxonómica, validación y generación de entregables.
 - Se emplean técnicas de aprendizaje supervisado y no supervisado, combinando algoritmos de machine learning tradicionales y redes neuronales profundas especializadas en el procesamiento de nubes de puntos.
 - El flujo principal abarca desde la adquisición de datos hasta la obtención de nubes de puntos clasificadas y bases de datos con información taxonómica y estructural, habilitando análisis de biomasa, monitoreo temporal y gestión forestal.
 - El valor diferencial reside en la aplicación integral a bosques nativos del noroeste argentino, la colaboración directa con INTA como usuario final y la construcción de un pipeline abierto y documentado, que puede servir de base para futuros desarrollos en la región.
 
-## 7. Diagrama del Sistema (51 segundos)
+## 6. Diagrama del Sistema (51 segundos)
 - El diagrama de bloques del sistema propuesto ilustra un pipeline modular que inicia con la adquisición de datos LiDAR y RGB, junto con etiquetas de campo.
 - El flujo principal se compone de varias etapas: preprocesamiento de datos, segmentación de árboles individuales, extracción de features, clasificación taxonómica, validación y generación de entregables.
 - Las líneas sólidas en el diagrama representan el camino crítico del sistema, mientras que las líneas punteadas indican ramificaciones opcionales, como análisis de biomasa o monitoreo temporal.
 - El pipeline permite obtener nubes de puntos segmentadas por árbol, bases de datos con información taxonómica y estructural, y reportes de performance, todo bajo un enfoque reproducible y escalable.
 - Esta arquitectura facilita la integración de nuevas fuentes de datos y la adaptación a distintos escenarios, asegurando la transferibilidad y el valor agregado para INTA y otros posibles usuarios.
+
+## 7. Interesados (48 segundos)
+- El proyecto involucra a una variedad de interesados clave:
+    - **Cliente:** El equipo técnico de INTA Yuto, es destinatario principal de la herramienta, que la utilizará en actividades de investigación y monitoreo forestal.
+    - **Impulsores:** Los Ingenieros Martín Galarza y Flavio Speranza, quienes aportan conocimiento experto y acompañan la definición de requerimientos y validaciones.
+    - **Responsable:** Yo misma, como alumna de la FIUBA, a cargo del desarrollo y la integración del pipeline.
+    - **Colaboradores:** Alumnos de la Universidad Nacional de Jujuy, que participan en tareas complementarias como la validación de datos.
+- Cada uno de estos actores aporta una perspectiva y necesidades específicas, lo que enriquece el desarrollo y asegura la relevancia y aplicabilidad de la solución.
 
 ## 8. Alcance (54 segundos)
 - El alcance del proyecto se concentra en un caso de estudio específico: un sitio forestal de 200 a 300 hectáreas, con 120 árboles georreferenciados y hasta seis categorías de árboles de gran tamaño. Este ajuste, respecto a la propuesta como fue planteada originalmente de múltiples sitios y más de 1000 hectáreas, permite un desarrollo más profundo y controlado del pipeline.
@@ -94,7 +94,7 @@ Además, el cronograma contempla tiempo para reuniones con INTA, redacción de l
 - Para mitigar estos riesgos, se prioriza especialmente la flexibilidad en la planificación y la capacidad de reorganizar tareas ante imprevistos, ya que la reducción de la disponibilidad horaria (R3) es el riesgo más relevante. Esto implica ajustar el cronograma y los entregables según la carga de trabajo real, manteniendo siempre una comunicación proactiva con los interesados y adaptando el pipeline a los recursos y resultados disponibles.
 - Además, se establecen mecanismos de validación en cada etapa y se documentan las decisiones y cambios, permitiendo ajustar el enfoque ante imprevistos y asegurar la calidad de los entregables.
 
-## 14. Cierre / Gracias (32 segundos)
+## 15. Cierre / Gracias (32 segundos)
 - Para cerrar, este proyecto representa un avance concreto en la aplicación de inteligencia artificial al monitoreo y gestión de bosques nativos, integrando tecnología de vanguardia y colaboración interdisciplinaria.
 - La solución desarrollada es escalable, transferible y está alineada con las necesidades reales de INTA, aportando valor tanto científico como operativo.
 - Agradezco la atención y abro lugar para cualquier pregunta que haya surgido durante la presentación.
