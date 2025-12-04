@@ -145,7 +145,7 @@ La conservación y el manejo sostenible de los bosques nativos se han consolidad
 
 En este contexto, la fotogrametría aérea con drones y la tecnología LiDAR (\textit{Light Detection and Ranging}) han emergido como herramientas innovadoras para la caracterización detallada de los bosques. Estas técnicas permiten la obtención de modelos tridimensionales con alta resolución espacial, lo que facilita la estimación de variables a nivel de árbol individual. Su aplicación en inventarios forestales ha ampliado significativamente las capacidades de monitoreo de la estructura, composición y dinámica de los bosques, especialmente en lo que respecta a la biomasa y el ciclo del carbono.
 
-Desde 2021, el equipo técnico de INTA Yuto (Estación Experimental de Cultivos Tropicales, Jujuy) desarrolla estudios de monitoreo de bosques nativos en las provincias de Salta y Jujuy con imágenes RGB capturadas mediante drones y, más recientemente, sensores LiDAR. Los modelos generados a partir de estas técnicas representan la información mediante nubes de puntos (archivos \texttt{.las}), cuyo tamaño puede alcanzar o superar el orden de los gigabytes, debido a la alta densidad de datos. Se dispone de datos de alta precisión y consistencia obtenidos en más de 1000 hectáreas de bosque nativo, junto con relevamientos de campo en una parte de esta superficie.
+Desde 2021, el equipo técnico de INTA Yuto (Estación Experimental de Cultivos Tropicales, Jujuy) desarrolla estudios de monitoreo de bosques nativos en las provincias de Salta y Jujuy con imágenes RGB capturadas mediante drones y, más recientemente, sensores LiDAR. Los modelos generados a partir de estas técnicas representan la información mediante nubes de puntos (archivos \texttt{.las}), cuyo tamaño puede alcanzar o superar el orden de los gigabytes, debido a la alta densidad de datos. Se dispone de datos de alta precisión y consistencia obtenidos en más de 300 hectáreas de bosque nativo, junto con relevamientos de campo en una parte de esta superficie.
 
 \subsection*{Problema y oportunidad}
 
@@ -186,12 +186,12 @@ En la figura \ref{fig:diagBloques} se presenta el diagrama en bloques del sistem
 El pipeline se estructura en las siguientes etapas:
 
 \begin{enumerate}
-    \item Adquisición de datos: nubes de puntos LiDAR (formato \texttt{.las}) de más de 1000 hectáreas, imágenes RGB de drones y etiquetas de campo con información de especies/familias por árbol.
+    \item Adquisición de datos: nubes de puntos LiDAR (formato \texttt{.las}) de aproximadamente 300 hectáreas, imágenes RGB de drones y etiquetas de campo con información de especies/familias por árbol.
     \item Preprocesamiento: filtrado de ruido, normalización de alturas, clasificación de puntos en categorías (suelo, vegetación) y generación de modelos derivados necesarios para la segmentación.
     \item Segmentación de árboles individuales: aplicación de algoritmos de segmentación automática para delimitar cada árbol en la nube de puntos.
     \item Extracción de features: cálculo de variables estructurales por árbol (altura, volumen de copa, área de copa, forma, densidad de puntos) y descriptores geométricos.
     \item Clasificación de especies: entrenamiento de modelos de clasificación con los features extraídos y las etiquetas de campo. Predicción de familia y/o especie para cada árbol segmentado.
-    \item QA y validación: evaluación de métricas de segmentación y clasificación, validación cruzada entre sitios para medir generalización, y análisis de errores.
+    \item QA y validación: evaluación de métricas de segmentación y clasificación, validación espacial intra-sitio para medir generalización, y análisis de errores.
     \item Entregables: nubes de puntos clasificadas por árbol, bases de datos con información taxonómica y estructural, reportes de performance y pipeline documentado para reproducibilidad.
 \end{enumerate}
 
@@ -208,7 +208,7 @@ Las tecnologías y herramientas consideradas incluyen: paquetes Python para proc
 \rowcolor[HTML]{C0C0C0} 
 Rol           & Nombre y Apellido & Organización 	& Puesto 	\\ \hline
 Auspiciantes  & - \newline - & FIUBA (LSE) \newline INTA & - \newline - \\ \hline
-Cliente       & Equipo técnico INTA Yuto      &\empclientename	& Investigadores y técnicos de campo \\ \hline
+Cliente       & Equipo técnico de INTA Yuto y usuarios autorizados por INTA      &\empclientename	& Investigadores y técnicos de campo \\ \hline
 Impulsores    & \clientename \newline Ing. Flavio Speranza & \empclientename \newline \empclientename & Investigador y Extensionista \newline Profesional Superior de Gestión Externa \\ \hline
 Responsable   & \authorname       & FIUBA        	& Alumno 	\\ \hline
 Colaboradores & Alumnos UNJu      & Universidad Nacional de Jujuy & Estudiantes \\ \hline
@@ -223,7 +223,7 @@ Usuario final & Equipo técnico INTA Yuto & \empclientename & Investigadores y t
 \begin{itemize}
 	\item Auspiciantes: FIUBA, a través del Laboratorio de Sistemas Embebidos (LSE), e INTA facilitaron conjuntamente la propuesta de este proyecto. No existe aporte económico directo, pero proveen los recursos técnicos necesarios (acceso a datos, conocimiento experto).
 	
-	\item Cliente: el equipo técnico de INTA Yuto (Estación Experimental de Cultivos Tropicales, Jujuy) es el cliente y usuario final de la herramienta desarrollada. Utilizarán el pipeline para clasificar especies en sus inventarios forestales y monitoreo de bosques nativos.
+  \item Cliente: el equipo técnico de INTA Yuto (Estación Experimental de Cultivos Tropicales, Jujuy) y los usuarios autorizados por INTA constituyen el cliente y usuario final de la herramienta desarrollada. Estos actores utilizarán el pipeline para clasificar especies en inventarios forestales y actividades de monitoreo, conforme a las políticas y autorizaciones institucionales vigentes.
 	
 	\item Impulsores: tanto el Ing. Martín Galarza como el Ing. Flavio Speranza (ambos de INTA) impulsan el desarrollo de este proyecto. Han identificado la necesidad de automatizar la clasificación de especies mediante técnicas de inteligencia artificial ante el gran volumen de datos LiDAR adquiridos recientemente.
 	
@@ -331,7 +331,6 @@ El presente proyecto \emph{no incluye}:
 	\item Capacitación formal o talleres para el equipo técnico de INTA. El conocimiento se transferirá mediante la documentación técnica completa.
 	\item Aplicación del modelo a otros ecosistemas fuera de los bosques nativos del noroeste argentino o a bosques no nativos. El alcance se limita a los datos disponibles de la región NOA.
 	\item Notebooks de análisis exploratorio de datos (EDA) como entregable formal, aunque se desarrollarán como parte del proceso de trabajo y podrán compartirse como material complementario.
-	\item Validación \textit{cross-site} (entre distintos sitios) y análisis multitemporal; requieren datos que no forman parte del alcance confirmado.
 	\item Clasificación de arbustos/arbustales u otras formas de vida fuera de \textit{árboles de gran porte} definidos con INTA.
 \end{itemize}
 
@@ -350,7 +349,7 @@ Para el desarrollo del presente proyecto se supone que:
 	
 	\item Viabilidad de clasificación taxonómica (ajustado al alcance): es técnicamente viable lograr clasificación automatizada de especies al menos a nivel de familia taxonómica sobre las \emph{hasta seis categorías de árboles de gran porte} acordadas con INTA. La clasificación a nivel de especie también se considera factible, aunque dependerá de la cantidad de especímenes etiquetados disponibles por categoría dentro del conjunto de \~{}120 árboles y de los resultados experimentales. Los umbrales de calidad aceptables acordados son macro-F1 \(\ge\) 0,70 para familia y \(\ge\) 0,60 para especie.
 	
-	\item Alcance limitado a un sitio (confirmado con INTA – Nov 2025): el proyecto trabajará con datos de un solo sitio de 200--300 ha. Esto implica que la validación será espacial intra-sitio (hold-out por bloques, k-fold espacial) y no habrá validación cross-site entre diferentes bosques. La propuesta original consideraba múltiples sitios con alta variabilidad; el alcance ajustado reduce esta variabilidad y simplifica el problema.
+  \item Alcance limitado a un sitio (confirmado con INTA – Nov 2025): el proyecto trabajará con datos de un solo sitio de 200--300 ha. Esto implica que la validación será espacial intra-sitio (hold-out por bloques, k-fold espacial) y no habrá validación entre diferentes bosques. La propuesta original consideraba múltiples sitios con alta variabilidad; el alcance ajustado reduce esta variabilidad y simplifica el problema.
 	
 	\item Propiedad y uso legal de los datos: INTA es el propietario exclusivo de los datos LiDAR y de campo. No existen restricciones legales, acuerdos de confidencialidad ni permisos especiales requeridos para el uso de estos datos en el contexto del trabajo final del posgrado. Los resultados del proyecto podrán ser publicados y compartidos de forma abierta bajo su previo permiso.
 \end{itemize}
@@ -396,7 +395,7 @@ Este Product Backlog se organiza en cuatro \emph{\'{e}picas} alineadas al flujo 
 
 Notas:
 \begin{itemize}
-  \item Alcance ajustado: el proyecto trabaja con un sitio único de 200--300 ha, por lo que la validación será espacial intra-sitio (\textit{hold-out} por bloques, \textit{k-fold} espacial), no \textit{cross-site} entre diferentes bosques.
+  \item Alcance ajustado: el proyecto trabaja con un sitio único de 200--300 ha, por lo que la validación será espacial intra-sitio (\textit{hold-out} por bloques, \textit{k-fold} espacial), no entre diferentes bosques.
   \item La carga segura de datos y aspectos de bitácora/ética se abordan en Secciones~\ref{sec:gobernanza} y \ref{sec:riesgos}.
   \item Reproducibilidad: el pipeline completo y sus módulos deberán ejecutarse por script y dejar logs/configuraciones reproducibles; esto se exigirá como criterio de aceptación en las HU de módulo (Sección~\ref{sec:criteriosAceptacion}).
   \item Exportación de resultados (HU7/HU8): se incluirá como criterios de aceptación la generación de salidas en formatos acordados, con candidatos: CSV/Parquet (tabular por árbol), GeoPackage/GeoJSON (geoespacial) y/o LAS con etiquetas por punto. La selección final podrá ajustarse para maximizar utilidad y calidad de uso.
@@ -704,7 +703,7 @@ Riesgos identificados:
   \item Riesgo de \textit{overfitting} en clases mayoritarias y \textit{underfitting} en minoritarias.
   \item Limitaciones de recursos GPU (tiempo/memoria).
   \item Incertidumbre sobre la generalización a sitios no vistos (a evaluar en fase siguiente).
-  \item \textit{Mitigación:} validación iterativa de segmentación en subconjuntos, análisis de correlación de \textit{features}, regularización, \textit{early stopping}, y \emph{validación espacial intra-sitio} obligatoria. Si en el futuro hubiera múltiples sitios, se complementará con validación \textit{cross-site}.
+  \item \textit{Mitigación:} validación iterativa de segmentación en subconjuntos, análisis de correlación de \textit{features}, regularización, \textit{early stopping}, y \emph{validación espacial intra-sitio} obligatoria.
 \end{itemize}
 
 \subsection{Evaluación del modelo}
