@@ -1,0 +1,66 @@
+Sprint,Tarea,Tipo,Horas,Dependencia
+Sprint 0,Redacción del plan de proyecto (charter),Planificación,45,
+Sprint 0,Conversaciones iniciales con INTA y director,Reunión,5,
+Sprint 1,Análisis exploratorio de datos LiDAR (EDA),Técnica,20,Sprint 0
+Sprint 1,Familiarización con herramientas (PDAL laspy lidR),Técnica,10,Sprint 0
+Sprint 2,Configurar estructura de carpetas y config (HU1),Técnica,5,Sprint 1
+Sprint 2,Script de ingesta y validación LiDAR (HU1),Técnica,12,Sprint 2: Configurar estructura
+Sprint 2,Controles de consistencia etiquetas-LiDAR (HU1),Técnica,8,Sprint 2: Script de ingesta
+Sprint 2,Reuniones con director,Reunión,2,
+Sprint 2,Redacción: metodología (ingesta de datos),Redacción,6,Sprint 2: Controles de consistencia
+Sprint 3,Generar DTM/DSM y normalizar alturas (HU2),Técnica,12,Sprint 2
+Sprint 3,Control de offset y reporte (HU2),Técnica,8,Sprint 3: Generar DTM/DSM
+Sprint 3,Clasificación suelo/vegetación (HU2),Técnica,10,Sprint 3: Control de offset
+Sprint 3,Reuniones con director,Reunión,2,
+Sprint 3,Redacción: metodología (preprocesamiento),Redacción,6,Sprint 3: Clasificación suelo
+Sprint 4,Implementar segmentación de árboles (HU3),Técnica,14,Sprint 3
+Sprint 4,Ajuste de parámetros y consolidación de IDs (HU3),Técnica,10,Sprint 4: Implementar segmentación
+Sprint 4,Generar salidas por árbol (HU3),Técnica,10,Sprint 4: Ajuste de parámetros
+Sprint 4,Reuniones con director,Reunión,2,
+Sprint 4,Redacción: metodología (segmentación),Redacción,8,Sprint 4: Generar salidas
+Sprint 5,Generar tabla por sitio: conteo densidad (HU4),Técnica,6,Sprint 4
+Sprint 5,Estimar cobertura y exportar capa geoespacial (HU4),Técnica,8,Sprint 5: Generar tabla
+Sprint 5,Chequeos de consistencia HU3 vs HU4 (HU4),Técnica,5,Sprint 5: Estimar cobertura
+Sprint 5,Reuniones con INTA: validación de segmentación,Reunión,3,Sprint 5: Chequeos de consistencia
+Sprint 5,Redacción: resultados preliminares (segmentación),Redacción,10,Sprint 5: Reuniones con INTA
+Sprint 6,Calcular features estructurales por árbol (HU5),Técnica,13,Sprint 5
+Sprint 6,Publicar diccionario de variables (HU5),Técnica,5,Sprint 6: Calcular features
+Sprint 6,Control de faltantes y exportes (HU5),Técnica,5,Sprint 6: Publicar diccionario
+Sprint 6,Reuniones con director,Reunión,2,
+Sprint 6,Redacción: metodología (features),Redacción,6,Sprint 6: Control de faltantes
+Sprint 7,Preparar datos RGB co-registrados (HU6),Técnica,10,Sprint 6
+Sprint 7,Evaluar aporte de RGB e integrar si aporta (HU6),Técnica,8,Sprint 7: Preparar datos RGB
+Sprint 7,Documentar decisión RGB (HU6),Técnica,4,Sprint 7: Evaluar aporte RGB
+Sprint 7,Reuniones con director,Reunión,2,
+Sprint 7,Redacción: metodología (integración RGB),Redacción,4,Sprint 7: Documentar decisión
+Sprint 8,Definir splitting espacial y preparar datasets (HU7),Técnica,8,Sprint 6
+Sprint 8,Entrenar modelos baseline (familia) (HU7),Técnica,14,Sprint 8: Definir splitting
+Sprint 8,Exportar y versionar artefactos (HU7),Técnica,8,Sprint 8: Entrenar modelos
+Sprint 8,Reuniones con director,Reunión,2,
+Sprint 8,Redacción: metodología (clasificación),Redacción,8,Sprint 8: Exportar artefactos
+Sprint 9,Análisis de resultados y matrices de confusión (HU7),Técnica,10,Sprint 8
+Sprint 9,Ajuste de hiperparámetros y re-entrenamiento (HU7),Técnica,14,Sprint 9: Análisis de resultados
+Sprint 9,Reuniones con INTA: validación de clasificación,Reunión,3,Sprint 9: Ajuste de hiperparámetros
+Sprint 9,Redacción: resultados (clasificación familia),Redacción,12,Sprint 9: Reuniones con INTA
+Sprint 10,Seleccionar especies prioritarias y verificar n por clase (HU8),Técnica,6,Sprint 9
+Sprint 10,Entrenar modelos especie (hold-out espacial) (HU8),Técnica,10,Sprint 10: Seleccionar especies
+Sprint 10,Informe de factibilidad y limitaciones (HU8),Técnica,5,Sprint 10: Entrenar modelos especie
+Sprint 10,Reuniones con director,Reunión,2,
+Sprint 10,Redacción: resultados (clasificación especie),Redacción,8,Sprint 10: Informe de factibilidad
+Sprint 11,Generación de reportes finales de métricas,Técnica,10,Sprint 10
+Sprint 11,Análisis de errores y patrones espaciales,Técnica,12,Sprint 11: Generación de reportes
+Sprint 11,Feature importance y explicabilidad (SHAP),Técnica,10,Sprint 11: Análisis de errores
+Sprint 11,Reuniones con director,Reunión,2,
+Sprint 11,Redacción: evaluación y discusión,Redacción,15,Sprint 11: Feature importance
+Sprint 12,Documentación técnica del pipeline,Técnica,13,Sprint 11
+Sprint 12,Preparación de entregables para INTA,Técnica,11,Sprint 12: Documentación técnica
+Sprint 12,Generación de visualizaciones y figuras,Técnica,10,Sprint 12: Preparación de entregables
+Sprint 12,Reuniones con INTA: transferencia de resultados,Reunión,3,Sprint 12: Generación de visualizaciones
+Sprint 12,Redacción: conclusiones y recomendaciones,Redacción,12,Sprint 12: Reuniones con INTA
+Sprint 13,Revisión y corrección integral de la memoria,Redacción,20,Sprint 12
+Sprint 13,Ajustes de formato referencias y figuras,Redacción,12,Sprint 13: Revisión integral
+Sprint 13,Revisión con director,Reunión,4,Sprint 13: Ajustes de formato
+Sprint 13,Correcciones finales,Redacción,8,Sprint 13: Revisión con director
+Sprint 14,Diseño de presentación para defensa,Defensa,8,Sprint 13
+Sprint 14,Ensayo de defensa,Defensa,6,Sprint 14: Diseño de presentación
+Sprint 14,Ajustes finales según feedback,Defensa,6,Sprint 14: Ensayo de defensa

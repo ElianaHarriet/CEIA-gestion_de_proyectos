@@ -23,3 +23,4 @@ venv/
 # Logs
 *.log
 
+plan_proyecto/.latexmkrc

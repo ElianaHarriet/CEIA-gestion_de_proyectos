@@ -5,7 +5,7 @@
 
 
 % El títulos de la memoria, se usa en la carátula y se puede usar el cualquier lugar del documento con el comando \ttitle
-\titulo{Título del proyecto} 
+\titulo{Aplicaciones de IA a la segmentación y clasificación de datos LIDAR para determinar especies en bosque nativo} 
 
 % Nombre del posgrado, se usa en la carátula y se puede usar el cualquier lugar del documento con el comando \degreename
 %\posgrado{Carrera de Especialización en Sistemas Embebidos} 
@@ -16,22 +16,49 @@
 
 % Tu nombre, se puede usar el cualquier lugar del documento con el comando \authorname
 % IMPORTANTE: no omitir titulaciones ni tildación en los nombres, también se recomienda escribir los nombres completos (tal cual los tienen en su documento)
-\autor{Título y Nombre del autor}
+\autor{Ing. Eliana Harriet}
 
 % El nombre del director y co-director, se puede usar el cualquier lugar del documento con el comando \supname y \cosupname y \pertesupname y \pertecosupname
-\director{Título y Nombre del director}
-\pertenenciaDirector{pertenencia} 
+\director{Ing. Martín Galarza}
+\pertenenciaDirector{Instituto Nacional de Tecnología Agropecuaria} 
 \codirector{} % para que aparezca en la portada se debe descomentar la opción codirector en los parámetros de documentclass
 \pertenenciaCoDirector{FIUBA}
 
 % Nombre del cliente, quien va a aprobar los resultados del proyecto, se puede usar con el comando \clientename y \empclientename
-\cliente{Nombre del cliente}
-\empresaCliente{Empresa del cliente}
+\cliente{Ing. Martín Galarza}
+\empresaCliente{Instituto Nacional de Tecnología Agropecuaria}
  
-\fechaINICIO{30 de abril de 2023}		%Fecha de inicio de la cursada de GdP \fechaInicioName
-\fechaFINALPlan{18 de junio de 2023} 	%Fecha de final de cursada de GdP
-\fechaFINALTrabajo{15 de mayo de 2024}	%Fecha de defensa pública del trabajo final
+\fechaINICIO{21 de octubre de 2025}		%Fecha de inicio de la cursada de GdP \fechaInicioName
+\fechaFINALPlan{9 de diciembre de 2025} 	%Fecha de final de cursada de GdP
+\fechaFINALTrabajo{x de diciembre de 2026}	%Fecha de defensa pública del trabajo final
 
+% Configurar numeración de secciones en el índice
+\setcounter{secnumdepth}{3}  % Numerar hasta subsubsection
+\setcounter{tocdepth}{3}     % Mostrar en TOC hasta subsubsection
+
+% Evitar títulos huérfanos al final de página
+\usepackage{needspace}
+
+% Reconfigurar titlesec para MOSTRAR números de sección
+% (sobrescribe la configuración de charter.cls que los oculta)
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titlespacing*{\section}{0pt}{3.5ex plus 1ex minus .2ex}{2.3ex plus .2ex}
+\titlespacing*{\subsection}{0pt}{3.25ex plus 1ex minus .2ex}{1.5ex plus .2ex}
+
+% Reconfigurar el índice para MOSTRAR números de sección
+\usepackage{titletoc}
+\titlecontents{section}
+              [0em]
+              {\addvspace{1pc}\bfseries}
+              {\thecontentslabel\enspace}  % <-- Esto muestra el número
+              {}
+              {\mdseries\titlerule*[.75pc]{.}\bfseries\contentspage}
+
+% Aumentar penalty para evitar viudas y huérfanas
+\widowpenalty=10000
+\clubpenalty=10000
 
 \begin{document}
 
@@ -59,8 +86,10 @@
 \rowcolor[HTML]{C0C0C0} 
 Revisión & \multicolumn{1}{c|}{\cellcolor[HTML]{C0C0C0}Detalles de los cambios realizados} & Fecha      \\ \hline
 0      & Creación del documento                                 &\fechaInicioName \\ \hline
-%1      & Se completa hasta el punto 5 inclusive                & {día} de {mes} de 202X \\ \hline
-%2      & Se completa hasta el punto 9 inclusive
+1      & Se completa hasta el punto 5 inclusive                & {4} de {noviembre} de 2025 \\ \hline
+2      & Se completa hasta el punto 9 inclusive                & {11} de {noviembre} de 2025 \\ \hline
+3      & Se completa hasta el punto 12 inclusive               & {18} de {noviembre} de 2025 \\ \hline
+4      & Se completa el plan	 & {25} de {noviembre} de 2025 \\ \hline
 %		  Se puede agregar algo más \newline
 %		  En distintas líneas \newline
 %		  Así                                                    & {día} de {mes} de 202X \\ \hline
@@ -85,7 +114,7 @@ Buenos Aires, \fechaInicioName
 
 \vspace{2cm}
 
-Por medio de la presente se acuerda con el \authorname\hspace{1px} que su Trabajo Final de la \degreename\hspace{1px} se titulará ``\ttitle'' y consistirá en \textcolor{red}{la implementación de un prototipo de un sistema de control de temperatura de una caldera industrial}. El trabajo tendrá un presupuesto preliminar estimado de \textcolor{red}{600} horas y un costo estimado de \textcolor{red}{\$ XXX}, con fecha de inicio el \fechaInicioName\hspace{1px} y fecha de presentación pública el \fechaFinalName.
+Por medio de la presente se acuerda con el \authorname\hspace{1px} que su Trabajo Final de la \degreename\hspace{1px} se titulará ``\ttitle'' y consistirá en desarrollar un modelo basado en inteligencia artificial (IA) para automatizar la segmentación de árboles individuales en la nube de puntos LIDAR y predecir sus respectivas especies. El trabajo tendrá un presupuesto preliminar estimado de \textcolor{red}{600} horas y un costo estimado de \textcolor{red}{\$ XXX}, con fecha de inicio el \fechaInicioName\hspace{1px} y fecha de presentación pública el \textcolor{red}{\fechaFinalName}.
 
 Se adjunta a esta acta la planificación inicial.
 
@@ -100,469 +129,1112 @@ Se adjunta a esta acta la planificación inicial.
 \end{tabular}
 \end{table}
 
+\pagebreak
 
 
-
-\section{1. Descripción técnica-conceptual del proyecto a realizar}
+\section{Descripción técnica-conceptual del proyecto a realizar}
 \label{sec:descripcion}
 
-\begin{consigna}{red} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
-El objetivo es que el lector, en una o dos páginas, exponga de qué se trata el proyecto y cuáles son sus desafíos, cuál es la motivación para realizarlo y su importancia.
+Este trabajo se desarrolla en el marco de la Carrera de Especialización en Inteligencia Artificial de la Facultad de Ingeniería de la Universidad de Buenos Aires (FIUBA), como proyecto de trabajo final. 
 
-Se debe introducir el contexto del proyecto, el estado del arte en la temática, describir la propuesta de valor, cuál es el problema que atiende y cuál es la solución que se propone. Se debe dar una descripción funcional de la solución que incluya un diagrama en bloques.
+Se trata de un proyecto académico con aplicación directa en un entorno operativo real. Surge de la vinculación entre el Laboratorio de Sistemas Embebidos (LSE) de FIUBA y el Instituto Nacional de Tecnología Agropecuaria (INTA), específicamente con la Estación Experimental de Cultivos Tropicales (INTA Yuto, Jujuy). Esta colaboración fue establecida mediante el programa de vinculación tecnológica del LSE, que promueve el desarrollo de soluciones de inteligencia artificial aplicadas a problemáticas concretas de organismos públicos y empresas. Los resultados del proyecto serán transferidos a INTA Yuto para su implementación y uso en actividades de investigación y monitoreo forestal.
 
-Puede ser útil incluir en esta sección la respuesta a alguna de estas preguntas:
+\subsection*{Contexto y motivación}
+
+La conservación y el manejo sostenible de los bosques nativos se han consolidado como estrategias fundamentales en la lucha contra el cambio climático y en la provisión de servicios ecosistémicos esenciales. Para que las inversiones en el mercado de carbono y las políticas de conservación sean efectivas, es crucial contar con estimaciones precisas y accesibles de la composición, estructura y dinámica de los ecosistemas forestales.
+
+En este contexto, la fotogrametría aérea con drones y la tecnología LiDAR (\textit{Light Detection and Ranging}) han emergido como herramientas innovadoras para la caracterización detallada de los bosques. Estas técnicas permiten la obtención de modelos tridimensionales con alta resolución espacial, lo que facilita la estimación de variables a nivel de árbol individual. Su aplicación en inventarios forestales ha ampliado significativamente las capacidades de monitoreo de la estructura, composición y dinámica de los bosques, especialmente en lo que respecta a la biomasa y el ciclo del carbono.
+
+Desde 2021, el equipo técnico de INTA Yuto (Estación Experimental de Cultivos Tropicales, Jujuy) desarrolla estudios de monitoreo de bosques nativos en las provincias de Salta y Jujuy con imágenes RGB capturadas mediante drones y, más recientemente, sensores LiDAR. Los modelos generados a partir de estas técnicas representan la información mediante nubes de puntos (archivos \texttt{.las}), cuyo tamaño puede alcanzar o superar el orden de los gigabytes, debido a la alta densidad de datos. Se dispone de datos de alta precisión y consistencia obtenidos en más de 300 hectáreas de bosque nativo, junto con relevamientos de campo en una parte de esta superficie.
+
+\subsection*{Problema y oportunidad}
+
+A través de la aplicación de diversos algoritmos de los paquetes LiDAR y CloudStation de Yellowscan, se ha logrado clasificar suelo, tipos de coberturas, generar modelos de elevación y segmentar árboles individuales de forma automatizada. Estos algoritmos permiten extraer variables relacionadas con el tamaño y la estructura de los árboles, como altura, volumen y cobertura de copa. Sin embargo, persisten limitaciones importantes en la automatización de una clasificación precisa de especies arbóreas a nivel de árbol individual.
+
+Actualmente, la obtención de información detallada sobre la composición de especies en bosques nativos es un proceso altamente manual, laborioso y costoso, lo que limita la frecuencia y la escala espacial de los inventarios. La necesidad de contar con datos precisos de forma habitual y a gran escala es fundamental para hacer previsiones de avance, detectar cambios en la estructura y composición del bosque, generar información confiable para la toma de decisiones en gestión forestal y contribuir al monitoreo de carbono y biodiversidad.
+
+Ante el gran volumen de datos LiDAR disponibles, existe una oportunidad significativa de aplicar técnicas avanzadas de inteligencia artificial para extraer valor de esta información y automatizar la segmentación y clasificación de especies a nivel de árbol individual de manera escalable y reproducible.
+
+\subsection*{Propuesta de solución y valor diferencial}
+
+El presente proyecto propone desarrollar un pipeline integral basado en inteligencia artificial para automatizar la segmentación de árboles individuales en nubes de puntos LiDAR y predecir categorías de especies (al menos a nivel de familia, con la aspiración de alcanzar clasificación a nivel de especie) para cada árbol segmentado.
+
+La propuesta se centra en construir un flujo de trabajo modular, reproducible y escalable, que integre datos LiDAR, fotogrametría RGB y etiquetas de campo, y que permita generar:
 
 \begin{itemize}
-	\item ¿Cuál es el contexto del proyecto, es un emprendimiento personal, un proyecto para una empresa, es parte del programa de vinculación con empresas del posgrado?
-	\item ¿Existen o aplican condiciones especiales al proyecto, financiamiento de algún programa público o privado, acuerdos de confidencialidad, acuerdos sobre la propiedad intelectual de los entregables u otros?
-	\item ¿Cómo se compara la solución propuesta con el estado del arte en el campo de aplicación? ¿En qué aspectos destaca?
-	\item ¿Ayuda a la explicación si se incluye un lienzo Canvas del Modelo de Negocio?
-	\item ¿En qué estado del ciclo de vida está la solución que se propone?
-	\item ¿Cuáles son las características del cliente (el adoptante de los entregables del proyecto) qué valora, qué necesita?
-	\item ¿Por dónde pasa la innovación?
+    \item Nubes de puntos segmentadas por árbol individual con alta precisión.
+    \item Clasificación de árboles por familia y/o especie.
+    \item Bases de datos de árboles individuales con variables estructurales (altura, volumen, cobertura de copa) y categoría taxonómica.
+    \item Información derivada para análisis de biomasa, monitoreo temporal y gestión forestal.
 \end{itemize}
 
-La descripción técnica-conceptual \textbf{debe incluir al menos un diagrama en bloques del sistema} y descripción funcional de la solución propuesta.
+El enfoque metodológico será iterativo y adaptativo, alineado con el avance del posgrado en inteligencia artificial. Se explorarán técnicas de aprendizaje supervisado y no supervisado, algoritmos de machine learning tradicionales y redes neuronales profundas especializadas en el procesamiento de nubes de puntos. La selección de técnicas se ajustará en función de los resultados experimentales y la disponibilidad de recursos computacionales.
 
-Las figuras se deben mencionar en el texto ANTES de que aparezcan con una frase como la siguiente: ``En la figura \ref{fig:diagBloques} se presenta el diagrama en bloques del sistema. Se observa que...''.  La regla es que las figuras nunca pueden ir antes de ser mencionadas en el texto, porque sino el lector no entiende por qué de pronto aparece una figura.
+El valor diferencial de esta solución radica en su aplicación integral a bosques nativos del noroeste argentino, en la colaboración directa con INTA como beneficiario y usuario final, y en la construcción de un pipeline abierto y documentado que pueda servir de base para futuros desarrollos en la región. A diferencia de las soluciones parciales actuales, que se enfocan en la segmentación o en la extracción de variables estructurales, este proyecto busca cerrar el ciclo completo hasta la clasificación taxonómica automatizada.
+
+\subsection*{Descripción funcional y arquitectura del sistema}
+
+En la figura \ref{fig:diagBloques} se presenta el diagrama en bloques del sistema propuesto. Se observa un pipeline modular que inicia con la adquisición de datos LiDAR/RGB y etiquetas de campo, continúa con etapas de preprocesamiento, segmentación, extracción de features y clasificación, y finaliza con validación y generación de entregables. El flujo principal (líneas sólidas) representa el camino crítico del sistema, mientras que las líneas punteadas indican usos opcionales o ramificaciones derivadas de los features extraídos, tales como análisis de biomasa o monitoreo temporal.
 
 \begin{figure}[htpb]
 \centering 
-\includegraphics[width=.65\textwidth]{./Figuras/diagBloques.png}
-\caption{Diagrama en bloques del sistema.}
+\includegraphics[width=0.6\textwidth]{./Figuras/diagBloques.png}
+\caption{Diagrama en bloques del sistema propuesto.}
 \label{fig:diagBloques}
 \end{figure}
 
-\vspace{25px}
+El pipeline se estructura en las siguientes etapas:
 
-El tamaño del texto en TODAS las figuras debe ser adecuado \textbf{para que NO pase lo que ocurre en la figura \ref{fig:diagBloques}}, donde el lector debe esforzarse para poder leer el texto. 
+\begin{enumerate}
+    \item Adquisición de datos: nubes de puntos LiDAR (formato \texttt{.las}) de aproximadamente 300 hectáreas, imágenes RGB de drones y etiquetas de campo con información de especies/familias por árbol.
+    \item Preprocesamiento: filtrado de ruido, normalización de alturas, clasificación de puntos en categorías (suelo, vegetación) y generación de modelos derivados necesarios para la segmentación.
+    \item Segmentación de árboles individuales: aplicación de algoritmos de segmentación automática para delimitar cada árbol en la nube de puntos.
+    \item Extracción de features: cálculo de variables estructurales por árbol (altura, volumen de copa, área de copa, forma, densidad de puntos) y descriptores geométricos.
+    \item Clasificación de especies: entrenamiento de modelos de clasificación con los features extraídos y las etiquetas de campo. Predicción de familia y/o especie para cada árbol segmentado.
+    \item QA y validación: evaluación de métricas de segmentación y clasificación, validación espacial intra-sitio para medir generalización, y análisis de errores.
+    \item Entregables: nubes de puntos clasificadas por árbol, bases de datos con información taxonómica y estructural, reportes de performance y pipeline documentado para reproducibilidad.
+\end{enumerate}
 
-Los colores usados en el diagrama deben ser adecuados, tal que ayuden a comprender mejor el diagrama. Se recomienda evitar colores primarios (como rojo, verde o cyan) y usar la gama de colores pastel.
+Las tecnologías y herramientas consideradas incluyen: paquetes Python para procesamiento de LiDAR (PDAL, laspy), frameworks de deep learning (PyTorch, TensorFlow), y recursos de cómputo GPU facilitados por el Laboratorio de Sistemas Embebidos (LSE) de FIUBA mediante interacción con otros organismos, u otras plataformas disponibles para estudiantes.
 
-\end{consigna} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
-
-\section{2. Identificación y análisis de los interesados}
+\section{Identificación y análisis de los interesados}
 \label{sec:interesados}
-
-\begin{consigna}{red} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
-\textbf{Nota importante:} borrar esto y todas las consignas en color rojo antes de entregar este documento). Esto se hace eliminando el par de comandos que forman el bloque consigna, \verb!\begin{consigna}{red}! y \verb!\end{consigna}{red}! del código. 
- 
-Es inusual que una misma persona esté en más de un rol, incluso en proyectos chicos. Si se considera que una persona cumple dos o más roles, entonces \textbf{solo dejarla en el rol más importante}. 
-
-Por ejemplo, si una persona es Cliente pero también colabora u orienta, dejarla solo como Cliente. Si una persona es el Responsable, \textbf{no debe ser colocado también como miembro del equipo}.
-
 
 \begin{table}[ht]
 %\caption{Identificación de los interesados}
 %\label{tab:interesados}
-\begin{tabularx}{\linewidth}{@{}|l|X|X|l|@{}}
+\begin{tabularx}{\linewidth}{@{}|l|X|p{4.5cm}|X|@{}}
 \hline
 \rowcolor[HTML]{C0C0C0} 
 Rol           & Nombre y Apellido & Organización 	& Puesto 	\\ \hline
-Auspiciante   &                   &              	&        	\\ \hline
-Cliente       & \clientename      &\empclientename	&        	\\ \hline
-Impulsor      &                   &              	&        	\\ \hline
+Auspiciantes  & - \newline - & FIUBA (LSE) \newline INTA & - \newline - \\ \hline
+Cliente       & Equipo técnico de INTA Yuto y usuarios autorizados por INTA      &\empclientename	& Investigadores y técnicos de campo \\ \hline
+Impulsores    & \clientename \newline Ing. Flavio Speranza & \empclientename \newline \empclientename & Investigador y Extensionista \newline Profesional Superior de Gestión Externa \\ \hline
 Responsable   & \authorname       & FIUBA        	& Alumno 	\\ \hline
-Colaboradores &                   &              	&        	\\ \hline
+Colaboradores & Alumnos UNJu      & Universidad Nacional de Jujuy & Estudiantes \\ \hline
 Orientador    & \supname	      & \pertesupname 	& Director del Trabajo Final \\ \hline
-Equipo        & miembro1 \newline 
-				miembro2          &              	&        	\\ \hline
-Opositores    &                   &              	&        	\\ \hline
-Usuario final &                   &              	&        	\\ \hline
+Usuario final & Equipo técnico INTA Yuto & \empclientename & Investigadores y técnicos de campo \\ \hline
 \end{tabularx}
 \end{table}
 
-El Director suele ser uno de los orientadores.
+\needspace{3\baselineskip}
+\emph{Características principales de los interesados:}
 
-No dejar celdas vacías; si no hay nada que poner en una celda colocar un signo ``-''.
-
-No dejar filas vacías; si no hay nada que poner en una fila entonces eliminarla.
-
-Es deseable listar a continuación las principales características de cada interesado.
- 
-Por ejemplo:
 \begin{itemize}
-	\item Orientador: la Dra. Ing. María Gómez es experta en la temática y va a ayudar con la definición de los requerimientos y el desarrollo del firmware del embebido.
-	\item Auspiciante: es riguroso y exigente con la rendición de gastos. Tener mucho cuidado con esto.
-	\item Equipo: Juan Perez, suele pedir licencia porque tiene un familiar con una enfermedad. Planificar considerando esto.
+	\item Auspiciantes: FIUBA, a través del Laboratorio de Sistemas Embebidos (LSE), e INTA facilitaron conjuntamente la propuesta de este proyecto. No existe aporte económico directo, pero proveen los recursos técnicos necesarios (acceso a datos, conocimiento experto).
+	
+  \item Cliente: el equipo técnico de INTA Yuto (Estación Experimental de Cultivos Tropicales, Jujuy) y los usuarios autorizados por INTA constituyen el cliente y usuario final de la herramienta desarrollada. Estos actores utilizarán el pipeline para clasificar especies en inventarios forestales y actividades de monitoreo, conforme a las políticas y autorizaciones institucionales vigentes.
+	
+	\item Impulsores: tanto el Ing. Martín Galarza como el Ing. Flavio Speranza (ambos de INTA) impulsan el desarrollo de este proyecto. Han identificado la necesidad de automatizar la clasificación de especies mediante técnicas de inteligencia artificial ante el gran volumen de datos LiDAR adquiridos recientemente.
+	
+	\item Responsable: la Ing. Eliana Harriet es la alumna responsable del desarrollo completo del proyecto como trabajo final de la Especialización en Inteligencia Artificial de FIUBA. Es quien ejecutará todas las tareas técnicas y de documentación.
+	
+	\item Colaboradores: alumnos de la Universidad Nacional de Jujuy (UNJu) trabajan en paralelo en los datasets y temas relacionados al monitoreo forestal. Si hay avances relevantes en el procesamiento de datos o información complementaria por parte de INTA o UNJu, serán recibidos y considerados para el proyecto.
+	
+	\item Orientador: el Ing. Martín Galarza es investigador y extensionista del INTA. Desarrolla labores de investigación aplicada y extensión rural referidas al uso sustentable del recurso forestal en el marco de acción de desarrollo territorial de la Agencia de Extensión Rural del INTA. Es el principal contacto técnico del proyecto, tiene amplio conocimiento del dominio forestal y de los datos LiDAR disponibles. Se muestra disponible para reuniones regulares y consultas técnicas.
+	
+	\item Usuario final: el equipo técnico de INTA Yuto será el usuario final de la herramienta desarrollada. Utilizarán el pipeline para clasificar especies en sus inventarios forestales y monitoreo de bosques nativos.
 \end{itemize}
 
-\end{consigna} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
 
-
-\section{3. Propósito del proyecto}
+\section{Propósito del proyecto}
 \label{sec:proposito}
 
-\begin{consigna}{red} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
+Dotar a INTA de una herramienta automatizada basada en inteligencia artificial que permita clasificar especies arbóreas e identificar la cantidad de individuos de cada especie en bosques nativos de gran extensión, a partir de nubes de puntos LiDAR y datos de campo.
 
-¿Por qué se hace el proyecto? ¿Qué se quiere lograr? 
+El proyecto surge de la reciente incorporación de tecnología LiDAR en INTA Yuto, lo que crea la oportunidad de aplicar técnicas de inteligencia artificial que antes no eran viables.
 
-Se recomienda que sea solo un párrafo que continúe con la idea de la frase ``el propósito de este proyecto es...'' (omitir la frase, ya que está en el título de la sección).
-\end{consigna}
+Con este desarrollo, INTA podrá monitorear más bosques en menos tiempo, tomar decisiones de gestión forestal mejor fundamentadas, establecer una base sólida de información para el monitoreo continuo (cada seis meses o anual) y abrir nuevas líneas de investigación en la caracterización automatizada de bosques nativos del noroeste argentino.
 
-\section{4. Alcance del proyecto}
+\section{Alcance del proyecto}
 \label{sec:alcance}
 
-\begin{consigna}{red}
-¿Qué se incluye y que no se incluye en este proyecto?
+\begin{center}
+\colorbox{cyan!10}{\parbox{0.95\textwidth}{%
+\emph{Alcance ajustado (INTA – Nov 2025):} el proyecto se concentra en un caso de estudio específico, un sitio forestal de 200--300 ha, con 120 árboles georreferenciados, enfocándose en hasta seis categorías de árboles de gran porte. Este ajuste, frente a la propuesta original de múltiples sitios y \(>\)1000 ha, reduce la variabilidad y permite un desarrollo más profundo del pipeline. Datos de una única campaña LiDAR, sin análisis multitemporal.
+}}
+\end{center}
 
-Se refiere al trabajo que se va a hacer para entregar el producto o resultado especificado. 
+\vspace{0.5em}
 
-Explicitar todo lo quede comprendido dentro del alcance del proyecto. Por ejemplo:
+El presente proyecto incluye:
 
-El proyecto incluye:
 \begin{itemize}
-	\item Ítem 1.
-	\item Ítem 2.
-		\begin{itemize}
-		\item Subítem 1.
-		\item Subítem 2.
-		\item ...
-		\end{itemize}
-	\item ...
+	\item Desarrollo del pipeline completo de procesamiento: diseño e implementación de un flujo de trabajo integral y modular para el procesamiento de nubes de puntos LiDAR, desde la carga de datos hasta la generación de predicciones de especies. Este pipeline es una contribución original del proyecto y podrá ser extendido por INTA según sus necesidades futuras.
 	
+  \needspace{3\baselineskip}
+	\item Preprocesamiento de datos LiDAR: desarrollo de rutinas propias de preprocesamiento adaptadas a las características específicas de los datos. Esto incluye:
+	\begin{itemize}
+		\item Filtrado de ruido y puntos atípicos.
+		\item Clasificación de puntos en categorías (suelo, vegetación).
+		\item Generación de modelos derivados necesarios para etapas posteriores.
+	\end{itemize}
+	Aunque INTA ha realizado trabajo previo sobre los datasets, el preprocesamiento se desarrollará con base en la necesidad para garantizar compatibilidad con el pipeline propuesto.
+	
+	\item Algoritmos de segmentación de árboles individuales: implementación de algoritmos propios para segmentar cada árbol individual en la nube de puntos LiDAR, independientes de las herramientas actuales de INTA (CloudStation/Yellowscan).
+	
+	\item Extracción de features estructurales: cálculo automatizado de variables por árbol segmentado. Se calculan altura, volumen de copa, área de copa, forma, densidad de puntos y descriptores geométricos relevantes para la clasificación.
+	
+	\item Integración de datos RGB: procesamiento e integración de imágenes RGB como features complementarios en la medida en que resulten necesarios para mejorar la clasificación. El enfoque principal se basa en datos LiDAR, con RGB como apoyo opcional según los resultados experimentales.
+	
+	\item Desarrollo y evaluación de modelos de clasificación: experimentación con múltiples técnicas de machine learning y deep learning para clasificación de especies. Se explorarán diferentes arquitecturas y enfoques (supervisados y no supervisados), con selección de los que ofrezcan mejores resultados según métricas de performance definidas.
+	
+  \needspace{3\baselineskip}
+	\item Clasificación taxonómica a nivel familia y especie (acotada al alcance): 
+	\begin{itemize}
+		\item Clasificación a nivel de familia taxonómica (objetivo principal y prioritario) sobre \emph{árboles de gran porte} incluidos en las \emph{$\le$ 6 categorías} definidas con INTA.
+		\item Clasificación a nivel de especie (objetivo aspiracional), \emph{sujeta a disponibilidad de etiquetas suficientes} dentro de las categorías seleccionadas y a resultados experimentales.
+	\end{itemize}
+	
+  \needspace{3\baselineskip}
+	\item Validación y análisis de performance (alineada al alcance): 
+	\begin{itemize}
+		\item Evaluación exhaustiva con métricas estándar (accuracy, precision, recall, F1-score).
+		\item Validación espacial intra-sitio (\textit{e.g.}, \textit{hold-out} por bloques, \textit{k-fold} espacial) para medir generalización dentro del sitio disponible.
+		\item Análisis detallado de errores, con identificación de las especies que se confunden más frecuentemente y las causas de fallos en las predicciones.
+	\end{itemize}
+	
+  \needspace{3\baselineskip}
+	\item Documentación técnica completa: 
+	\begin{itemize}
+		\item Código fuente documentado y comentado.
+		\item Documentación del pipeline con información necesaria para que INTA pueda comprender, usar, mantener y desplegar la solución.
+		\item Especificaciones técnicas de requerimientos de hardware/software.
+	\end{itemize}
+	
+  \needspace{3\baselineskip}
+	\item Entregables de resultados: 
+	\begin{itemize}
+		\item Nubes de puntos segmentadas por árbol individual.
+		\item Base de datos con predicciones de familia/especie por árbol.
+		\item Variables estructurales extraídas por árbol (altura, volumen, etc.).
+		\item Reportes de métricas de performance.
+		\item Visualizaciones y reportes de resultados (en la medida que los modelos y tiempo lo permitan).
+	\end{itemize}
+	
+	\item Memoria del trabajo final: redacción completa del documento académico con marco teórico, metodología, resultados, discusión y conclusiones.
 \end{itemize}
 
-Explicitar además todo lo que no quede incluido (``El presente proyecto no incluye...'')
+\emph{Funcionalidades opcionales} (se implementarán según disponibilidad de tiempo y viabilidad técnica; varias requieren datos adicionales no contemplados en este alcance):
+\begin{itemize}
+	\item Análisis de series temporales para detección de cambios (\textit{requeriría datos multitemporales no disponibles en este alcance}).
+	\item Estimación cuantitativa de biomasa y stock de carbono a partir de las variables estructurales extraídas.
+	\item Módulos adicionales de monitoreo temporal que permitan evaluar dinámica forestal.
+\end{itemize}
 
-\end{consigna} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
+El presente proyecto \emph{no incluye}:
+\begin{itemize}
+	\item Adquisición de nuevos datos LiDAR con drones. La captura de datos es responsabilidad de INTA y se utilizarán los datasets existentes.
+	\item Recolección de nuevas etiquetas de campo por parte del proyecto. La generación y validación de etiquetas sobre imágenes será coordinada por INTA/UNJu en paralelo y \emph{fuera del alcance} de este trabajo.
+	\item Desarrollo de interfaz gráfica de usuario (GUI) o aplicación web/móvil para visualización interactiva de resultados.
+	\item Despliegue del sistema en infraestructura de producción de INTA. Se proveerá toda la documentación necesaria para el despliegue, pero la implementación en sus sistemas es externa al alcance.
+	\item Capacitación formal o talleres para el equipo técnico de INTA. El conocimiento se transferirá mediante la documentación técnica completa.
+	\item Aplicación del modelo a otros ecosistemas fuera de los bosques nativos del noroeste argentino o a bosques no nativos. El alcance se limita a los datos disponibles de la región NOA.
+	\item Notebooks de análisis exploratorio de datos (EDA) como entregable formal, aunque se desarrollarán como parte del proceso de trabajo y podrán compartirse como material complementario.
+	\item Clasificación de arbustos/arbustales u otras formas de vida fuera de \textit{árboles de gran porte} definidos con INTA.
+\end{itemize}
 
 
-\section{5. Supuestos del proyecto}
+\section{Supuestos del proyecto}
 \label{sec:supuestos}
 
-\begin{consigna}{red} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
-``Para el desarrollo del presente proyecto se supone que: ...''
+Para el desarrollo del presente proyecto se supone que:
 
 \begin{itemize}
-	\item Supuesto 1.
-	\item Supuesto 2.
-	\item ...
+	\item Disponibilidad de datos LiDAR (confirmado con INTA – Nov 2025): INTA garantizará acceso continuo a los datos LiDAR del sitio de trabajo (200--300 ha) durante todo el proyecto. Los datos están disponibles en formatos LAS 1.2/1.4 o LAZ, con atributos de intensidad, RGB y retornos múltiples. INTA puede colgar los datos en la nube para facilitar el acceso. Se reconoce que INTA trabaja en paralelo en el procesamiento y mejora de la calidad de estos datos, por lo que pueden aplicarse modificaciones o mejoras en la medida de lo posible. Cualquier retraso en la entrega de datos se atribuirá a tareas legítimas de procesamiento y no afectará significativamente el cronograma.
+	
+	\item Estado de las etiquetas de campo (confirmado con INTA – Nov 2025): INTA dispone de aproximadamente 120 árboles con datos georreferenciados de campo. Las etiquetas sobre imágenes están en desarrollo conjunto con la Universidad Nacional de Jujuy (UNJu) en paralelo a este proyecto. Se asume que los datos de campo disponibles y las etiquetas en desarrollo estarán accesibles en tiempo razonable para las etapas de entrenamiento y validación de los modelos. Este supuesto requiere validación temprana mediante reuniones con el director. El alcance del proyecto se limita a \emph{hasta seis categorías de árboles de gran porte}, sin incluir arbustos.
+	
+	\item Acceso a recursos computacionales GPU: se contará con acceso a recursos de cómputo GPU, ya sea a través del Laboratorio de Sistemas Embebidos (LSE) de FIUBA, plataformas cloud para estudiantes, u otros medios disponibles. Se reconoce que pueden existir limitaciones operativas como restricciones de tiempo de uso diario o colas de espera para acceder al recurso. La computadora personal del estudiante no es suficiente para el procesamiento intensivo requerido.
+	
+	\item Viabilidad de clasificación taxonómica (ajustado al alcance): es técnicamente viable lograr clasificación automatizada de especies al menos a nivel de familia taxonómica sobre las \emph{hasta seis categorías de árboles de gran porte} acordadas con INTA. La clasificación a nivel de especie también se considera factible, aunque dependerá de la cantidad de especímenes etiquetados disponibles por categoría dentro del conjunto de \~{}120 árboles y de los resultados experimentales. Los umbrales de calidad aceptables acordados son macro-F1 \(\ge\) 0,70 para familia y \(\ge\) 0,60 para especie.
+	
+  \item Alcance limitado a un sitio (confirmado con INTA – Nov 2025): el proyecto trabajará con datos de un solo sitio de 200--300 ha. Esto implica que la validación será espacial intra-sitio (hold-out por bloques, k-fold espacial) y no habrá validación entre diferentes bosques. La propuesta original consideraba múltiples sitios con alta variabilidad; el alcance ajustado reduce esta variabilidad y simplifica el problema.
+	
+	\item Propiedad y uso legal de los datos: INTA es el propietario exclusivo de los datos LiDAR y de campo. No existen restricciones legales, acuerdos de confidencialidad ni permisos especiales requeridos para el uso de estos datos en el contexto del trabajo final del posgrado. Los resultados del proyecto podrán ser publicados y compartidos de forma abierta bajo su previo permiso.
 \end{itemize}
 
-Por ejemplo, se podrían incluir supuestos respecto a disponibilidad de tiempo y recursos humanos y materiales, sobre la factibilidad técnica de distintos aspectos del proyecto, sobre otras cuestiones que sean necesarias para el éxito del proyecto como condiciones macroeconómicas o reglamentarias.
-
-\end{consigna} % ELIMINAR \begin{consigna}{red} y \end{consigna}{red} en las secciones que vayan completando para cada entrega parcial.
-
-\section{6. Product Backlog}
+\section{Product Backlog}
 \label{sec:backlog}
 
-El Product Backlog debe organizarse en cuatro \textbf{\textit{\'{e}picas}} fundamentales del proyecto. Cada \'{e}pica debe contener al menos dos historias de usuario que describan funcionalidades clave.
+Este Product Backlog se organiza en cuatro \emph{\'{e}picas} alineadas al flujo del pipeline. Cada \'{e}pica contiene al menos dos historias de usuario (HU), redactadas en el formato: ``\textit{Como [rol], quiero [tal cosa] para [tal otra cosa]}''. Cada HU indica \emph{prioridad} y \emph{Story Points (SP)}.
 
-El Product Backlog debe permitir interpretar cómo será el proyecto y su funcionalidad. Se deben indicar claramente las prioridades entre las historias de usuario y si hay alguna opcional.
+\emph{Criterio para Story Points (SP).} Se punt\'ua cada historia seg\'un tres dimensiones y se redondea la suma al n\'umero Fibonacci superior m\'as cercano (1, 2, 3, 5, 8, 13, 21, 34):
+\begin{itemize}
+  \item Dificultad (cantidad de trabajo): 1 / 3 / 5
+  \item Complejidad t\'ecnica: 1 / 5 / 13
+  \item Incertidumbre (riesgo/novedad): 2 / 3 / 5
+\end{itemize}
+\vspace{-0.5em}
+\noindent SP $=$ Fibonacci\_Redondeado(Dificultad + Complejidad + Incertidumbre)
 
-Las historias de usuario deben ser breves, claras y medibles, expresando el rol, la necesidad y el propósito de cada funcionalidad. También deben tener una prioridad definida para facilitar la planificación de los sprints.
-
-Cada historia de usuario debe incluir una ponderación en \textit{Story Points}, un número entero que representa el tama\~no relativo de la historia. El criterio para calcular los Story Points debe indicarse explícitamente.
-
-Las historias deben seguir el formato: ``\textit{Como [rol], quiero [tal cosa] para [tal otra cosa]}''.
-
-Las \'{e}picas deben estructurarse de la siguiente forma:
+\emph{Roles considerados:} técnico INTA Yuto, investigador INTA, colaborador externo.
 
 \begin{itemize}
-  \item \textbf{\'{E}pica 1}
+  \item Épica 1 — Ingesta y preprocesamiento de datos
     \begin{itemize}
-      \item HU1
-      \item HU2
+      \item HU1. Como técnico INTA Yuto, quiero cargar y validar un lote de nubes LiDAR y etiquetas asociadas para iniciar el procesamiento de un sitio. [Prioridad: alta, SP: 13 (D3+C5+I3)] \textit{(Opcional: No)}
+      \item HU2. Como investigador INTA, quiero normalizar alturas y clasificar puntos (suelo/vegetación) para asegurar datos consistentes para la segmentación. [Prioridad: alta, SP: 13 (D3+C5+I3)] \textit{(Opcional: No)}
     \end{itemize}
-  \item \textbf{\'{E}pica 2}
+  \item Épica 2 — Segmentación de árboles individuales
     \begin{itemize}
-      \item HU3
-      \item HU4
+      \item HU3. Como técnico INTA Yuto, quiero segmentar árboles individuales en un sitio para contar con instancias por árbol. [Prioridad: alta, SP: 21 (D5+C13+I3)] \textit{(Opcional: No)}
+      \item HU4. Como investigador INTA, quiero obtener un resumen de individuos segmentados y cobertura por sitio para monitorear calidad y completitud. [Prioridad: media, SP: 8 (D3+C3+I2)] \textit{(Opcional: No)}
     \end{itemize}
-  \item \textbf{\'{E}pica 3}
+  \item Épica 3 — Extracción de \textit{features} e integración RGB
     \begin{itemize}
-      \item HU5
-      \item HU6
+      \item HU5. Como investigador INTA, quiero extraer variables estructurales por árbol (altura, área/volumen de copa, densidad, descriptores geométricos) para alimentar modelos de clasificación. [Prioridad: alta, SP: 13 (D5+C5+I3)] \textit{(Opcional: No)}
+      \item HU6. Como técnico INTA Yuto, quiero evaluar e integrar información RGB como \textit{feature} complementario para mejorar la discriminación de especies cuando aporte valor. [Prioridad: media-alta, SP: 13 (D3+C5+I3)] \textit{(Opcional: No; se considerará su uso según resultados)}
     \end{itemize}
-  \item \textbf{\'{E}pica 4}
+  \item Épica 4 — Clasificación taxonómica y resultados
     \begin{itemize}
-      \item HU7
-      \item HU8
+      \item HU7. Como investigador INTA, quiero clasificar cada árbol a nivel de familia para contar con mapas y estadísticas de composición taxonómica por sitio. [Prioridad: muy alta, SP: 21 (D5+C13+I3)] \textit{(Opcional: No)}
+      \item HU8. Como investigador INTA, quiero clasificar a nivel de especie cuando sea viable para análisis más finos. [Prioridad: media, SP: 34 (D5+C13+I5)] \textit{(Opcional: Sí; aspiracional según datos)}
     \end{itemize}
 \end{itemize}
 
-\textbf{Reglas para definir historias de usuario:}
+Notas:
 \begin{itemize}
-  \item Ser concisas y claras.
-  \item Expresarlas en términos cuantificables y medibles.
-  \item No dejar margen para interpretaciones ambiguas.
-  \item Indicar claramente su prioridad y si son opcionales.
-  \item Considerar regulaciones y normas vigentes.
+  \item Alcance ajustado: el proyecto trabaja con un sitio único de 200--300 ha, por lo que la validación será espacial intra-sitio (\textit{hold-out} por bloques, \textit{k-fold} espacial), no entre diferentes bosques.
+  \item La carga segura de datos y aspectos de bitácora/ética se abordan en Secciones~\ref{sec:gobernanza} y \ref{sec:riesgos}.
+  \item Reproducibilidad: el pipeline completo y sus módulos deberán ejecutarse por script y dejar logs/configuraciones reproducibles; esto se exigirá como criterio de aceptación en las HU de módulo (Sección~\ref{sec:criteriosAceptacion}).
+  \item Exportación de resultados (HU7/HU8): se incluirá como criterios de aceptación la generación de salidas en formatos acordados, con candidatos: CSV/Parquet (tabular por árbol), GeoPackage/GeoJSON (geoespacial) y/o LAS con etiquetas por punto. La selección final podrá ajustarse para maximizar utilidad y calidad de uso.
+  \item RGB: se considerará su integración cuando aporte valor; no se requerirá presentar comparativas de \textit{performance} como entregable específico.
 \end{itemize}
 
-\section{7. Criterios de aceptación de historias de usuario}
+\section{Criterios de aceptación de historias de usuario}
 \label{sec:criteriosAceptacion}
 
-Los criterios de aceptación deben establecerse para cada historia de usuario, asegurando que se cumplan las condiciones necesarias para que la funcionalidad sea validada correctamente.
-
-Cada historia debe tener criterios medibles, específicos y verificables. Deben permitir validar que se cumple con las necesidades del usuario.
-
-Se estructuran de forma análoga a las \'{e}picas del backlog:
+Los siguientes criterios son medibles, verificables y permiten declarar cada historia como Done. Se incluyen reproducibilidad por script y, cuando aplique, validación entre sitios y formatos de exportación acordados.
 
 \begin{itemize}
-  \item \textbf{\'{E}pica 1}
+  \item HU1 — Carga y validación de datos (LiDAR + etiquetas)
     \begin{itemize}
-      \item Criterios de aceptación HU1
-      \item Criterios de aceptación HU2
+      \item Se ingiere al menos un sitio completo (nubes \texttt{.las} y etiquetas asociadas). El archivo de configuración versionado debe indicar las rutas de entrada y salida.
+      \item Se valida automáticamente: CRS, bounding box, densidad de puntos, presencia de atributos clave, consistencia de IDs entre LiDAR y etiquetas. Se genera un reporte (CSV/HTML) con resultados y advertencias.
+      \item Fallas de validación detienen el proceso con mensaje claro y código de salida distinto de cero; se registran logs con timestamp reproducibles.
+      \item Ejecución reproducible via único script/comando documentado (incluye parámetros y semillas, deja artefactos y logs en carpeta de salida).
     \end{itemize}
-  \item \textbf{\'{E}pica 2}
+  \item HU2 — Normalización de alturas y clasificación suelo/vegetación
     \begin{itemize}
-      \item Criterios de aceptación HU3
-      \item Criterios de aceptación HU4
+      \item Se generan el DTM (\textit{Digital Terrain Model}) y el DSM (\textit{Digital Surface Model}) y se normalizan las alturas con la resta del DTM (nDSM). Como control de offset, se valida que, por tile, la mediana de las alturas de los puntos clasificados como suelo esté dentro de una tolerancia T respecto de 0\,m (nivel de referencia); T queda definida y documentada en el reporte. Si el offset excede T, se ajustan parámetros o se reestima el DTM.
+      \item Clasificación de puntos en suelo/vegetación disponible como atributo y resumen de calidad (porcentaje de puntos por clase, densidad post-filtrado) por tile/sitio.
+      \item QA mínimo: histogramas/figuras antes/después y métricas de control guardadas; parámetros utilizados quedan registrados en logs/config.
+      \item Pipeline reproducible por script con entrada/salida configurables y sin pasos manuales.
     \end{itemize}
-  \item \textbf{\'{E}pica 3}
+  \item HU3 — Segmentación de árboles individuales
     \begin{itemize}
-      \item Criterios de aceptación HU5
-      \item Criterios de aceptación HU6
+      \item Se produce una asignación de ID de árbol por punto o por cluster con cobertura \(>\) 90\% del área procesada y sin IDs duplicados dentro del sitio.
+      \item Validación en un subconjunto anotado: se reporta al menos una métrica de localización/segmentación (p. ej., IoU, precisión/recobrado de detección de copas) con umbral objetivo acordado con INTA.
+      \item Entregables: listado de individuos (ID, centroides, bounding geometry) y resumen de conteo por tile/sitio exportados (CSV/GeoPackage).
+      \item Ejecución por script, parámetros y semillas registrados; errores/omisiones quedan trazados en logs.
     \end{itemize}
-  \item \textbf{\'{E}pica 4}
+  \item HU4 — Resumen de individuos y cobertura por sitio
     \begin{itemize}
-      \item Criterios de aceptación HU7
-      \item Criterios de aceptación HU8
+      \item Se genera una tabla por sitio con: número de individuos, densidad (ind/ha), y cobertura de copa estimada (\%).
+      \item Consistencias: el total de individuos coincide con el producido por HU3 (\(\pm\) 1\%); se documentan supuestos del cálculo de cobertura.
+      \item Exportes: CSV/Parquet y, cuando corresponda, capa geoespacial (GeoPackage/GeoJSON) con polígonos/superficies de copa.
+      \item Reproducibilidad: script único genera todas las salidas en una carpeta con sello temporal y logs.
+    \end{itemize}
+  \item HU5 — Extracción de \textit{features} estructurales por árbol
+    \begin{itemize}
+      \item Se calculan y documentan al menos: altura, área de copa, volumen/forma de copa, densidad de puntos y 2–3 descriptores geométricos adicionales por individuo.
+      \item Esquema de datos publicado (diccionario de variables, unidades, rangos esperados) y control de calidad (tasas de faltantes \(<\) 2\% salvo justificación en reporte).
+      \item Tests mínimos: verificación en un subconjunto sintético o reducido con valores esperados y tiempo de ejecución \(\le\) objetivo acordado.
+      \item Exportes tabulares (CSV/Parquet) listos para modelado; reproducible por script con logs.
+    \end{itemize}
+  \item HU6 — Evaluación/integración de RGB como \textit{feature}
+    \begin{itemize}
+      \item Se documenta decisión: no integrar si no aporta valor medible; integrar si aporta mejora. Criterio de aporte: aumento \(\ge\) 2–3 pp en macro-F1 (o métrica acordada) en validación interna.
+      \item Si se integra: \textit{features} RGB quedan en el dataset de entrenamiento con trazabilidad y \textit{ablation} simple (con/\,sin RGB) registrada en un breve informe.
+      \item Si no se integra: se guarda el experimento y la justificación (dataset insuficiente, costo/beneficio, ruido). De este modo, se mantiene la posibilidad de incorporar la implementación en etapas posteriores.
+      \item Reproducibilidad por script; parámetros de fusión y preprocesamiento RGB registrados en config/logs.
+    \end{itemize}
+  \item HU7 — Clasificación a nivel de familia
+    \begin{itemize}
+      \item Métrica objetivo en \textit{hold-out}: macro-F1 y \textit{balanced accuracy} alcanzan o superan el umbral acordado con INTA para familia (p. ej., macro-F1 \(\ge\) 0,70), con reporte de varianza por semillas.
+      \item Validación espacial intra-sitio: \textit{hold-out} por bloques espaciales o \textit{k-fold} espacial; se reportan métricas por \textit{fold} y matriz de confusión agregada.
+      \item Exportes obligatorios: predicciones por árbol en CSV/Parquet (ID, familia, probabilidad/confianza), y capa geoespacial (GeoPackage/GeoJSON) o LAS etiquetado por punto, según aplique.
+      \item Reproducibilidad: entrenamiento e inferencia se ejecutan por script único con configuración versionada; se guardan pesos, semillas, y logs.
+    \end{itemize}
+  \item HU8 — Clasificación a nivel de especie (aspiracional)
+    \begin{itemize}
+      \item Condición de datos: al menos \(n\) muestras por especie prioritaria dentro de las \emph{hasta seis categorías de árboles de gran porte}; en su ausencia, se entrega análisis de factibilidad y plan de muestreo/curación.
+      \item Métrica objetivo en \textit{hold-out} por especie prioritaria con umbral inicial acordado con INTA (p. ej., macro-F1 \(\ge\) 0,50); se reportan clases minoritarias y errores comunes.
+      \item Validación espacial intra-sitio: \textit{k-fold} estratificado espacial o \textit{hold-out} por bloques; se reporta estabilidad de métricas entre \textit{folds}.
+      \item Exportes análogos a HU7 y notebook/Reporte breve con hallazgos y limitaciones.
+      \item Reproducibilidad por script con registros de configuración, pesos y logs.
     \end{itemize}
 \end{itemize}
 
-\textbf{Reglas para definir criterios de aceptación:}
+\section{Fases de CRISP-DM}
+
+El proyecto se organiza según la metodología CRISP-DM (\textit{Cross-Industry Standard Process for Data Mining}), adaptada al contexto de clasificación de especies arbóreas con datos LiDAR. Se presentan las cinco primeras fases; la fase de despliegue queda fuera del alcance del trabajo final.
+
+\subsection{Comprensión del negocio}
+
+\emph{Objetivo:} entender el problema de clasificación de especies en bosques nativos del NOA y el valor de la solución automatizada basada en IA para INTA Yuto.
+
+\emph{Preguntas clave:}
 \begin{itemize}
-  \item Medibles y verificables.
-  \item Especificar cuándo una historia se considera completada.
-  \item Incluir condiciones específicas.
-  \item No ambiguos.
-  \item Probables de testear funcional o técnicamente.
-  \item Mínimo 3 criterios por HU.
+  \item ¿Por qué INTA necesita clasificar especies de forma automatizada?
+  \item ¿Qué limitaciones tiene el proceso manual actual?
+  \item ¿Qué beneficios concretos aportará la solución (tiempo, costo, escalabilidad)?
+  \item ¿Cuáles son las métricas de éxito acordadas con el cliente?
 \end{itemize}
 
-\section{8. Fases de CRISP-DM}
+\emph{Valor agregado de la IA:}
+\begin{itemize}
+  \item Automatización del procesamiento de grandes extensiones (200--300 ha) de nubes de puntos LiDAR.
+  \item Clasificación taxonómica escalable a nivel familia y especie sin intervención manual exhaustiva.
+  \item Reducción de tiempo y costos en inventarios forestales.
+  \item Base para monitoreo continuo de biodiversidad y dinámica forestal.
+\end{itemize}
 
-\begin{enumerate}
-  \item \textbf{Comprensión del negocio:} objetivo, valor agregado de IA, métricas de éxito.
-  \item \textbf{Comprensión de los datos:} tipo, origen, cantidad, calidad.
-  \item \textbf{Preparación de los datos:} características clave, transformaciones necesarias.
-  \item \textbf{Modelado:} tipo de problema, algoritmos posibles.
-  \item \textbf{Evaluación del modelo:} métricas de rendimiento.
-  \item \textbf{Despliegue del modelo (opcional):} tipo de despliegue y herramientas.
-\end{enumerate}
+\emph{Métricas de éxito acordadas:}
+\begin{itemize}
+  \item Clasificación de familia: macro-F1 \(\ge\) 0,70.
+  \item Clasificación de especie: macro-F1 \(\ge\) 0,60 (aspiracional).
+  \item Balanced accuracy en umbral a definir con INTA.
+  \item Tolerancia en nivel de referencia (offset 0 m): \(\pm\) 0,10 m (ajustable a \(\pm\) 0,20 m según calidad de datos).
+\end{itemize}
 
-\section{9. Desglose del trabajo en tareas}
+\emph{Artefactos y entregables:}
+\begin{itemize}
+  \item Documento de objetivos y métricas acordadas.
+  \item Listado de beneficios cuantificables (tiempo, área procesada, precisión esperada).
+  \item Definición de criterios de éxito y umbrales de aceptación.
+\end{itemize}
+
+\emph{Riesgos identificados:}
+\begin{itemize}
+  \item Cambios en los objetivos o prioridades de INTA durante el proyecto.
+  \item Desalineación entre expectativas de precisión y capacidad técnica real.
+  \item Mitigación: reuniones periódicas con el director, validación temprana de métricas, y documentación clara de supuestos.
+\end{itemize}
+
+\subsection{Comprensión de los datos}
+
+\emph{Objetivo:} caracterizar los datos LiDAR, RGB (si aplica) y etiquetas de campo disponibles. Se evalúa su calidad, completitud y adecuación para el problema.
+
+\emph{Preguntas clave:}
+\begin{itemize}
+  \item ¿Qué datos están disponibles (LiDAR, RGB, etiquetas de campo)?
+  \item ¿Cuál es la estructura, formato y tamaño de los datos?
+  \item ¿Qué calidad tienen los datos (ruido, puntos faltantes, inconsistencias)?
+  \item ¿Cuántas categorías taxonómicas hay y cómo se distribuyen?
+  \item ¿Qué cobertura tienen las etiquetas de campo respecto al total de datos LiDAR?
+\end{itemize}
+
+Descripción de los datos (según alcance confirmado con INTA):
+\begin{itemize}
+  \item Nubes de puntos LiDAR: un sitio, 200--300 ha, formato LAS 1.2/1.4 o LAZ.
+  \item Atributos LiDAR: intensidad, RGB, retornos múltiples, clasificación \textit{ground}/\textit{vegetation} (disponible o a generar con LidR).
+  \item Etiquetas de campo: \~{}120 árboles con datos georreferenciados. Etiquetas sobre imágenes en desarrollo (INTA/UNJu).
+  \item Categorías taxonómicas: hasta seis categorías de \textit{árboles de gran porte} (arbustos fuera de alcance).
+  \item Tamaño de datos: cada nube cubre \~{}30 ha con tamaño 2--9 GB.
+\end{itemize}
+
+Análisis exploratorio de datos (EDA):
+\begin{itemize}
+  \item Visualización de nubes de puntos en 3D (subconjuntos representativos).
+  \item Distribución de densidad de puntos (pts/m\(^2\)) por zona.
+  \item Distribución de clases (familias/especies) en etiquetas de campo.
+  \item Detección de desbalance de clases y evaluación de estrategias de compensación.
+  \item Identificación de ruido, puntos atípicos, o zonas con baja cobertura.
+\end{itemize}
+
+Artefactos y entregables:
+\begin{itemize}
+  \item Reporte de EDA con estadísticas descriptivas y visualizaciones.
+  \item Documentación de estructura de archivos y esquema de datos.
+  \item Análisis de calidad: completitud, consistencia, y limitaciones conocidas.
+\end{itemize}
+
+Riesgos identificados:
+\begin{itemize}
+  \item Datos de campo insuficientes para todas las categorías objetivo.
+  \item Desbalance severo de clases que afecte el entrenamiento.
+  \item Calidad inconsistente entre diferentes zonas del sitio.
+  \item \textit{Mitigación:} análisis temprano de cobertura por clase, estrategias de augmentación de datos si es viable, y comunicación con INTA para priorizar categorías con más datos.
+\end{itemize}
+
+\subsection{Preparación de los datos}
+
+\emph{Objetivo:} limpiar, transformar y organizar los datos LiDAR, RGB (opcional) y etiquetas de campo para que sean aptos para la segmentación y modelado posterior.
+
+\emph{Preguntas clave:}
+\begin{itemize}
+  \item ¿Qué pasos de preprocesamiento son necesarios (filtrado, clasificación ground/vegetation)?
+  \item ¿Cómo se generan los modelos derivados (DTM, DSM, nDSM)?
+  \item ¿Cómo se integran las imágenes RGB con los datos LiDAR (si aplica)?
+  \item ¿Cómo se vinculan las etiquetas de campo con los árboles en la nube de puntos?
+  \item ¿Qué formato y estructura tendrán los datos procesados?
+\end{itemize}
+
+Actividades de preparación:
+\begin{itemize}
+  \item Filtrado y limpieza de nubes de puntos:
+  \begin{itemize}
+    \item Eliminación de puntos atípicos (ruido, aves, etc.).
+    \item Filtrado de puntos según intensidad o retornos múltiples si es necesario.
+  \end{itemize}
+  
+  \item Clasificación \textit{ground}/\textit{vegetation}:
+  \begin{itemize}
+    \item Aplicación de algoritmos de clasificación de suelo (ej. LidR en R, PDAL, o similar).
+    \item Validación visual en subconjuntos representativos.
+  \end{itemize}
+  
+  \item Generación de modelos digitales:
+  \begin{itemize}
+    \item DTM: modelo del terreno desnudo.
+    \item DSM: modelo de superficie que incluye vegetación.
+    \item nDSM (\textit{normalized DSM}): resta \textit{DSM} - \textit{DTM} para obtener alturas relativas de vegetación respecto al suelo local. Propósito: convertir alturas absolutas en alturas relativas al suelo, lo que facilita el análisis estructural de árboles.
+  \end{itemize}
+  
+  \item Procesamiento de imágenes RGB (opcional):
+  \begin{itemize}
+    \item Co-registro espacial entre ortomosaicos RGB y nubes de puntos LiDAR.
+    \item Extracción de información espectral (valores RGB por punto LiDAR).
+    \item Integración condicionada: solo si mejora macro-F1 en \(\ge\) 2--3 puntos porcentuales.
+  \end{itemize}
+  
+  \item Integración de etiquetas de campo:
+  \begin{itemize}
+    \item Vinculación de coordenadas de campo con árboles en nube de puntos.
+    \item Asignación de etiquetas taxonómicas a subconjuntos de puntos LiDAR.
+    \item Validación de matching geoespacial (tolerancia \(\pm\) 0,10--0,20 m).
+  \end{itemize}
+  
+  \needspace{3\baselineskip}
+  \item Organización y formato de datos:
+  \begin{itemize}
+    \item Estructura de carpetas: \texttt{data/raw}, \texttt{data/processed}, \texttt{data/labels}.
+    \item Exportación en formatos estándar: LAS/LAZ (nubes), GeoTIFF (rasters), CSV/Parquet (tablas).
+  \end{itemize}
+\end{itemize}
+
+\emph{Artefactos y entregables:}
+\begin{itemize}
+  \item Nubes de puntos limpias y clasificadas (ground/vegetation).
+  \item Modelos DTM, DSM, nDSM en formato GeoTIFF.
+  \item Datos RGB co-registrados (si aplica).
+  \item Archivo de etiquetas vinculado a puntos LiDAR (CSV, GeoJSON o similar).
+  \item Scripts de preprocesamiento documentados y reproducibles.
+  \item Consistencia espacial verificada entre LiDAR, RGB (si aplica) y etiquetas de campo.
+  \item Reproducibilidad: ejecución completa por script sin pasos manuales.
+\end{itemize}
+
+\emph{Riesgos identificados:}
+\begin{itemize}
+  \item Calidad desconocida de la clasificación suelo/vegetación: no se sabe si se logrará con exactitud determinar la altura neta de los árboles, lo que afectaría las etapas posteriores de segmentación y extracción de variables.
+  \item Calidad desconocida del co-registro entre RGB y LiDAR: no se sabe si las imágenes RGB estarán suficientemente alineadas con los datos LiDAR para permitir una integración efectiva posterior.
+  \item \textit{Mitigación:} validación visual en subconjuntos, ajuste iterativo de parámetros hasta alcanzar calidad aceptable, y exploración de métodos alternativos si los resultados iniciales no son satisfactorios.
+\end{itemize}
+
+\subsection{Modelado}
+
+\emph{Objetivo:} segmentar árboles individuales, extraer variables estructurales, y desarrollar modelos de clasificación de especies/familias.
+
+\emph{Preguntas clave:}
+\begin{itemize}
+  \item ¿Qué algoritmo de segmentación es más efectivo para los bosques nativos disponibles?
+  \item ¿Qué variables estructurales son más discriminativas para clasificación taxonómica?
+  \item ¿Qué arquitecturas/algoritmos de clasificación son candidatos?
+  \item ¿Cómo manejar el desbalance de clases y garantizar reproducibilidad?
+\end{itemize}
+
+\needspace{3\baselineskip}
+Actividades de modelado:
+\begin{itemize}
+  \item Segmentación de árboles individuales:
+  \begin{itemize}
+    \item Algoritmos candidatos: \textit{watershed} 3D, \textit{clustering} basado en densidad, \textit{region growing}.
+    \item Validación visual y cuantitativa (métricas de segmentación: IoU, precisión/\textit{recall} por instancia).
+  \end{itemize}
+  
+  \item Extracción de variables estructurales por árbol:
+  \begin{itemize}
+    \item Altura total, área de copa, volumen de copa, forma (ratio altura/ancho).
+    \item Densidad de puntos, descriptores geométricos (momentos, \textit{convex hull}).
+    \item Percentiles de altura, distribución vertical de puntos.
+    \item Documentación de variables en un diccionario de \textit{features} (nombre, unidad, descripción).
+  \end{itemize}
+  
+  \item \textit{Splitting train/val/test}:
+  \begin{itemize}
+    \item Validación espacial intra-sitio (\textit{hold-out} por bloques o \textit{k-fold} espacial) para medir generalización dentro del sitio disponible.
+    \item Estratificación por clase para mantener distribución balanceada.
+    \item Fijación de \textit{seeds} para reproducibilidad.
+  \end{itemize}
+  
+  \item Desarrollo de modelos de clasificación:
+  \begin{itemize}
+    \item \textit{Baseline} (modelos clásicos): Random Forest, XGBoost, LightGBM sobre \textit{features} tabulares.
+    \item \textit{Deep learning} (opcional): PointNet, PointNet++, DGCNN sobre nubes de puntos crudas.
+    \item Manejo de desbalance: \textit{class weights}, \textit{focal loss}, \textit{oversampling}/\textit{undersampling}.
+    \item Integración RGB: solo si aporta mejora \(\ge\) 2--3 puntos porcentuales en macro-F1.
+  \end{itemize}
+  
+  \item Hiperparámetros y reproducibilidad:
+  \begin{itemize}
+    \item Configuración en archivos YAML/JSON.
+    \item \textit{Grid search} o \textit{random search} para optimización.
+    \item Logs estructurados de entrenamiento (métricas, tiempos, configuraciones).
+    \item Control de versiones de modelos y datos.
+  \end{itemize}
+\end{itemize}
+
+Artefactos y entregables:
+\begin{itemize}
+  \item Árboles segmentados con IDs únicos.
+  \item Tabla de \textit{features} estructurales por árbol (CSV/Parquet).
+  \item Modelos entrenados (archivos .pkl, .pt, .h5 según framework).
+  \item Configuraciones de hiperparámetros (YAML/JSON).
+  \item Logs de entrenamiento y validación.
+  \item Reproducibilidad verificada: mismos \textit{seeds} \(\rightarrow\) mismos resultados (dentro de tolerancia numérica).
+\end{itemize}
+
+Riesgos identificados:
+\begin{itemize}
+  \item Posibles errores de segmentación (\textit{over}/\textit{under-segmentation}) que podrían propagar ruido a la clasificación.
+  \item Las variables estructurales disponibles podrían no ser suficientemente discriminativas para separar familias/especies similares.
+  \item Riesgo de \textit{overfitting} en clases mayoritarias y \textit{underfitting} en minoritarias.
+  \item Limitaciones de recursos GPU (tiempo/memoria).
+  \item Incertidumbre sobre la generalización a sitios no vistos (a evaluar en fase siguiente).
+  \item \textit{Mitigación:} validación iterativa de segmentación en subconjuntos, análisis de correlación de \textit{features}, regularización, \textit{early stopping}, y \emph{validación espacial intra-sitio} obligatoria.
+\end{itemize}
+
+\subsection{Evaluación del modelo}
+
+\emph{Objetivo:} validar el desempeño de los modelos en función de métricas acordadas. Esto incluye \emph{validación espacial intra-sitio} y análisis de errores.
+
+\emph{Preguntas clave:}
+\begin{itemize}
+  \item ¿Los modelos alcanzan las métricas objetivo (macro-F1 \(\ge\) 0,70 familia, \(\ge\) 0,60 especie)?
+  \item ¿Qué clases se confunden más frecuentemente y por qué?
+  \item ¿El modelo generaliza dentro del sitio o hay zonas donde falla?
+  \item ¿Qué nivel de interpretabilidad tiene el modelo?
+\end{itemize}
+
+Actividades de evaluación:
+\begin{itemize}
+  \item Métricas de clasificación:
+  \begin{itemize}
+    \item Macro-F1, micro-F1, \textit{accuracy}, \textit{balanced accuracy}.
+    \item Precisión, \textit{recall}, F1-score por clase.
+    \item Matrices de confusión (familia y especie).
+  \end{itemize}
+  
+  \item Validación espacial intra-sitio:
+  \begin{itemize}
+    \item \textit{Hold-out} por bloques espaciales o \textit{k-fold} espacial.
+    \item Métricas en conjunto de validación y test independientes.
+    \item Análisis de variabilidad de métricas entre \textit{folds} (si \textit{k-fold}).
+  \end{itemize}
+  
+  \needspace{3\baselineskip}
+  \item Análisis de errores:
+  \begin{itemize}
+    \item Identificación de clases más confundidas (matriz de confusión).
+    \item Análisis de casos de falsos positivos y falsos negativos.
+    \item Evaluación de patrones: ¿errores concentrados en zonas específicas, alturas, densidades?
+  \end{itemize}
+  
+  \item Interpretabilidad (según tipo de modelo):
+  \begin{itemize}
+    \item \textit{Feature importances} (Random Forest, XGBoost).
+    \item SHAP \textit{values} para explicabilidad detallada (opcional).
+    \item Visualización de \textit{features} más discriminativas por clase.
+  \end{itemize}
+\end{itemize}
+
+Artefactos y entregables:
+\begin{itemize}
+  \item Reporte de métricas en train/val/test (tablas, gráficos).
+  \item Matrices de confusión por nivel taxonómico.
+  \item Análisis de errores: clases confundidas, patrones espaciales.
+  \item \textit{Feature importances} o SHAP \textit{plots} (según modelo).
+  \item Comparación entre modelos \textit{baseline} y avanzados.
+  \item Documentación de umbrales de decisión y ajustes \textit{post-hoc} si aplican.
+\end{itemize}
+
+Criterios de éxito:
+\begin{itemize}
+  \item HU7 (familia): macro-F1 \(\ge\) 0,70 y \textit{balanced accuracy} en umbral acordado en \textit{hold-out}. Validación espacial intra-sitio exitosa.
+  \item HU8 (especie): macro-F1 \(\ge\) 0,60 en \textit{hold-out}. Validación espacial intra-sitio con métricas estables.
+  \item Análisis de errores completo con recomendaciones de mejora.
+\end{itemize}
+
+\emph{Riesgos identificados:}
+\begin{itemize}
+  \item Incertidumbre sobre si se alcanzarán los umbrales mínimos de macro-F1 en todas las categorías objetivo.
+  \item Posible alta varianza de métricas entre folds espaciales, lo que indicaría baja robustez del modelo.
+  \item Las clases minoritarias podrían obtener F1 muy bajo debido a datos insuficientes.
+  \item \textit{Mitigación:} experimentación con múltiples modelos, técnicas de balanceo de clases, ajuste de umbrales de decisión, y validación iterativa con INTA para ajustar expectativas si es necesario.
+\end{itemize}
+
+\section{Desglose del trabajo en tareas}
 \label{sec:wbs}
 
-A partir de cada Historia de Usuario (HU) definida en la sección 6, descomponer el trabajo en tareas técnicas concretas, medibles y acotadas en el tiempo.
-
+\begin{center}
+\colorbox{cyan!10}{\parbox{0.95\textwidth}{%
+Notas de alcance para esta WBS:
 \begin{itemize}
-\item Seleccionar entre 2 y 3 tareas por cada historia de usuario.
-\item Cada tarea debe estar claramente formulada, ser técnica, accionable y con una estimación horaria entre 2 y 8 horas.
-\item Evitar tareas genéricas (como ''desarrollar funcionalidad´´) o demasiado amplias.
-\item Si una tarea supera las 8 horas, debe dividirse en subtareas.
-\item Indicar la prioridad relativa de cada tarea (Alta, Media o Baja).
+  \item Ámbito de datos: un sitio (200--300 ha), hasta seis categorías de árboles de gran porte; sin multitemporalidad.
+  \item Validación: \textit{intra-sitio} (\textit{hold-out} por bloques o \textit{k-fold} espacial). No se incluye validación \textit{cross-site}.
+  \item RGB: integración \textit{opcional y condicionada} a mejora \(\ge\) 2--3 pp en macro-F1.
+  \item Especie (HU8): aspiracional y sujeta a disponibilidad de datos por clase.
 \end{itemize}
+}}
+\end{center}
+
+\vspace{1em}
 
 \begin{table}[htpb]
 \centering
-\begin{tabularx}{\linewidth}{@{}|X|X|c|c|@{}}
+\caption{WBS — HU1 a HU4.}
+\begin{tabularx}{\linewidth}{@{}|l|X|c|c|@{}}
 \hline
 \rowcolor[HTML]{C0C0C0}
 Historia de usuario & Tarea técnica & Estimación & Prioridad \\ \hline
-HU1 & Tarea 1 HU1 & 6 h & Alta \\ \hline
-HU1 & Tarea 2 HU1 & 8 h & Alta \\ \hline
-HU2 & Tarea 1 HU2 & 5 h & Media \\ \hline
-HU2 & Tarea 2 HU2 & 6 h & Alta \\ \hline
-... & ... & ... & ... \\ \hline
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\small\textit{HU1: Cargar y validar nubes LiDAR y etiquetas asociadas}} \\ \hline
+HU1 & Configurar estructura de carpetas y archivo de configuración (rutas, seeds). & 2\,h & Alta \\ \hline
+HU1 & Implementar script de ingesta y validación (CRS, densidad, atributos) con reporte. & 6\,h & Alta \\ \hline
+HU1 & Implementar controles de consistencia etiquetas--LiDAR (matching espacial, duplicados, fuera de box) con resumen de métricas. & 4\,h & Alta \\ \hline
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\small\textit{HU2: Normalizar alturas y clasificar puntos (suelo/vegetación)}} \\ \hline
+HU2 & Generar DTM/DSM y normalizar alturas (nDSM). & 6\,h & Alta \\ \hline
+HU2 & Control de offset (\(\pm\) 0,10--0,20 m) y reporte automático. & 4\,h & Alta \\ \hline
+HU2 & Clasificación suelo/vegetación (lidR/PDAL). & 6\,h & Alta \\ \hline
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\small\textit{HU3: Segmentar árboles individuales en el sitio}} \\ \hline
+HU3 & Implementar segmentación de árboles individuales en el sitio (baseline). & 8\,h & Alta \\ \hline
+HU3 & Ajuste de parámetros a nivel sitio y consolidación de IDs únicos. & 6\,h & Alta \\ \hline
+HU3 & Generar salidas por árbol (ID y geometrías base) para etapas posteriores. & 6\,h & Alta \\ \hline
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\small\textit{HU4: Obtener resumen de individuos segmentados y cobertura por sitio}} \\ \hline
+HU4 & Generar tabla por sitio: conteo, densidad (ind/ha). & 3\,h & Media \\ \hline
+HU4 & Estimar cobertura de copa y exportar capa geoespacial (GeoPackage/GeoJSON). & 4\,h & Media \\ \hline
+HU4 & Chequeos de consistencia HU3 vs HU4 (\(\pm\) 1\%). & 2\,h & Alta \\ \hline
 \end{tabularx}
 \end{table}
-
-\textbf{Criterios para estimar tiempos:}
-\begin{itemize}
-  \item Considerar la complejidad técnica, el nivel de incertidumbre y la experiencia previa.
-  \item Evitar subestimar el esfuerzo: estimar el tiempo realista que llevaría implementar, testear y documentar cada tarea.
-  \item Basar la estimación en la experiencia propia o en referencias de tareas similares.
-\end{itemize}
-
-\textbf{Sobre la prioridad:}
-\begin{itemize}
-  \item Asignar una prioridad relativa (Alta, Media o Baja) según la relevancia funcional de la tarea y su impacto en los entregables.
-  \item Priorizar tareas que estén vinculadas a criterios de aceptación de las HU o que sean necesarias para desbloquear otras.
-  \item Incluir tareas opcionales solo si están bien justificadas.
-\end{itemize}
-
-\textbf{Recomendaciones generales:}
-\begin{itemize}
-  \item -Enfocarse en tareas que surgen directamente de las HU planteadas.
-  \item No es necesario cubrir las 600 horas del proyecto en esta sección: el foco está en el desglose de funcionalidades clave.
-  \item Este trabajo será la base para organizar algunos de los sprints y elaborar el cronograma del proyecto, por lo que debe ser claro y realista.
-\end{itemize}
-
-\section{10. Planificación de Sprints}
-
-Organizar las tareas técnicas del proyecto en sprints de trabajo que permitan distribuir de forma equilibrada la carga horaria total, estimada en 600 horas.
-
-\textbf{Consigna:}
-\begin{itemize}
-  \item Completar una tabla que relacione sprints con HU y tareas técnicas correspondientes.
-  \item Incluir estimación en horas para cada tarea.
-  \item Indicar responsable y porcentaje de avance estimado o completado.
-  \item Contemplar también tareas de planificación, documentación, redacción de memoria y preparación de defensa.
-\end{itemize}
-
-\textbf{Conceptos clave:}
-\begin{itemize}
-  \item Una \'{e}pica es una unidad funcional amplia; una historia de usuario es una funcionalidad concreta; un sprint es una unidad de tiempo donde se ejecutan tareas.
-  \item Las tareas son el nivel más desagregado: permiten estimar tiempos, asignar responsables y monitorear progreso.
-\end{itemize}
-
-\textbf{Duración sugerida:}
-\begin{itemize}
-  \item Para un proyecto de 600 h, se recomienda planificar entre 10 y 12 sprints de aproximadamente 2 semanas cada uno.
-  \item Asignar entre 45 y 50 horas efectivas por sprint a tareas técnicas.
-  \item Reservar 100 a 120 h para actividades no técnicas (planificación, escritura, reuniones, defensa).
-\end{itemize}
-
-\textbf{Importante:}
-\begin{itemize}
-  \item En proyectos individuales, el responsable suele ser el propio autor.
-  \item Aun así, desagregar tareas facilita el seguimiento y mejora continua.
-\end{itemize}
-
-\textbf{Conversión opcional de Story Points a horas:}
-\begin{itemize}
-  \item 1 SP \(\approx\) 2 h como referencia flexible.
-  \item Tener en cuenta aproximaciones tipo Fibonacci.
-\end{itemize}
 
 \begin{table}[htpb]
 \centering
-\caption{Formato sugerido}
-\begin{tabularx}{\linewidth}{@{}|l|l|X|c|l|c|@{}}
+\caption{WBS — HU5 a HU8.}
+\begin{tabularx}{\linewidth}{@{}|l|X|c|c|@{}}
 \hline
 \rowcolor[HTML]{C0C0C0}
-Sprint & HU o fase & Tarea & Horas / SP & Responsable & \% Completado \\ \hline
-Sprint 0 & Planificación & Definir alcance y cronograma & 10 h & Alumno & 100\% \\ \hline
-Sprint 0 & Planificación & Reunión con el tutor/cliente & 5 h & Alumno & 50\% \\ \hline
-Sprint 0 & Planificación & Ajuste de los entregables & 6 h & Alumno & 25\% \\ \hline
-Sprint 1 & HU1 & Tarea 1 HU1 & 6 h / 3 SP & Alumno & 0\% \\ \hline
-Sprint 1 & HU1 & Tarea 2 HU1 & 10 h / 5 SP & Alumno & 0\% \\ \hline
-Sprint 2 & HU2 & Tarea 1 HU2 & 7 h / 5 SP & Alumno & 0\% \\ \hline
-... & ... & ... & ... & ... & ... \\ \hline
-Sprint 5 & Escritura & Redacción memoria & 50 h / 34 SP & Alumno & 0\% \\ \hline
-Sprint 6 & Defensa & Preparación de la exposición & 20 h / 13 SP & Alumno & 0\% \\ \hline
+Historia de usuario & Tarea técnica & Estimación & Prioridad \\ \hline
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\small\textit{HU5: Extraer variables estructurales por árbol}} \\ \hline
+HU5 & Calcular features: altura, área/volumen de copa, densidad, descriptores. & 8\,h & Alta \\ \hline
+HU5 & Publicar diccionario de variables (nombre, unidad, rango esperado). & 3\,h & Media \\ \hline
+HU5 & Control de faltantes (\(<\) 2\%) y exportes CSV/Parquet. & 3\,h & Alta \\ \hline
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\small\textit{HU6: Evaluar e integrar información RGB como feature complementario}} \\ \hline
+HU6 & Preparar datos RGB co-registrados (si aplica). & 6\,h & Media \\ \hline
+HU6 & Evaluar aporte de RGB e integrar si supera umbral acordado. & 4\,h & Alta \\ \hline
+HU6 & Documentar decisión y parámetros de fusión. & 2\,h & Media \\ \hline
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\small\textit{HU7: Clasificar cada árbol a nivel de familia}} \\ \hline
+HU7 & Definir splitting espacial (bloques) y semillas; preparar datasets. & 4\,h & Alta \\ \hline
+HU7 & Entrenar modelos baseline y ajuste ligero de hiperparámetros. & 8\,h & Alta \\ \hline
+HU7 & Exportar y versionar artefactos de modelo y resultados. & 4\,h & Alta \\ \hline
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\small\textit{HU8: Clasificar a nivel de especie (aspiracional)}} \\ \hline
+HU8 & Seleccionar especies prioritarias y verificar \(n\) por clase. & 3\,h & Media \\ \hline
+HU8 & Entrenar modelos intra-sitio (hold-out/k-fold espacial) y guardar artefactos. & 6\,h & Media \\ \hline
+HU8 & Informe de factibilidad y limitaciones. & 3\,h & Media \\ \hline
 \end{tabularx}
 \end{table}
 
-\textbf{Recomendaciones:}
+\section{Planificación de Sprints}
+\label{sec:sprints}
+
+El proyecto se organiza en sprints de dos semanas y distribuye las 600 horas estimadas a lo largo de diez meses de desarrollo (que incluyen dos meses del plan de proyecto), con disponibilidad promedio de 15 horas semanales. La planificación contempla tareas técnicas derivadas de las historias de usuario, así como actividades de gestión, documentación y preparación de la defensa.
+
+\subsection*{Criterios de planificación}
+
 \begin{itemize}
-  \item Verificar que la carga horaria por sprint sea equilibrada.
-  \item Usar sprints de 1 a 3 semanas, acordes al cronograma general.
-  \item Actualizar el \% completado durante el seguimiento del proyecto.
-  \item Considerar un sprint final exclusivo para pruebas, revisión y ajustes antes de la defensa.
+  \item Duración de sprints: dos semanas cada uno, con carga horaria variable según disponibilidad y complejidad de tareas.
+  \item Secuencia de desarrollo: las HUs se abordan de forma secuencial para garantizar que cada etapa del pipeline se valide antes de avanzar a la siguiente.
+  \item Horas no técnicas: se distribuyen a lo largo del proyecto e incluyen planificación inicial, reuniones con director/INTA, redacción continua de memoria y preparación de defensa.
+  \item Flexibilidad: se reservan horas de contingencia en sprints finales para ajustes, validación adicional y correcciones previas a la defensa.
+\end{itemize}
+
+\subsection*{Distribución de horas totales}
+
+\begin{itemize}
+  \item Planificación inicial y análisis exploratorio (Sprint 0--1): 83\,h (redacción del charter, reuniones iniciales, análisis exploratorio de datos).
+  \item Tareas técnicas (HU1--HU8): 291\,h (preprocesamiento, segmentación, extracción de \textit{features}, clasificación, validación).
+  \item Reuniones con director/INTA: 29\,h distribuidas en todos los sprints.
+  \item Redacción de memoria: 135\,h (escritura continua desde Sprint 2, intensificación en sprints finales).
+  \item Preparación de defensa: 23\,h (Sprint 14).
+  \item Contingencia: 39\,h (evaluación RGB opcional, ajustes, imprevistos distribuidos por sprint).
+\end{itemize}
+
+\emph{Total:} 600 horas.
+
+\subsection*{Planificación por sprint}
+
+\begin{table}[htpb]
+\centering
+\caption{Sprints 0 a 4.}
+\begin{tabularx}{\linewidth}{@{}|c|X|c|c|@{}}
+\hline
+\rowcolor[HTML]{C0C0C0}
+Sprint & Tareas & Horas & \% Avance \\ \hline
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 0: Planificación y alcance}} \\ \hline
+0 & Redacción del plan de proyecto (charter). & 45\,h & 70\% \\ \hline
+0 & Conversaciones iniciales con INTA y director. & 5\,h & 50\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 0:}} & \textbf{50\,h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 1: Análisis exploratorio}} \\ \hline
+1 & Análisis exploratorio de datos LiDAR (EDA). & 20\,h & 0\% \\ \hline
+1 & Familiarización con herramientas (PDAL, laspy, lidR). & 10\,h & 0\% \\ \hline
+1 & Contingencia. & 3\,h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 1:}} & \textbf{33\,h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 2: HU1 — Ingesta y validación}} \\ \hline
+2 & Configurar estructura de carpetas y config (HU1). & 5\,h & 0\% \\ \hline
+2 & Script de ingesta y validación LiDAR (HU1). & 12\,h & 0\% \\ \hline
+2 & Controles de consistencia etiquetas--LiDAR (HU1). & 8\,h & 0\% \\ \hline
+2 & Reuniones con director. & 2\,h & 0\% \\ \hline
+2 & Redacción: metodología (ingesta de datos). & 6\,h & 0\% \\ \hline
+2 & Contingencia. & 3\,h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 2:}} & \textbf{36\,h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 3: HU2 — Preprocesamiento}} \\ \hline
+3 & Generar DTM/DSM y normalizar alturas (HU2). & 12\,h & 0\% \\ \hline
+3 & Control de offset y reporte (HU2). & 8\,h & 0\% \\ \hline
+3 & Clasificación suelo/vegetación (HU2). & 10\,h & 0\% \\ \hline
+3 & Reuniones con director. & 2\,h & 0\% \\ \hline
+3 & Redacción: metodología (preprocesamiento). & 6\,h & 0\% \\ \hline
+3 & Contingencia. & 3\,h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 3:}} & \textbf{41\,h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 4: HU3 — Segmentación}} \\ \hline
+4 & Implementar segmentación de árboles (HU3). & 14\,h & 0\% \\ \hline
+4 & Ajuste de parámetros y consolidación de IDs (HU3). & 10\,h & 0\% \\ \hline
+4 & Generar salidas por árbol (HU3). & 10\,h & 0\% \\ \hline
+4 & Reuniones con director. & 2\,h & 0\% \\ \hline
+4 & Redacción: metodología (segmentación). & 8\,h & 0\% \\ \hline
+4 & Contingencia. & 3\,h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 4:}} & \textbf{47\,h} \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[htpb]
+\centering
+\caption{Sprints 5 a 9.}
+\begin{tabularx}{\linewidth}{@{}|c|X|c|c|@{}}
+\hline
+\rowcolor[HTML]{C0C0C0}
+Sprint & Tareas & Horas & \% Avance \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 5: HU4 — QA segmentación}} \\ \hline
+5 & Generar tabla por sitio: conteo, densidad (HU4). & 6\,h & 0\% \\ \hline
+5 & Estimar cobertura y exportar capa geoespacial (HU4). & 8\,h & 0\% \\ \hline
+5 & Chequeos de consistencia HU3 vs HU4 (HU4). & 5\,h & 0\% \\ \hline
+5 & Reuniones con INTA: validación de segmentación. & 3\,h & 0\% \\ \hline
+5 & Redacción: resultados preliminares (segmentación). & 10\,h & 0\% \\ \hline
+5 & Contingencia. & 3\,h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 5:}} & \textbf{35\,h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 6: HU5 — Extracción de features}} \\ \hline
+6 & Calcular features estructurales por árbol (HU5). & 13\,h & 0\% \\ \hline
+6 & Publicar diccionario de variables (HU5). & 5\,h & 0\% \\ \hline
+6 & Control de faltantes y exportes (HU5). & 5\,h & 0\% \\ \hline
+6 & Reuniones con director. & 2\,h & 0\% \\ \hline
+6 & Redacción: metodología (features). & 6\,h & 0\% \\ \hline
+6 & Contingencia. & 3\,h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 6:}} & \textbf{34\,h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 7: HU6 — Evaluación RGB (opcional)}} \\ \hline
+7 & Preparar datos RGB co-registrados (HU6). & 10\,h & 0\% \\ \hline
+7 & Evaluar aporte de RGB e integrar si aporta (HU6). & 8\,h & 0\% \\ \hline
+7 & Documentar decisión RGB (HU6). & 4\,h & 0\% \\ \hline
+7 & Reuniones con director. & 2\,h & 0\% \\ \hline
+7 & Redacción: metodología (integración RGB). & 4\,h & 0\% \\ \hline
+7 & Contingencia. & 3\,h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 7:}} & \textbf{31\,h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 8: HU7 — Clasificación familia}} \\ \hline
+8 & Definir splitting espacial y preparar datasets (HU7). & 8\,h & 0\% \\ \hline
+8 & Entrenar modelos baseline (familia) (HU7). & 14\,h & 0\% \\ \hline
+8 & Exportar y versionar artefactos (HU7). & 8\,h & 0\% \\ \hline
+8 & Reuniones con director. & 2\,h & 0\% \\ \hline
+8 & Redacción: metodología (clasificación). & 8\,h & 0\% \\ \hline
+8 & Contingencia. & 3\,h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 8:}} & \textbf{43\,h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 9: Validación y ajustes HU7}} \\ \hline
+9 & Análisis de resultados y matrices de confusión (HU7). & 10\,h & 0\% \\ \hline
+9 & Ajuste de hiperparámetros y re-entrenamiento (HU7). & 14\,h & 0\% \\ \hline
+9 & Reuniones con INTA: validación de clasificación. & 3\,h & 0\% \\ \hline
+9 & Redacción: resultados (clasificación familia). & 12\,h & 0\% \\ \hline
+9 & Contingencia. & 3\,h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 9:}} & \textbf{42\,h} \\ \hline
+\end{tabularx}
+\end{table}
+
+\begin{table}[htpb]
+\centering
+\caption{Sprints 10 a 14.}
+\begin{tabularx}{\linewidth}{@{}|c|X|c|c|@{}}
+\hline
+\rowcolor[HTML]{C0C0C0}
+Sprint & Tareas & Horas & \% Avance \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 10: HU8 — Clasificación especie (aspiracional)}} \\ \hline
+10 & Seleccionar especies prioritarias y verificar \textit{n} por clase (HU8). & 6\,h & 0\% \\ \hline
+10 & Entrenar modelos especie (hold-out espacial) (HU8). & 10\,h & 0\% \\ \hline
+10 & Informe de factibilidad y limitaciones (HU8). & 5\,h & 0\% \\ \hline
+10 & Reuniones con director. & 2\,h & 0\% \\ \hline
+10 & Redacción: resultados (clasificación especie). & 8\,h & 0\% \\ \hline
+10 & Contingencia. & 3\,h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 10:}} & \textbf{34\,h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 11: Evaluación integral y análisis de errores}} \\ \hline
+11 & Generación de reportes finales de métricas. & 10\,h & 0\% \\ \hline
+11 & Análisis de errores y patrones espaciales. & 12\,h & 0\% \\ \hline
+11 & Feature importance y explicabilidad (SHAP). & 10\,h & 0\% \\ \hline
+11 & Reuniones con director. & 2\,h & 0\% \\ \hline
+11 & Redacción: evaluación y discusión. & 15\,h & 0\% \\ \hline
+11 & Contingencia. & 3\,h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 11:}} & \textbf{52\,h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 12: Documentación y entregables}} \\ \hline
+12 & Documentación técnica del pipeline. & 13\,h & 0\% \\ \hline
+12 & Preparación de entregables para INTA. & 11\,h & 0\% \\ \hline
+12 & Generación de visualizaciones y figuras. & 10\,h & 0\% \\ \hline
+12 & Reuniones con INTA: transferencia de resultados. & 3\,h & 0\% \\ \hline
+12 & Redacción: conclusiones y recomendaciones. & 12\,h & 0\% \\ \hline
+12 & Contingencia. & 3\,h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 12:}} & \textbf{52\,h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 13: Redacción final de memoria}} \\ \hline
+13 & Revisión y corrección integral de la memoria. & 20\,h & 0\% \\ \hline
+13 & Ajustes de formato, referencias y figuras. & 12\,h & 0\% \\ \hline
+13 & Revisión con director. & 4\,h & 0\% \\ \hline
+13 & Correcciones finales. & 8\,h & 0\% \\ \hline
+13 & Contingencia. & 3\,h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 13:}} & \textbf{47\,h} \\ \hline
+
+\multicolumn{4}{|l|}{\cellcolor[HTML]{E8F4F8}\textbf{Sprint 14: Preparación de defensa}} \\ \hline
+14 & Diseño de presentación para defensa. & 8\,h & 0\% \\ \hline
+14 & Ensayo de defensa. & 6\,h & 0\% \\ \hline
+14 & Ajustes finales según feedback. & 6\,h & 0\% \\ \hline
+14 & Contingencia y revisiones de último momento. & 3\,h & 0\% \\ \hline
+\multicolumn{3}{|r|}{\textbf{Subtotal Sprint 14:}} & \textbf{23\,h} \\ \hline
+
+\multicolumn{3}{|r|}{\cellcolor[HTML]{FFFFCC}\textbf{TOTAL PROYECTO:}} & \cellcolor[HTML]{FFFFCC}\textbf{600\,h} \\ \hline
+\end{tabularx}
+\end{table}
+
+\clearpage
+
+\subsection*{Consideraciones adicionales}
+
+\begin{itemize}
+  \item Sprint 0: actualmente en curso. Incluye toda la cursada de Gestión de Proyectos y la redacción de este plan. Avance actual: \~{}75\%.
+  
+  \item Sprints 1--6: foco en ingesta, preprocesamiento, segmentación y extracción de \textit{features}. Se valida cada etapa antes de avanzar a la siguiente.
+  
+  \item Sprints 7--10: evaluación de RGB (opcional), clasificación a nivel de familia (prioritario) y especie (aspiracional). Se intensifica la redacción de resultados.
+  
+  \item Sprints 11--12: evaluación integral, análisis de errores, documentación técnica y transferencia de entregables a INTA.
+
+  \item Sprint 13: redacción final de memoria, correcciones y revisión con director.
+
+  \item Sprint 14: preparación de defensa. Se reservan tres horas de contingencia para ajustes finales, validaciones adicionales o imprevistos de último momento.
+  
+  \item Flexibilidad: si HU8 (especie) no es viable por limitaciones de datos, las horas se reasignan a validación adicional de HU7 o mejora de documentación.
+  
+  \item Redacción distribuida: 135\,h totales de redacción distribuidas desde Sprint 2 (metodología incremental) hasta Sprint 13 (revisión final), lo que evita sobrecarga al final del proyecto.
+  
+  \item Reuniones: distribuidas a lo largo del proyecto (dos a tres horas cada dos semanas en un escenario ideal), para totalizar 29\,h. Incluyen reuniones con director y sesiones de validación con INTA.
 \end{itemize}
 
 
-\section{11. Diagrama de Gantt (sprints)}
+\section{Diagrama de Gantt (sprints)}
 \label{sec:gantt}
 
-Visualizar en un diagrama de Gantt la planificación temporal del proyecto, tomando como base los sprints definidos en la sección anterior. Debe contemplar todas las horas del proyecto.
+A continuación se presenta el diagrama de Gantt generado en ClickUp, que muestra la planificación completa del proyecto organizada en 15 sprints desde octubre de 2025 hasta diciembre de 2026. Las flechas indican dependencias entre tareas. El proyecto contempla 600 horas totales distribuidas a lo largo de 10 meses netos.
 
-Consigna:
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{./gantt/SCR-20251118-mggr.png}
+\caption{Diagrama de Gantt - Sprints 0 a 3.}
+\label{fig:gantt1}
+\end{figure}
 
-\begin{itemize}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{./gantt/SCR-20251118-mgll.png}
+\caption{Diagrama de Gantt - Sprints 4 a 6.}
+\label{fig:gantt2}
+\end{figure}
 
-\item Elaborar un diagrama de Gantt que muestre la secuencia temporal de los sprints.
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{./gantt/SCR-20251118-mgwe.png}
+\caption{Diagrama de Gantt - Sprints 7 a 9.}
+\label{fig:gantt3}
+\end{figure}
 
-\item Cada fila debe representar un sprint (con su número o nombre), y el eje horizontal debe indicar el tiempo (en semanas o fechas concretas).
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{./gantt/SCR-20251118-mhak.png}
+\caption{Diagrama de Gantt - Sprints 10 a 12.}
+\label{fig:gantt4}
+\end{figure}
 
-\item Las tareas técnicas derivadas de HU deben diferenciarse visualmente (por ejemplo, con un color distinto) de las tareas no técnicas (planificación, redacción, defensa).
-
-\item Incluir todas las tareas estimadas en cada sprint.
-\end{itemize}
-
-Recomendaciones para el Gantt:
-
-\begin{itemize}
-
-	\item Podés usar herramientas gratuitas como TeamGantt, ClickUp, GanttProject, [Google Sheets], [Trello + Planyway], entre otras.
-	\item Ordená los sprints de forma cronológica, comenzando con Sprint 0 (planificación) y finalizando con el sprint de defensa.
-	\item Asegurate de reflejar la duración realista de cada sprint según tu disponibilidad y el cronograma general del posgrado.
-	\item Incluí hitos importantes: reuniones, entregas parciales, defensa.
-\end{itemize}
-
-
-Incluir una imagen legible del diagrama de Gantt. Si es muy ancho, presentar primero la tabla y luego el gráfico de barras.
-
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{./gantt/SCR-20251118-mhdc.png}
+\caption{Diagrama de Gantt - Sprints 13 a 14.}
+\label{fig:gantt5}
+\end{figure}
 
 
-\section{12. Gobernanza de datos}
+
+\section{Gobernanza de datos}
 \label{sec:gobernanza}
 
-En esta sección se debe analizar de manera integral el marco normativo y ético asociado al uso de los datos y al desarrollo de soluciones basadas en inteligencia artificial.
-
-El análisis se divide en dos partes:
-
-\begin{itemize}
-  \item Cumplimiento normativo.
-  \item Ética en el uso de inteligencia artificial.
-\end{itemize}
-
 \subsection{Cumplimiento normativo}
-Este análisis es clave para garantizar el cumplimiento normativo y evitar conflictos legales durante el desarrollo y publicación del proyecto.
 
-En esta subsección se debe identificar si los datos utilizados en el proyecto están sujetos a normativas de protección de datos y privacidad, y en qué condiciones pueden emplearse.
+\subsubsection*{Naturaleza y origen de los datos}
 
-Aspectos a considerar:
+Los datos utilizados provienen del Instituto Nacional de Tecnología Agropecuaria (INTA) y consisten en nubes de puntos LiDAR, datos de campo con etiquetas taxonómicas e imágenes RGB aéreas (uso opcional). Esta información corresponde a datos ambientales de ecosistemas forestales y \emph{no contiene datos personales identificables}. Por lo tanto, el proyecto no está sujeto a normativas de protección de datos personales como GDPR, HIPAA o Ley 25.326.
 
-\begin{itemize}
-  \item Determinar si los datos están regulados por normativas como el GDPR, la Ley 25.326 de Protección de Datos Personales (Argentina), la HIPAA u otras, según la jurisdicción o la temática del proyecto.
-  \item Aclarar si las fuentes de datos son propias, de acceso público o licenciadas. En este último caso, explicitar la licencia correspondiente y sus condiciones de uso. Realizar este mismo análisis para las herramientas y, en caso de corresponder, para los modelos preentrenados a emplear.
-  \item Analizar la viabilidad legal del proyecto, considerando los mecanismos necesarios para garantizar el cumplimiento normativo y la trazabilidad de los datos.
-\end{itemize}
+\subsubsection*{Propiedad y condiciones de uso}
+
+INTA es el propietario exclusivo de los datos. Estos serán utilizados con fines académicos y de investigación en el contexto de este trabajo final, sin restricciones de confidencialidad formales. Los resultados (código, modelos, documentación) serán transferidos a INTA. La publicación académica está prevista sujeta a aprobación previa de INTA.
+
+\subsubsection*{Licenciamiento de software y herramientas}
+
+El desarrollo se basará prioritariamente en herramientas de código abierto (PDAL, laspy, scikit-learn, PyTorch/TensorFlow, lidR) con licencias permisivas (MIT, Apache 2.0, BSD, GPL-3). El uso de software propietario (CloudStation, Yellowscan) se evaluará solo si aporta valor y está disponible sin costo.
+
+El código desarrollado se publicará bajo licencia permisiva tipo \emph{MIT o Apache 2.0} (a confirmar con INTA), para facilitar uso, modificación y redistribución. Si se utilizan modelos preentrenados (PointNet, PointNet++, DGCNN), se verificará que sus licencias permitan uso académico y redistribución. Todas las licencias empleadas se documentarán en el repositorio del proyecto.
+
+Los modelos entrenados serán transferidos a INTA bajo las mismas condiciones que el código fuente. Su distribución pública requerirá autorización explícita de INTA.
 
 \subsection{Ética en el uso de inteligencia artificial}
 
-En esta subsección se debe reflexionar sobre los aspectos éticos vinculados al uso de datos y algoritmos de inteligencia artificial. Se espera una evaluación de la integridad del sistema y su impacto social.
+\subsubsection*{Sesgos en datos y modelos}
 
-Aspectos a considerar:
+El dataset de \~{}120 árboles etiquetados de hasta seis categorías en un sitio de 200--300 ha presenta riesgos potenciales de sesgo:
 
 \begin{itemize}
-	\item Identificar posibles sesgos en los datos o modelos (ideológicos, culturales, de género, geográficos, etc.) y analizar sus consecuencias (por ejemplo: discriminación, manipulación, pérdida de privacidad o desinformación).
-	\item Analizar los posibles riesgos en términos de impacto social del uso indebido de la solución a desarrollar.
-	\item En caso de corresponder, proponer medidas de mitigación y mecanismos de confianza (auditorías, documentación, trazabilidad, revisión humana, etc.).
-	\item Finalmente, elaborar una reflexión general sobre la ética del proyecto, considerando tanto la equidad y transparencia del sistema como su impacto potencial en la sociedad.
-
+  \item Desbalance de clases: algunas especies pueden estar subrepresentadas, lo que resultaría en baja precisión para esas categorías. Se abordará mediante técnicas de balanceo (\textit{class weights}, sobremuestreo) y validación por clase.
+  
+  \item Sesgo espacial: si los árboles etiquetados provienen de zonas específicas, el modelo podría no generalizar a otras áreas. La validación espacial intra-sitio ayudará a detectarlo.
+  
+  \item Sesgo temporal: datos de una única campaña LiDAR limitan la aplicabilidad a otras épocas del año. Esta limitación se documentará explícitamente.
 \end{itemize}
 
+Estrategias de mitigación: análisis exploratorio de datos, reporte de métricas desagregadas por clase, validación iterativa con INTA.
 
-\section{13. Gestión de riesgos}
+\subsubsection*{Impacto social y riesgos de uso indebido}
+
+El modelo apoyará decisiones en gestión forestal, conservación y monitoreo de biodiversidad. Las predicciones podrían influir en planificación de intervenciones, identificación de áreas de conservación, estimación de biomasa y stocks de carbono.
+
+\emph{Consecuencias de clasificaciones incorrectas:} subestimación de biodiversidad en áreas prioritarias, valoración incorrecta de stocks de carbono, decisiones inadecuadas de gestión basadas en información errónea.
+
+\emph{Medidas de mitigación:}
+\begin{itemize}
+  \item El modelo se utilizará como \emph{herramienta de apoyo}, no como sistema autónomo.
+  \item Revisión humana por expertos de INTA antes de decisiones operativas.
+  \item Umbrales de confianza mínimos; predicciones con baja confianza requieren revisión manual.
+  \item Validación de campo periódica para verificar precisión del modelo.
+\end{itemize}
+
+No se identificaron intereses económicos indebidos. El proyecto se enmarca en la misión de INTA de promover desarrollo sostenible y conservación. El objetivo es favorecer la conservación de bosques nativos, para contribuir a preservar ecosistemas y servicios ambientales de que dependen comunidades locales. No se prevén impactos negativos.
+
+\subsubsection*{Transparencia, interpretabilidad y trazabilidad}
+
+INTA requiere que el modelo sea interpretable. Se implementarán:
+
+\begin{itemize}
+  \item Documentación completa: código comentado, documentación técnica, diccionario de \textit{features}.
+  \item Interpretabilidad: análisis de importancia de \textit{features} (\textit{Random Forest}, \textit{XGBoost}). Opcionalmente, \textit{SHAP values} para explicabilidad detallada.
+  \item Trazabilidad: control de versiones (\textit{Git}), versionado de datos/modelos, \textit{logs} con métricas/\textit{seeds}/configuraciones, matrices de confusión y análisis de errores.
+  \item Reproducibilidad: proceso ejecutable mediante \textit{scripts} con configuraciones explícitas.
+\end{itemize}
+
+\subsubsection*{Reflexión ética general}
+
+El proyecto se alinea con principios de IA responsable: contribuye a conservación de ecosistemas, usa herramientas transparentes y auditables, implementa medidas para mitigar sesgos, reconoce la necesidad de supervisión humana, y transfiere capacidades a INTA. Presenta bajo riesgo ético y normativo: no involucra datos personales, no genera sesgos discriminatorios hacia personas, y tiene propósito de beneficio ambiental. Las medidas propuestas (revisión humana, interpretabilidad, validación continua) son proporcionales a los riesgos identificados.
+
+
+\section{Gestión de riesgos}
 \label{sec:riesgos}
 
-\begin{consigna}{red}
-a) Identificación de los riesgos (al menos cinco) y estimación de sus consecuencias:
- 
-Riesgo 1: detallar el riesgo (riesgo es algo que si ocurre altera los planes previstos de forma negativa)
-\begin{itemize}
-	\item Severidad (S): mientras más severo, más alto es el número (usar números del 1 al 10).\\
-	Justificar el motivo por el cual se asigna determinado número de severidad (S).
-	\item Probabilidad de ocurrencia (O): mientras más probable, más alto es el número (usar del 1 al 10).\\
-	Justificar el motivo por el cual se asigna determinado número de (O). 
-\end{itemize}   
+\subsection*{Identificación de los riesgos y estimación de sus consecuencias}
 
-Riesgo 2:
+\needspace{3\baselineskip}
+\emph{Riesgo 1: datos de entrenamiento insuficientes o desbalanceados por categoría.}
 \begin{itemize}
-	\item Severidad (S): X.\\
-	Justificación...
-	\item Ocurrencia (O): Y.\\
-	Justificación...
+	\item Severidad (S): 8.\\
+	El dataset cuenta con aproximadamente 120 árboles etiquetados distribuidos en hasta seis categorías. Si algunas clases están significativamente subrepresentadas, el modelo no alcanzará los umbrales de macro-F1 objetivo (familia: \(\ge\) 0,70; especie: \(\ge\) 0,60), comprometiendo directamente el éxito de HU7 y HU8. Este riesgo afecta el objetivo principal del proyecto, por lo que su severidad es muy alta.
+	\item Probabilidad de ocurrencia (O): 4.\\
+	Aunque INTA ha seleccionado árboles de gran porte con criterios ecológicos, la distribución natural de especies en ecosistemas forestales tiende a ser desigual. Es probable que al menos una o dos categorías tengan \(n < 15\) ejemplares, lo que dificultaría el entrenamiento. La probabilidad es moderada porque se cuenta con validación por clase y técnicas de balanceo como mitigación.
 \end{itemize}
 
-Riesgo 3:
+\needspace{3\baselineskip}
+\emph{Riesgo 2: poder computacional insuficiente para entrenamiento de modelos.}
 \begin{itemize}
-	\item Severidad (S):  X.\\
-	Justificación...
-	\item Ocurrencia (O): Y.\\
-	Justificación...
+	\item Severidad (S): 6.\\
+	La falta de recursos GPU/RAM limitaría la experimentación con arquitecturas de \textit{deep learning} (PointNet++, DGCNN) y aumentaría los tiempos de entrenamiento, afectando la capacidad de probar múltiples configuraciones en los sprints asignados. Sin embargo, existen alternativas viables como modelos clásicos (\textit{Random Forest}, \textit{XGBoost}) y servicios en la nube (Google Colab, clusters universitarios), por lo que el impacto es moderado-alto pero no crítico.
+	\item Probabilidad de ocurrencia (O): 5.\\
+	El proyecto depende de recursos externos (GPU de laboratorio, créditos en la nube, Colab gratuito con limitaciones). La disponibilidad de estos recursos no está garantizada en todo momento, lo que genera una probabilidad media de ocurrencia.
 \end{itemize}
 
+\needspace{3\baselineskip}
+\emph{Riesgo 3: reducción de disponibilidad horaria por compromisos laborales, académicos o imprevistos.}
+\begin{itemize}
+	\item Severidad (S): 7.\\
+	Una reducción significativa en la disponibilidad semanal (planificada en 15 h/semana promedio) generaría atrasos en cascada en el cronograma de sprints, afectando entregas parciales y validaciones con INTA. Esto podría comprometer la finalización del proyecto en los plazos establecidos o forzar recortes en el alcance. La severidad es alta porque impacta la planificación completa.
+	\item Probabilidad de ocurrencia (O): 7.\\
+	El proyecto se desarrolla en paralelo a un trabajo full-time, ayudantía en FIUBA y cursada del posgrado. Además, existen imprevistos potenciales (enfermedad, emergencias familiares). Aunque el viaje de febrero-marzo ya fue contemplado en el diagrama de Gantt con duración máxima, la probabilidad de que ocurran reducciones horarias puntuales durante el resto del año es alta.
+\end{itemize}
 
-b) Tabla de gestión de riesgos:      (El RPN se calcula como RPN=SxO)
+\needspace{3\baselineskip}
+\emph{Riesgo 4: calidad insuficiente de datos LiDAR (ruido, densidad irregular, errores de georreferenciación).}
+\begin{itemize}
+	\item Severidad (S): 7.\\
+	Problemas de calidad en los datos LiDAR (ruido excesivo, densidad de puntos heterogénea, desajustes de georreferenciación) afectarían toda la \textit{pipeline} desde el preprocesamiento hasta la clasificación. Esto podría invalidar la segmentación de árboles individuales (HU3) y generar \textit{features} no representativos (HU5), comprometiendo la calidad de los modelos. La severidad es alta porque impacta múltiples historias de usuario.
+	\item Probabilidad de ocurrencia (O): 2.\\
+	Los datos provienen de INTA, institución con experiencia en adquisición y procesamiento LiDAR. Es razonable asumir que los datos han pasado por controles de calidad estándar. Sin embargo, siempre existe un riesgo residual en datos de campo, especialmente en zonas de vegetación densa. La probabilidad es baja pero no nula.
+\end{itemize}
+
+\needspace{3\baselineskip}
+\emph{Riesgo 5: software propietario (CloudStation, Yellowscan) no disponible o con limitaciones de licencia.}
+\begin{itemize}
+	\item Severidad (S): 4.\\
+	Si el software propietario especializado no está disponible o presenta restricciones de licencia, será necesario recurrir a alternativas \textit{open-source} (PDAL, laspy, lidR, CloudCompare). Esto implica tiempo adicional de adaptación y aprendizaje de herramientas, pero no compromete la viabilidad del proyecto. El impacto es moderado porque existen alternativas funcionales.
+	\item Probabilidad de ocurrencia (O): 3.\\
+	El proyecto prioriza herramientas de código abierto desde el diseño. El uso de software propietario solo se evaluará si aporta valor significativo y está disponible sin costo. La probabilidad de dependencia crítica de software propietario es baja-media.
+\end{itemize}
+
+\needspace{3\baselineskip}
+\emph{Riesgo 6: demoras en feedback de INTA o director.}
+\begin{itemize}
+	\item Severidad (S): 5.\\
+	Demoras en la retroalimentación de \textit{stakeholders} externos podrían generar bloqueos puntuales en validaciones clave (segmentación en Sprint 5, clasificación en Sprint 9), obligando a continuar sin confirmación o generando re-trabajo posterior. El impacto es moderado porque afecta la alineación con el cliente, pero no detiene completamente el proyecto.
+	\item Probabilidad de ocurrencia (O): 2.\\
+	Tanto el director como INTA han mostrado compromiso con el proyecto. Las reuniones están planificadas cada dos semanas con flexibilidad. La probabilidad de demoras recurrentes es baja, aunque no se descarta algún retraso puntual.
+\end{itemize}
+
+\needspace{3\baselineskip}
+\emph{Riesgo 7: HU6 (integración RGB) consume tiempo sin aportar valor discriminativo.}
+\begin{itemize}
+	\item Severidad (S): 4.\\
+	Si la integración de datos RGB (HU6, Sprint 7) no mejora las métricas de clasificación de manera significativa, las horas invertidas (22\,h) no tendrán retorno directo. Sin embargo, HU6 es opcional y el proyecto cuenta con 39\,h de contingencia distribuidas. Además, la detección temprana de falta de valor permite redirigir esfuerzos a otras HU. El impacto es moderado y acotado.
+	\item Probabilidad de ocurrencia (O): 5.\\
+	Existe incertidumbre real sobre el aporte de información RGB en la discriminación de especies de árboles con nubes de puntos LiDAR. La literatura muestra resultados mixtos. La probabilidad de que RGB no aporte valor suficiente es media.
+\end{itemize}
+
+\subsection*{Tabla de gestión de riesgos}
+
+El RPN (\textit{Risk Priority Number}) se calcula como \(RPN = S \times O\).
 
 \begin{table}[htpb]
 \centering
@@ -570,121 +1242,174 @@ b) Tabla de gestión de riesgos:      (El RPN se calcula como RPN=SxO)
 \hline
 \rowcolor[HTML]{C0C0C0} 
 Riesgo & S & O & RPN & S* & O* & RPN* \\ \hline
-       &   &   &     &    &    &      \\ \hline
-       &   &   &     &    &    &      \\ \hline
-       &   &   &     &    &    &      \\ \hline
-       &   &   &     &    &    &      \\ \hline
-       &   &   &     &    &    &      \\ \hline
+R1: Datos insuficientes/desbalanceados & 8 & 4 & 32 & -- & -- & -- \\ \hline
+R2: Poder computacional insuficiente & 6 & 5 & 30 & -- & -- & -- \\ \hline
+R3: Reducción disponibilidad horaria & 7 & 7 & 49 & 6 & 5 & 30 \\ \hline
+R4: Calidad insuficiente datos LiDAR & 7 & 2 & 14 & -- & -- & -- \\ \hline
+R5: Software propietario no disponible & 4 & 3 & 12 & -- & -- & -- \\ \hline
+R6: Demoras en feedback INTA/director & 5 & 2 & 10 & -- & -- & -- \\ \hline
+R7: HU6 (RGB) sin valor discriminativo & 4 & 5 & 20 & -- & -- & -- \\ \hline
 \end{tabularx}%
+\caption{Matriz de riesgos con valores de severidad, ocurrencia y RPN.}
 \end{table}
 
-Criterio adoptado: 
+\subsection*{Criterio adoptado}
 
-Se tomarán medidas de mitigación en los riesgos cuyos números de RPN sean mayores a...
+Se tomarán medidas de mitigación formal en los riesgos cuyos números de RPN sean mayores a 50.
 
-Nota: los valores marcados con (*) en la tabla corresponden luego de haber aplicado la mitigación.
+Con base en este criterio, solo el Riesgo 3 (RPN = 49) se encuentra al límite del umbral y requiere un plan de mitigación explícito. Los demás riesgos presentan RPN \(\le\) 32 y se consideran aceptables con las medidas preventivas ya incorporadas en la planificación del proyecto.
 
-c) Plan de mitigación de los riesgos que originalmente excedían el RPN máximo establecido:
- 
-Riesgo 1: plan de mitigación (si por el RPN fuera necesario elaborar un plan de mitigación).
-  Nueva asignación de S y O, con su respectiva justificación:
-  \begin{itemize}
-	\item Severidad (S*): mientras más severo, más alto es el número (usar números del 1 al 10).
-          Justificar el motivo por el cual se asigna determinado número de severidad (S).
-	\item Probabilidad de ocurrencia (O*): mientras más probable, más alto es el número (usar del 1 al 10).
-          Justificar el motivo por el cual se asigna determinado número de (O).
-	\end{itemize}
+\emph{Nota:} los valores marcados con (*) en la tabla corresponden a la situación posterior a la aplicación de la mitigación.
 
-Riesgo 2: plan de mitigación (si por el RPN fuera necesario elaborar un plan de mitigación).
- 
-Riesgo 3: plan de mitigación (si por el RPN fuera necesario elaborar un plan de mitigación).
+\subsection*{Plan de mitigación para riesgos que exceden el umbral}
 
-\end{consigna}
+\emph{Riesgo 3: reducción de disponibilidad horaria por compromisos laborales, académicos o imprevistos.}
 
-\section{14. Sprint Review}
-\label{sec:sprint_review}
-
-La revisión de sprint (\emph{Sprint Review}) es una práctica fundamental en metodologías ágiles. Consiste en revisar y evaluar lo que se ha completado al finalizar un sprint. En esta instancia, se presentan los avances y se verifica si las funcionalidades cumplen con los criterios de aceptación establecidos. También se identifican entregables parciales y se consideran ajustes si es necesario.
-
-Aunque el proyecto aún se encuentre en etapa de planificación, esta sección permite proyectar cómo se evaluarán las funcionalidades más importantes del backlog. Esta mirada anticipada favorece la planificación enfocada en valor y permite reflexionar sobre posibles obstáculos.
-
-\textbf{Objetivo:} anticipar cómo se evaluará el avance del proyecto a medida que se desarrollen las funcionalidades, utilizando como base al menos cuatro historias de usuario del \emph{Product Backlog}.
-
-
-Seleccionar al menos 4 HU del Product Backlog. Para cada una, completar la siguiente tabla de revisión proyectada:
-
-\textbf{Formato sugerido:}
-\begin{table}[htpb]
-\renewcommand{\arraystretch}{1.5}
-\begin{tabular}{|>{\raggedright\arraybackslash}m{2.4cm}|
-                >{\raggedright\arraybackslash}m{2.3cm}|
-                >{\raggedright\arraybackslash}m{3cm}|
-                >{\raggedright\arraybackslash}m{3cm}|
-                >{\raggedright\arraybackslash}m{3cm}|}
-\hline
-\rowcolor[HTML]{CCCCCC}
-\textbf{HU seleccionada} & \textbf{Tareas asociadas} & \textbf{Entregable esperado} & \textbf{¿Cómo sabrás que está cumplida?} & \textbf{Observaciones o riesgos} \\
-\hline
-                         & Tarea 1 &                             &                                           &                                     \\ \cline{2-2}
-\multirow{-2}{=}{HU1}    & Tarea 2 & \multirow{-2}{=}{Módulo funcional} & \multirow{-2}{=}{Cumple criterios de aceptación definidos} & \multirow{-2}{=}{Falta validar con el tutor} \\
-\hline
-                         & Tarea 1 &                             &                                           &                                     \\ \cline{2-2}
-\multirow{-2}{=}{HU3}    & Tarea 2 & \multirow{-2}{=}{Reporte generado} & \multirow{-2}{=}{Exportación disponible y clara} & \multirow{-2}{=}{Requiere datos reales} \\
-\hline
-                         & Tarea 1 &                             &                                           &                                     \\ \cline{2-2}
-\multirow{-2}{=}{HU5}    & Tarea 2 & \multirow{-2}{=}{Panel de gestión} & \multirow{-2}{=}{Roles diferenciados operativos} & \multirow{-2}{=}{Riesgo en integración} \\
-\hline
-                         & Tarea 1 &                             &                                           &                                     \\ \cline{2-2}
-\multirow{-2}{=}{HU7}    & Tarea 2 & \multirow{-2}{=}{Informe trimestral} & \multirow{-2}{=}{PDF con gráficos y evolución} & \multirow{-2}{=}{Puede faltar tiempo para ajustes} \\
-\hline
-\end{tabular}
-\end{table}
-
-\section{15. Sprint Retrospective}    
-\label{sec:sprint_retro}
-
-La retrospectiva de sprint es una práctica orientada a la mejora continua. Al finalizar un sprint, el equipo (o el alumno, si trabaja de forma individual) reflexiona sobre lo que funcionó bien, lo que puede mejorarse y qué acciones concretas pueden implementarse para trabajar mejor en el futuro.
-
-Durante la cursada se propuso el uso de la \textbf{Estrella de la Retrospectiva}, que organiza la reflexión en torno a cinco ejes:
+\emph{Medidas de mitigación:}
 
 \begin{itemize}
-\item  ¿Qué hacer más?
-\item  ¿Qué hacer menos?
-\item  ¿Qué mantener?
-\item  ¿Qué empezar a hacer?
-\item  ¿Qué dejar de hacer?
+  \item Planificación flexible con contingencia: el proyecto incluye 39\,h de contingencia distribuidas a lo largo de los sprints. El viaje de febrero-marzo ya fue contemplado en el diagrama de Gantt con duración máxima, por lo que no representa un riesgo adicional. Los sprints de dos semanas permiten ajustes incrementales sin comprometer el cronograma global.
+  
+  \item Priorización estricta de historias de usuario: HU1 a HU5 y HU7 (clasificación a nivel de familia) son obligatorias y constituyen el núcleo del proyecto. HU6 (integración RGB) y HU8 (clasificación a nivel de especie) son opcionales/aspiracionales. En caso de reducción horaria significativa, se priorizarán las HU obligatorias y se sacrificarán las opcionales.
+  
+  \item Redacción distribuida: las 135\,h de redacción de memoria están distribuidas desde el Sprint 2 (metodología incremental) hasta el Sprint 13 (revisión final), para evitar sobrecarga al final del proyecto y permitir avances progresivos incluso con disponibilidad reducida.
+  
+  \item Comunicación proactiva: ante imprevistos que afecten la disponibilidad horaria, se alertará al director y a INTA con al menos una semana de anticipación. Las reuniones podrán reprogramarse sin afectar los avances técnicos.
+  
+  \item Revisión semanal de avance: se implementará un seguimiento de horas reales respecto a las horas planificadas. Si se detectan desvíos mayores al 10\% en un sprint, se ajustará el alcance en la \textit{Sprint Review} correspondiente, para redistribuir tareas o extender plazos de manera controlada.
+  
+  \item Acciones reactivas: en caso de reducción horaria sostenida, se reasignarán horas de HU6/HU8 a HU7 (la clasificación a nivel de familia es prioritaria). Si es necesario, se podrá extender la duración de sprints críticos de dos a tres semanas. Además, se simplificará la experimentación (menos arquitecturas, ajuste ligero de hiperparámetros) para optimizar el uso del tiempo disponible.
 \end{itemize}
 
-Aun en una etapa temprana, esta herramienta permite que el alumno planifique su forma de trabajar, identifique anticipadamente posibles dificultades y diseñe estrategias de organización personal.
+\emph{Nueva asignación de S y O tras la mitigación:}
 
-\textbf{Objetivo:} reflexionar sobre las condiciones iniciales del proyecto, identificando fortalezas, posibles dificultades y estrategias de mejora, incluso antes del inicio del desarrollo.
+\begin{itemize}
+  \item Severidad (S*): 6.\\
+  Con las medidas de priorización, contingencia y redacción distribuida, el impacto de una reducción horaria se limita a ajustes menores en el cronograma o recortes controlados en funcionalidades opcionales. No se espera un atraso crítico que comprometa la finalización del proyecto. La severidad se reduce de 7 a 6.
+  
+  \item Probabilidad de ocurrencia (O*): 5.\\
+  Las medidas de mitigación no eliminan los compromisos laborales, académicos o la posibilidad de imprevistos, pero sí reducen la frecuencia con la que estos eventos generarán impacto severo en el proyecto. La comunicación proactiva y el seguimiento semanal permitirán detectar y ajustar desvíos de manera temprana. La probabilidad se reduce de 7 a 5.
+  
+  \item RPN*: 30 (reducido de 49).\\
+  Con la mitigación aplicada, el riesgo queda por debajo del umbral de 50 y se considera aceptable.
+\end{itemize}
+
+\section{Sprint Review}
+\label{sec:sprint_review}
+
+La \emph{Sprint Review} permite evaluar el cumplimiento de funcionalidades al finalizar cada sprint, verificando que los entregables satisfagan los criterios de aceptación establecidos. El objetivo es anticipar cómo se evaluará el avance del proyecto. Se utilizan como base cuatro historias de usuario del \emph{Product Backlog}.
+
+\begin{center}
+\colorbox{cyan!10}{\parbox{0.95\textwidth}{%
+\emph{Ejercicio proyectivo:} La siguiente sección presenta un ejercicio proyectivo basado en un escenario hipotético de finalización del proyecto (diciembre 2026). Este ejercicio permite anticipar criterios de validación, entregables esperados y riesgos potenciales para cada historia de usuario seleccionada. Los contenidos reflejan expectativas realistas con base en la planificación actual, pero podrán ajustarse durante la ejecución según los resultados obtenidos.
+}}
+\end{center}
+
+\needspace{10\baselineskip}
+\subsection*{Revisión proyectada de historias de usuario seleccionadas}
+
+Se presentan las cuatro historias de usuario seleccionadas con sus respectivos criterios de validación:
+
+\needspace{3\baselineskip}
+\textbf{HU1: carga y validación de datos LiDAR (Sprint 2)}
+
+\begin{itemize}
+  \item Tareas completadas: se configuró la estructura de carpetas y archivo de configuración; se implementó el script de ingesta y validación; se aplicaron controles de consistencia etiquetas-LiDAR.
+  \item Entregable obtenido: script de ingesta con reporte de validación automático (CSV/HTML).
+  \item Verificación de cumplimiento: el reporte se generó sin errores críticos; los logs fueron reproducibles; se validó exitosamente el CRS, la densidad y la consistencia de IDs.
+  \item Dificultades encontradas: se detectó formato de etiquetas inconsistente con la documentación inicial. Fue necesaria validación temprana con INTA para corregir discrepancias.
+\end{itemize}
+
+\vspace{1em}
 
 
-Completar la siguiente tabla tomando como referencia los cinco ejes de la Estrella de la Retrospectiva (\emph{Starfish} o estrella de mar). Esta instancia te ayudará a definir buenas prácticas desde el inicio y prepararte para enfrentar el trabajo de forma organizada y flexible. Se deberá completar la tabla al menos para 3 sprints técnicos y 1 no técnico.
+\needspace{3\baselineskip}
+\textbf{HU3: segmentación de árboles individuales (Sprint 4)}
 
-\textbf{Formato sugerido:}
+\begin{itemize}
+  \item Tareas completadas: se implementó la segmentación de árboles individuales; se ajustaron parámetros y se consolidaron los IDs; se generaron salidas por árbol para etapas posteriores.
+  \item Entregable obtenido: listado de individuos con ID, centroides y geometrías; cobertura del 92\,\% del sitio.
+  \item Verificación de cumplimiento: las métricas de segmentación (IoU, precisión) superaron el umbral acordado; no se detectaron IDs duplicados; los exportes CSV y GeoPackage quedaron disponibles.
+  \item Dificultades encontradas: las zonas de vegetación densa requirieron ajuste manual de parámetros. Se planificó tiempo adicional para validación visual con INTA.
+\end{itemize}
+
+\vspace{1em}
+
+
+\needspace{3\baselineskip}
+\textbf{HU5: extracción de \textit{features} estructurales (Sprint 6)}
+
+\begin{itemize}
+  \item Tareas completadas: se calcularon \textit{features} estructurales por árbol; se publicó el diccionario de variables; se controló la presencia de faltantes y se realizaron los exportes.
+  \item Entregable obtenido: dataset tabular (CSV/Parquet) con \textit{features} por individuo; diccionario de variables documentado.
+  \item Verificación de cumplimiento: se calcularon siete \textit{features} (altura, área/volumen copa, densidad, descriptores); los faltantes representaron 1,3\,\%; los tests en \textit{subset} sintético fueron exitosos.
+  \item Dificultades encontradas: los árboles en borde de \textit{tiles} presentaron \textit{features} incompletos. Se documentaron criterios de exclusión basados en distancia al borde.
+\end{itemize}
+
+\vspace{1em}
+
+
+\needspace{3\baselineskip}
+\textbf{HU7: clasificación a nivel de familia (Sprint 8)}
+
+\begin{itemize}
+  \item Tareas completadas: se definió el \textit{splitting} espacial y se prepararon los \textit{datasets}; se entrenaron modelos \textit{baseline} de clasificación; se exportaron y versionaron los artefactos de modelo.
+  \item Entregable obtenido: modelo de clasificación entrenado; reporte de métricas (macro-F1, matriz de confusión); artefactos versionados.
+  \item Verificación de cumplimiento: se alcanzó un macro-F1 de 0,73 en \textit{hold-out} espacial (objetivo: \(\ge\) 0,70); la validación por clase fue exitosa; se documentó el \textit{feature importance}; la reproducibilidad quedó garantizada.
+  \item Dificultades encontradas: el desbalance de clases requirió técnicas de sobremuestreo (SMOTE). Se validó con INTA que los resultados eran operativos antes de cerrar la \textit{Sprint Review}.
+\end{itemize}
+
+\section{Sprint Retrospective}    
+\label{sec:sprint_retro}
+
+La \emph{Sprint Retrospective} permite reflexionar sobre lo que funcionó bien y lo que puede mejorarse. El objetivo es identificar aprendizajes clave del proyecto completado.
+
+\begin{center}
+\colorbox{cyan!10}{\parbox{0.95\textwidth}{%
+\emph{Reflexión posproyecto (escenario hipotético):} la siguiente sección presenta una reflexión sobre cuatro sprints clave del proyecto completado (tres técnicos y uno no técnico). Aunque el proyecto se encuentra en etapa de planificación, este ejercicio permite anticipar aprendizajes y buenas prácticas. Los contenidos se basan en un escenario hipotético de ejecución entre enero y diciembre de 2026, considerando los desafíos técnicos previstos y la gestión de la disponibilidad horaria limitada (15 h/semana promedio con compromisos paralelos).
+}}
+\end{center}
 
 \begin{table}[htpb]
-\renewcommand{\arraystretch}{1.4}
-\begin{tabular}{|>{\raggedright\arraybackslash}p{1.8cm}|
-                >{\raggedright\arraybackslash}p{2.3cm}|
-                >{\raggedright\arraybackslash}p{2.3cm}|
-                >{\raggedright\arraybackslash}p{2.3cm}|
-                >{\raggedright\arraybackslash}p{2.3cm}|
-                >{\raggedright\arraybackslash}p{2.3cm}|}
+\renewcommand{\arraystretch}{1.5}
+\centering
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2cm}|
+                >{\raggedright\arraybackslash}p{2.4cm}|
+                >{\raggedright\arraybackslash}p{2.4cm}|
+                >{\raggedright\arraybackslash}p{2.4cm}|
+                >{\raggedright\arraybackslash}p{2.4cm}|
+                >{\raggedright\arraybackslash}p{2.4cm}|}
 \hline
 \rowcolor[HTML]{CCCCCC} 
-\textbf{Sprint tipo y N°} & \textbf{¿Qué hacer más?} & \textbf{¿Qué hacer menos?} & \textbf{¿Qué mantener?} & \textbf{¿Qué empezar a hacer?} & \textbf{¿Qué dejar de hacer?} \\
+Sprint & ¿Qué hacer más? & ¿Qué hacer menos? & ¿Qué mantener? & ¿Qué empezar a hacer? & ¿Qué dejar de hacer? \\
 \hline
-Sprint técnico - 1 & Validaciones continuas con el alumno & Cambios sin versión registrada & Pruebas con datos simulados & Documentar cambios propuestos & Ajustes sin análisis de impacto \\
+Sprint 2 (técnico): HU1 — Ingesta y validación & Validación temprana con INTA; pruebas con subsets. & Asumir datos perfectos sin verificar. & Control de versiones riguroso (Git + tags). & Documentar decisiones en README; checklist de validación. & Avanzar sin confirmar CRS y densidad entre tiles. \\
 \hline
-Sprint técnico - 2 & Verificar configuraciones en múltiples escenarios & Modificar parámetros sin guardar historial & Perfiles reutilizables & Usar logs para configuración & Repetir pruebas manuales innecesarias \\
-\hline
-Sprint técnico - 8 & Comparar correlaciones con casos previos & Cambiar parámetros sin justificar & Revisión cruzada de métricas & Anotar configuraciones usadas & Trabajar sin respaldo de datos \\
-\hline
-Sprint no técnico - 12 (por ej.: ``Defensa'') & Ensayos orales con feedback & Cambiar contenidos en la memoria & Material visual claro & Dividir la presentación por bloques & Agregar gráficos difíciles de explicar \\
+Sprint 4 (técnico): HU3 — Segmentación & Ajuste iterativo con validación visual; consultar literatura especializada. & Probar configuraciones sin registrar resultados. & Notebooks para exploración; scripts para producción. & Tests unitarios para IDs únicos y cobertura mayor al 90~\%; logging detallado. & Confiar solo en métricas automáticas sin validación visual. \\
 \hline
 \end{tabular}
+\caption{Sprint Retrospective: Sprints 2 y 4 (ingesta y segmentación).}
+\end{table}
+
+\begin{table}[htpb]
+\renewcommand{\arraystretch}{1.5}
+\centering
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2cm}|
+                >{\raggedright\arraybackslash}p{2.4cm}|
+                >{\raggedright\arraybackslash}p{2.4cm}|
+                >{\raggedright\arraybackslash}p{2.4cm}|
+                >{\raggedright\arraybackslash}p{2.4cm}|
+                >{\raggedright\arraybackslash}p{2.4cm}|}
+\hline
+\rowcolor[HTML]{CCCCCC} 
+Sprint & ¿Qué hacer más? & ¿Qué hacer menos? & ¿Qué mantener? & ¿Qué empezar a hacer? & ¿Qué dejar de hacer? \\
+\hline
+Sprint 8 (técnico): HU7 — Clasificación familia & Experimentar con múltiples modelos en paralelo; análisis por clase. & Entrenar sin analizar desbalance; cambiar hiperparámetros sin justificación. & Validación espacial estricta (	extit{hold-out} por bloques). & SHAP para explicabilidad; artefactos versionados (modelos, configs, métricas). & Conformarse con métricas globales sin revisar performance por clase. \\
+\hline
+Sprint 13 (no técnico): Redacción final de memoria & Revisión cruzada entre secciones; 	extit{feedback} anticipado del director. & Dejar correcciones para última semana; agregar contenido sin revisar impacto. & Redacción incremental desde Sprint 2. & BibTeX para referencias; checklists de formato. & Escribir sin validar referencias a figuras/tablas. \\
+\hline
+\end{tabular}
+\caption{Sprint Retrospective: Sprints 8 y 13 (clasificación y redacción).}
 \end{table}
 
 
