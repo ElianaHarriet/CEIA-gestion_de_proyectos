@@ -24,3 +24,13 @@ venv/
 *.log
 
 plan_proyecto/.latexmkrc
+
+# Limpieza
+*.zip
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bbl
+*.blg
+*.out
