@@ -34,3 +34,4 @@ plan_proyecto/.latexmkrc
 *.bbl
 *.blg
 *.out
+versiones/diff/
